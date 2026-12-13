@@ -1,0 +1,30 @@
+## Overview
+
+**Paisio** is a private, offline-first personal finance, Splitwise-style group expense, and loan/EMI manager built with **React Native (Expo SDK 58 + Expo Router + TypeScript)** for iOS and Android, with a landing page at [paisio.sunnysahsi.com](https://paisio.sunnysahsi.com) and published on [Google Play](https://play.google.com/store/apps/details?id=com.sunnysahsi.paisio).
+
+It brings together personal accounting, group bill splitting, and debt/EMI tracking under one local SQLite database with zero cloud lock-in or telemetry.
+
+---
+
+## Core Architecture & Features
+
+### 1. Unified Personal Ledger
+- **One Accounting Truth:** Supports Expense, Income, Transfer, Refund, Adjustment, EMI Principal, EMI Interest, and Group Settlement entry types so principal repayments and settlements never inflate spending or income.
+- **Natural-Language Quick-Add:** On-device deterministic parser supporting entries such as `"chai 25 cash"`, `"uber 340 upi #travel"`, `"flight 4500 tomorrow"`, and `"dinner 1200 split with Rahul Priya"`.
+- **Native Date & Time Pickers:** Cross-platform selectors respecting the device's 12h/24h clock format, quick chips, and `Future` / `Past` ledger filters.
+- **Auto-Categorization Rules:** Custom merchant keyword rules for automatic category and tag assignment.
+
+### 2. Splitwise-Style Group Expenses
+- **All 4 Split Modes:** Equal (`=`), Exact (`1.23`), Percentage (`%`), and Shares (`‖`) with exact paise remainder distribution and live allocation validation.
+- **Debt Simplification & Settlements:** Minimum-transfer debt simplification, partial/full Settle Up modal, and `"My Share"` vs. `"Cash Paid"` analytics toggle.
+- **Splitwise CSV Import:** Import existing Splitwise CSV exports directly into Paisio groups.
+
+### 3. Loans, EMIs & Credit Cards
+- **Borrowed & Money Lent:** Reducing balance, flat rate, and zero-interest schedules supporting both `% p.a.` and `% p.m.` rates, with principal installments summing exactly to the loan principal.
+- **Prepayment & Payoff Strategies:** Interactive prepayment simulator (interest saved, months saved, new debt-free date), live Debt-to-Income (DTI) ratio, and **Avalanche vs. Snowball** payoff comparison.
+- **Polite Reminders & Credit Cards:** Respectful reminder sharing in English and Hindi, plus credit card limit and utilization tracking.
+
+### 4. Security, Analytics & Portable Backups
+- **Local Storage & Security:** `expo-sqlite` (WAL mode + versioned migrations), `expo-secure-store`, Apple Face ID / Touch ID & Android Biometrics, and balance masking.
+- **Analytics & Multi-Currency:** Category donut charts, income vs. expense bar charts, net worth tracking, and multi-currency display across `INR`, `USD`, `EUR`, `GBP`, `AED`, and `SGD`.
+- **Encrypted Backups & Localization:** Passphrase-encrypted `.paisio` backups with printable recovery keys, JSON/CSV/HTML exports, iOS Liquid Glass styling, and 24 Indian & global languages via `expo-localization` + `i18next`.

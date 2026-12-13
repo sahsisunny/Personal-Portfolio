@@ -1,0 +1,42 @@
+## Overview
+
+**Sourcebound** is a multi-user, privacy-first **"chat with your documents"** web application. Users sign up, upload PDF, Markdown, plain text, and DOCX documents (including table-heavy multi-page PDFs), and ask questions in plain language. Every answer is grounded strictly in the user's active documents with server-built citations, or refused when evidence is insufficient.
+
+---
+
+## Architecture
+
+```text
+Browser (Next.js App Router, Tailwind, SafeMarkdown, CSP)
+   │  httpOnly SameSite=Lax cookie + Origin CSRF check
+   ▼
+Express API (apps/api)
+   ├── /auth/*                 (bcryptjs, opaque SHA-256 sessions, rate-limited)
+   ├── /documents/*            (magic-byte / UTF-8 / ZIP check, UUID local volume)
+   ├── /chat, /conversations/* (SSE streaming, hybrid RRF retrieval, server citations)
+   └── Ingestion Worker        (Postgres FOR UPDATE SKIP LOCKED queue)
+          ├── Parsers: pdfjs-dist (.pdf), textParser (.txt/.md), mammoth (.docx)
+          ├── Page-aware + intact Markdown table chunker
+          └── EmbeddingProvider (Voyage AI voyage-4 | FakeEmbeddingProvider)
+   │
+   ▼
+PostgreSQL 16 + pgvector + tsvector
+```
+
+---
+
+## Key Engineering Decisions
+
+### 1. Single-Database Design (`ADR-2`)
+All application state—users, sessions, documents, versions, chunks, `pgvector` embeddings, `tsvector` full-text indexes, `FOR UPDATE SKIP LOCKED` ingestion jobs, and chat history—lives in a single PostgreSQL 16 instance. Semantic vector similarity and keyword search are merged via **Reciprocal Rank Fusion (RRF)**, trading multi-node horizontal scale for atomic version swaps and transactional hard deletes.
+
+### 2. Table-Safe PDF Ingestion (`ADR-1`)
+Using `pdfjs-dist` with `(x, y)` coordinate clustering, Sourcebound reconstructs Markdown tables intact across pages so financial or specification tables are not split mid-row during chunking. Scanned, encrypted, or corrupt PDFs are detected and rejected cleanly.
+
+### 3. Two-Stage Refusal & Grounded Citations (`ADR-5`)
+A pre-LLM retrieval score threshold combined with a strict grounded system prompt and server-side citation verification guarantees that if zero valid citations remain, the API returns `"I couldn't find this in your documents."` instead of hallucinating.
+
+### 4. Tenant Isolation, Versioning & Hard Delete (`ADR-8`)
+- **Tenant Isolation:** Every content table carries `user_id`, and every repository function requires `userId` explicitly, returning `404` for foreign IDs.
+- **Atomic Versioning:** Re-uploading a document keeps the previous version active while the new version ingests, then swaps atomically on `ready` and hard-deletes old chunks and files.
+- **Hard Delete:** Deleting a document atomically removes the document, versions, chunks, embeddings, and citing chat turns in a single transaction, followed by retried file unlinking.

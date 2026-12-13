@@ -1,0 +1,15 @@
+## Overview
+
+**Vivah Manager (विवाह मैनेजर)** is an offline-first **React Native + Expo SDK 58** mobile app built for managing North Indian and Bihar weddings—covering rituals, expenses, guests, the Vyavhar (Nyota) register, groceries, vendors, tasks, and local SIM bulk SMS in both Hindi and English.
+
+---
+
+## Key Features
+
+- **Offline-First SQLite + Drizzle ORM:** All data lives locally on the device (`WAL` mode, ULID IDs, 30-day soft-delete Trash recovery, `.wmbackup` zip backup & restore, and auto-backup nudges).
+- **Events & Drag-and-Drop Timeline:** Timeline list, Google Calendar-style Day Grid with 15-minute drag-and-drop rescheduling, Month Calendar, Bihar ritual templates, checklists, and local notifications.
+- **Expenses & Budget:** Commitments, partial/advance payments, receipt photos, Indian-grouped `MoneyInput` with Hindi/English amount-in-words, interactive SVG charts (Donut, Committed vs. Paid, Payment Mode), and customizable categories.
+- **Guests & Stay Management:** Ladki/Ladka/Both side mode, Phone Contacts import, Bulk Paste & One-Tap Copy, physical Card & Arrived tracking, and Stay room capacity management.
+- **Vyavhar / Nyota Register:** Rapid entry, person ledger, return list, and optional PIN/Biometric lock.
+- **Local SIM Bulk SMS:** Predefined Hindi/English templates per ritual, GSM-7/Unicode segment counter, native Android `DirectSmsModule` (`SmsManager`), and SIM composer fallback.
+- **Extra Wedding Tools:** Digital Nimantran Patrika PDF generator, Baraat/Vidai Vehicle & Driver tracker, Excel/CSV export & import, Bluetooth sync, and 4 festive color palettes.

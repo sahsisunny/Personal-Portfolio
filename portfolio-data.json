@@ -470,6 +470,167 @@
       "outcome": "Shipping the agent orchestrator proved that strict tenant isolation and caller-scoped JWT forwarding are non-negotiable at enterprise scale—retrofitting them later would have been far more costly than designing them in upfront. The hardest part wasn't the LLM integration but preserving context boundaries across 600+ microservices without leaking state between sessions. In future iterations I want to introduce structured tool-call tracing so every agent decision is auditable, and add a circuit-breaker layer to degrade gracefully when downstream APIs are slow rather than surfacing raw timeouts to users."
     },
     {
+      "id": "paisio",
+      "slug": "paisio",
+      "enabled": true,
+      "title": "Paisio",
+      "status": "completed",
+      "featured": true,
+      "visibility": "public",
+      "summary": "Private, offline-first personal finance, Splitwise-style group expense splitting, and loan/EMI manager for iOS and Android built with Expo SDK 58 and SQLite.",
+      "description": "One private, offline-first place to record personal money, split group expenses across all four split modes (Equal, Exact, Percentage, Shares), and manage loans, EMIs, and credit cards. Features a deterministic natural-language quick-add parser, minimum-transfer debt simplification, Avalanche vs. Snowball payoff comparison, passphrase-encrypted .paisio backups, biometric lock, and 24 Indian & global languages.",
+      "role": "Solo developer",
+      "tech": [
+        "React Native",
+        "Expo SDK 58",
+        "Expo Router",
+        "TypeScript",
+        "SQLite",
+        "i18next",
+        "Jest"
+      ],
+      "highlights": [
+        "Unified personal ledger with 8 accounting entry types so EMI principal repayments and group settlements never inflate spending or income.",
+        "On-device deterministic natural-language quick-add parser (e.g. 'dinner 1200 split with Rahul Priya') and Splitwise CSV import.",
+        "Loan & EMI engine supporting reducing balance, flat rate, and zero-interest schedules with prepayment simulation and Avalanche vs. Snowball payoff comparison.",
+        "Passphrase-encrypted .paisio backups with printable recovery keys, Apple Face ID / Android Biometrics lock, and 24-language localization."
+      ],
+      "links": {
+        "repo": "https://github.com/sahsisunny/paisio",
+        "live": "https://paisio.sunnysahsi.com",
+        "caseStudy": "/projects/paisio"
+      },
+      "images": [
+        "/images/projects/paisio-cover.png"
+      ],
+      "period": {
+        "start": "2026-12",
+        "end": "2026-12"
+      },
+      "outcome": "Published on Google Play as a fully offline-first finance companion without cloud lock-in or telemetry. Designing a single accounting truth across personal ledgers, group splits, and loan principal repayments eliminated the double-counting bugs common in consumer expense trackers."
+    },
+    {
+      "id": "sourcebound",
+      "slug": "sourcebound",
+      "enabled": true,
+      "title": "Sourcebound",
+      "status": "completed",
+      "featured": true,
+      "visibility": "public",
+      "summary": "Multi-user, privacy-first RAG 'chat with your documents' platform using Next.js, Express, and PostgreSQL/pgvector with table-safe chunking, versioning, and server-verified citations.",
+      "description": "A privacy-first document Q&A application where users upload PDF, Markdown, plain text, and DOCX files and ask natural-language questions grounded strictly in their active documents. Uses a single PostgreSQL 16 + pgvector + tsvector database with Reciprocal Rank Fusion (RRF), coordinate-clustered Markdown table reconstruction, two-stage refusal gates, atomic document versioning, and transactional hard delete.",
+      "role": "Solo developer",
+      "tech": [
+        "Next.js",
+        "Express",
+        "TypeScript",
+        "PostgreSQL",
+        "pgvector",
+        "Docker",
+        "Voyage AI",
+        "OpenAI"
+      ],
+      "highlights": [
+        "Coordinate-clustered PDF parser (pdfjs-dist) that reconstructs intact Markdown tables across pages and detects scanned or corrupt uploads.",
+        "Hybrid retrieval combining pgvector semantic similarity and PostgreSQL tsvector full-text search merged via Reciprocal Rank Fusion (RRF).",
+        "Two-stage refusal gate and server-verified citation builder ensuring answers are strictly grounded in retrieved chunks or refused cleanly.",
+        "Explicit userId tenant isolation on every repository query, atomic version swaps, and transactional hard delete across DB rows and uploaded files."
+      ],
+      "links": {
+        "repo": "https://github.com/sahsisunny/sourcebound",
+        "live": null,
+        "caseStudy": "/projects/sourcebound"
+      },
+      "images": [
+        "/images/projects/sourcebound-cover.png"
+      ],
+      "period": {
+        "start": "2026-12",
+        "end": "2026-12"
+      },
+      "outcome": "Consolidating relational state, job queues (FOR UPDATE SKIP LOCKED), full-text search, and pgvector embeddings into a single PostgreSQL 16 instance made atomic version swaps and transactional hard deletes straightforward without distributed state drift."
+    },
+    {
+      "id": "dewey",
+      "slug": "dewey",
+      "enabled": true,
+      "title": "Dewey",
+      "status": "completed",
+      "featured": true,
+      "visibility": "public",
+      "summary": "Calm, 100% on-device macOS file organizer built with Swift 6 and SwiftUI using Apple Foundation Models, Vision OCR, and SQLite FTS5.",
+      "description": "A native macOS file organizer that inspects documents, receipts, invoices, screenshots, and media locally, suggests clean filenames and destination folders on a spatial sorting canvas, and never deletes user files. Powered by Apple Foundation Models, Vision OCR, persistent undo logs, Touch ID private vault isolation, and FTS5 search.",
+      "role": "Solo developer",
+      "tech": [
+        "Swift 6",
+        "SwiftUI",
+        "Apple Foundation Models",
+        "Vision OCR",
+        "SQLite FTS5",
+        "macOS"
+      ],
+      "highlights": [
+        "Spatial Sorting Canvas and Review List with animated file cards, inline editing, and a side-by-side Preview & Rationale inspector.",
+        "100% on-device naming pipeline combining Apple Foundation Models, Vision OCR, PDF/text extraction, and deterministic rules with zero cloud uploads.",
+        "Persistent FileOperationService with intent/completion logging, dry-run mode, collision-safe naming, and one-click Undo.",
+        "Auto-Sort folder watcher with configurable quiet hours, duplicate/installer cleanup (move-only), Touch ID Private Vault, and Spotlight/FTS5 search."
+      ],
+      "links": {
+        "repo": "https://github.com/sahsisunny/dewey",
+        "live": "https://github.com/sahsisunny/dewey/releases/tag/v1.0.0",
+        "caseStudy": "/projects/dewey"
+      },
+      "images": [
+        "/images/projects/dewey-cover.jpg"
+      ],
+      "period": {
+        "start": "2026-12",
+        "end": "2026-12"
+      },
+      "outcome": "Shipped v1.0.0 with native macOS DMG and cross-platform desktop releases. Routing every rename and move through an intent-logged operation service guaranteed that users can always trust automated file organization with instant undo."
+    },
+    {
+      "id": "vivah-manager",
+      "slug": "vivah-manager",
+      "enabled": true,
+      "title": "Vivah Manager",
+      "status": "completed",
+      "featured": true,
+      "visibility": "public",
+      "summary": "Offline-first React Native + Expo app for managing Indian weddings—rituals, budgets, guests, Vyavhar (Nyota) register, vendors, and local SIM bulk SMS.",
+      "description": "Built for North Indian and Bihar weddings, Vivah Manager brings together day-wise ritual timelines, 15-minute drag-and-drop scheduling, Indian-grouped budget & advance tracking, guest & stay room management, a PIN/biometric-locked Vyavhar (Nyota) register, scaling grocery lists, and native Android local SIM bulk SMS in Hindi and English.",
+      "role": "Solo developer",
+      "tech": [
+        "React Native",
+        "Expo SDK 58",
+        "TypeScript",
+        "SQLite",
+        "Drizzle ORM",
+        "Zustand",
+        "Zod",
+        "i18next"
+      ],
+      "highlights": [
+        "Offline-first SQLite + Drizzle ORM storage in WAL mode with ULID IDs, 30-day soft-delete Trash recovery, and .wmbackup zip export/restore.",
+        "Google Calendar-style Day Grid with 15-minute drag-and-drop rescheduling, Bihar ritual templates, and readiness checklists.",
+        "Indian-grouped MoneyInput with Hindi/English amount-in-words, commitment vs. paid SVG charts, and biometric-locked Vyavhar/Nyota register.",
+        "Native Android DirectSmsModule (SmsManager) for local SIM bulk SMS invitations with GSM-7/Unicode segment counting and digital Nimantran Patrika PDF generation."
+      ],
+      "links": {
+        "repo": "https://github.com/sahsisunny/vivah-manager",
+        "live": null,
+        "caseStudy": "/projects/vivah-manager"
+      },
+      "images": [
+        "/images/projects/vivah-manager-cover.png"
+      ],
+      "period": {
+        "start": "2026-11",
+        "end": "2026-12"
+      },
+      "outcome": "Designed around real family wedding workflows in Bihar where connectivity is unreliable and coordination happens across elders, vendors, and guests in both Hindi and English. Keeping all state offline-first with portable .wmbackup archives and Bluetooth sync removed any dependency on cloud accounts."
+    },
+    {
       "id": "care-ring",
       "slug": "care-ring",
       "enabled": true,
