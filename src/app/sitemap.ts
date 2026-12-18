@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: "/rides", priority: 0.8, freq: "monthly" as const, enabled: isFeatureEnabled("rides") },
     { route: "/rides/bike", priority: 0.7, freq: "monthly" as const, enabled: isFeatureEnabled("rides") },
     { route: "/rides/gear", priority: 0.7, freq: "monthly" as const, enabled: isFeatureEnabled("rides") },
-    { route: "/rides/upcoming", priority: 0.7, freq: "monthly" as const, enabled: isFeatureEnabled("rides") },
+    { route: "/rides/checklist", priority: 0.7, freq: "monthly" as const, enabled: isFeatureEnabled("rides") },
     { route: "/resume", priority: 0.8, freq: "monthly" as const, enabled: isFeatureEnabled("resume") },
     { route: "/cover-letter", priority: 0.7, freq: "monthly" as const, enabled: isFeatureEnabled("coverLetter") },
   ];

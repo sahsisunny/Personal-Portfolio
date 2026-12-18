@@ -43,7 +43,8 @@
     "stats": true,
     "now": true,
     "resume": true,
-    "coverLetter": true
+    "coverLetter": true,
+    "cookieConsent": true
   },
   "person": {
     "name": "Sunny Sahsi",
@@ -433,7 +434,7 @@
       "featured": true,
       "visibility": "public-after-review",
       "visibilityNote": "Validated in multi-service staging environment. Architecture blueprint, zero-trust security invariants, and tool execution layer documented below.",
-      "summary": "A dedicated Go backend service that orchestrates natural-language queries across 600+ microservice APIs, enforcing caller-scoped zero-trust RBAC.",
+      "summary": "Go backend orchestrating natural-language queries across 600+ microservice APIs with zero-trust RBAC.",
       "description": "A dedicated Go orchestration service connecting operational teams to multi-service enterprise backends. The agent translates natural-language queries into controlled API operations across 600+ microservice endpoints, injects tenant isolation in server code to prevent prompt drift, and streams verified structured cards to the client.",
       "role": "Solo developer",
       "tech": [
@@ -463,11 +464,95 @@
       "images": [
         "/images/projects/ai-chatbot-agent.svg"
       ],
+      "icon": "/images/projects/icons/ai-chatbot-agent.svg",
       "period": {
         "start": "2024",
         "end": null
       },
       "outcome": "Shipping the agent orchestrator proved that strict tenant isolation and caller-scoped JWT forwarding are non-negotiable at enterprise scale—retrofitting them later would have been far more costly than designing them in upfront. The hardest part wasn't the LLM integration but preserving context boundaries across 600+ microservices without leaking state between sessions. In future iterations I want to introduce structured tool-call tracing so every agent decision is auditable, and add a circuit-breaker layer to degrade gracefully when downstream APIs are slow rather than surfacing raw timeouts to users."
+    },
+    {
+      "id": "devdock",
+      "slug": "devdock",
+      "enabled": true,
+      "title": "DevDock",
+      "status": "completed",
+      "featured": true,
+      "visibility": "public",
+      "summary": "Cross-platform workspace & project command center for macOS (Swift 6), Windows, and Linux (Electron).",
+      "description": "DevDock organizes local projects, .code-workspace manifests, multi-account GitHub repositories, and preferred IDEs into clean Profiles—without ever touching or deleting your source code. Ships both a native Swift 6 + SwiftUI macOS app (SQLite, Keychain, Menu Bar Status Widget, Apple Foundation Models) and a cross-platform Electron + React desktop app for Windows and Linux, backed by a unified CI/release pipeline and landing site at devdock.sunnysahsi.com.",
+      "role": "Solo developer",
+      "tech": [
+        "Swift 6",
+        "SwiftUI",
+        "Electron",
+        "React",
+        "TypeScript",
+        "SQLite",
+        "Apple Foundation Models",
+        "GitHub Actions"
+      ],
+      "highlights": [
+        "Profiles & .code-workspace orchestration organizing Personal, Office, Freelance, and Learning workspaces with custom icons, categories, and one-click IDE launch.",
+        "5-tab Project Command Center (Overview, Notes, Deployments, Links & Resources, Settings) with color-coded interactive checklists and live GitHub Actions runs.",
+        "Multi-account GitHub (PAT / gh CLI) with per-profile local Git identity, branch/dirty-status inspection, and Menu Bar / System Tray quick launchers.",
+        "Unified GitHub Actions release pipeline shipping native macOS DMG/ZIP (Swift 6) plus Windows and Linux (x64 & ARM64) Electron installers with SHA256SUMS."
+      ],
+      "links": {
+        "repo": "https://github.com/sahsisunny/devdock",
+        "live": "https://devdock.sunnysahsi.com",
+        "caseStudy": "/projects/devdock"
+      },
+      "images": [
+        "/images/projects/devdock-cover.png"
+      ],
+      "icon": "/images/projects/icons/devdock.png",
+      "period": {
+        "start": "2026-12",
+        "end": "2026-12"
+      },
+      "outcome": "Shipped v1.1.2 across macOS (native Swift 6), Windows, and Linux (Electron) with feature parity, automated SHA-256 checksums, and in-app updates—eliminating context-switching friction across multi-account repositories and local IDEs."
+    },
+    {
+      "id": "reclaim",
+      "slug": "reclaim",
+      "enabled": true,
+      "title": "Reclaim",
+      "status": "completed",
+      "featured": true,
+      "visibility": "public",
+      "summary": "Native Swift 6 APFS storage analyzer and safe macOS cleanup app with Sunburst views and Trash-First Undo.",
+      "description": "Reclaim lets you see every byte on your Mac, understand what it is, and clean it safely with an undo. Built in Swift 6, SwiftUI, and AppKit, it pairs a parallel getattrlistbulk APFS scanner (56-byte ScanNodes, hard-link deduplication, 0-byte iCloud placeholder awareness) with synced Sunburst, Treemap, and % Bar List views, compiled-in SafetyGuard protections, 3-stage SHA-256 duplicate & dHash photo detection, and on-device Apple Intelligence explanations.",
+      "role": "Solo developer",
+      "tech": [
+        "Swift 6",
+        "SwiftUI",
+        "AppKit",
+        "APFS",
+        "Apple Foundation Models",
+        "FSEvents",
+        "WidgetKit"
+      ],
+      "highlights": [
+        "Low-impact parallel getattrlistbulk APFS scanner with 56-byte ScanNodes, hard-link deduplication, firmlink protection, and 0-byte iCloud placeholder awareness.",
+        "Three synchronized explorer views—Sunburst, squarified Treemap, and virtualized AppKit Outline List with color-coded % of Parent bars and Quick Look.",
+        "Compiled-in SafetyGuard hard-blocking OS/SIP roots, Photos/Mail/Messages DBs, and open files, paired with 30-day active node_modules protection and Trash-First Undo receipts.",
+        "3-stage SHA-256 exact duplicates, perceptual 64-bit dHash similar photos, FSEvents incremental rescans, Ed25519-signed rule packs, and dual macOS 15+ / macOS 26+ (FoundationModels) builds."
+      ],
+      "links": {
+        "repo": "https://github.com/sahsisunny/reclaim",
+        "live": "https://reclaim.sunnysahsi.com",
+        "caseStudy": "/projects/reclaim"
+      },
+      "images": [
+        "/images/projects/reclaim-cover.png"
+      ],
+      "icon": "/images/projects/icons/reclaim.png",
+      "period": {
+        "start": "2026-12",
+        "end": "2026-12"
+      },
+      "outcome": "Shipped v0.1.0 with dual native macOS 15+ (Sequoia) and macOS 26+ (Tahoe Apple Intelligence) DMG builds, a reclaim-bench CLI, and an interactive web workbench at reclaim.sunnysahsi.com—proving disk cleanup tools can be both fast and strictly non-destructive."
     },
     {
       "id": "paisio",
@@ -477,7 +562,7 @@
       "status": "completed",
       "featured": true,
       "visibility": "public",
-      "summary": "Private, offline-first personal finance, Splitwise-style group expense splitting, and loan/EMI manager for iOS and Android built with Expo SDK 58 and SQLite.",
+      "summary": "Offline-first personal finance, Splitwise-style group expense, and loan/EMI manager for iOS & Android.",
       "description": "One private, offline-first place to record personal money, split group expenses across all four split modes (Equal, Exact, Percentage, Shares), and manage loans, EMIs, and credit cards. Features a deterministic natural-language quick-add parser, minimum-transfer debt simplification, Avalanche vs. Snowball payoff comparison, passphrase-encrypted .paisio backups, biometric lock, and 24 Indian & global languages.",
       "role": "Solo developer",
       "tech": [
@@ -503,6 +588,7 @@
       "images": [
         "/images/projects/paisio-cover.png"
       ],
+      "icon": "/images/projects/icons/paisio.png",
       "period": {
         "start": "2026-12",
         "end": "2026-12"
@@ -517,7 +603,7 @@
       "status": "completed",
       "featured": true,
       "visibility": "public",
-      "summary": "Multi-user, privacy-first RAG 'chat with your documents' platform using Next.js, Express, and PostgreSQL/pgvector with table-safe chunking, versioning, and server-verified citations.",
+      "summary": "Privacy-first RAG document chat with Next.js, Express, and pgvector using table-safe chunking and citations.",
       "description": "A privacy-first document Q&A application where users upload PDF, Markdown, plain text, and DOCX files and ask natural-language questions grounded strictly in their active documents. Uses a single PostgreSQL 16 + pgvector + tsvector database with Reciprocal Rank Fusion (RRF), coordinate-clustered Markdown table reconstruction, two-stage refusal gates, atomic document versioning, and transactional hard delete.",
       "role": "Solo developer",
       "tech": [
@@ -544,6 +630,7 @@
       "images": [
         "/images/projects/sourcebound-cover.png"
       ],
+      "icon": "/images/projects/icons/sourcebound.svg",
       "period": {
         "start": "2026-12",
         "end": "2026-12"
@@ -558,7 +645,7 @@
       "status": "completed",
       "featured": true,
       "visibility": "public",
-      "summary": "Calm, 100% on-device macOS file organizer built with Swift 6 and SwiftUI using Apple Foundation Models, Vision OCR, and SQLite FTS5.",
+      "summary": "100% on-device macOS file organizer in Swift 6 using Apple Foundation Models, Vision OCR, and FTS5.",
       "description": "A native macOS file organizer that inspects documents, receipts, invoices, screenshots, and media locally, suggests clean filenames and destination folders on a spatial sorting canvas, and never deletes user files. Powered by Apple Foundation Models, Vision OCR, persistent undo logs, Touch ID private vault isolation, and FTS5 search.",
       "role": "Solo developer",
       "tech": [
@@ -583,6 +670,7 @@
       "images": [
         "/images/projects/dewey-cover.jpg"
       ],
+      "icon": "/images/projects/icons/dewey.png",
       "period": {
         "start": "2026-12",
         "end": "2026-12"
@@ -597,7 +685,7 @@
       "status": "completed",
       "featured": true,
       "visibility": "public",
-      "summary": "Offline-first React Native + Expo app for managing Indian weddings—rituals, budgets, guests, Vyavhar (Nyota) register, vendors, and local SIM bulk SMS.",
+      "summary": "Offline-first Indian wedding planner for rituals, budgets, guests, Vyavhar register, and local SIM SMS.",
       "description": "Built for North Indian and Bihar weddings, Vivah Manager brings together day-wise ritual timelines, 15-minute drag-and-drop scheduling, Indian-grouped budget & advance tracking, guest & stay room management, a PIN/biometric-locked Vyavhar (Nyota) register, scaling grocery lists, and native Android local SIM bulk SMS in Hindi and English.",
       "role": "Solo developer",
       "tech": [
@@ -624,6 +712,7 @@
       "images": [
         "/images/projects/vivah-manager-cover.png"
       ],
+      "icon": "/images/projects/icons/vivah-manager.png",
       "period": {
         "start": "2026-11",
         "end": "2026-12"
@@ -638,7 +727,7 @@
       "status": "completed",
       "featured": true,
       "visibility": "public",
-      "summary": "Privacy-first real-time family location intelligence, commute safety, and trip coordination platform with sub-50ms WebSocket telemetry, unlimited geofenced safe places, and sub-1% battery drain.",
+      "summary": "Real-time family location sharing, geofenced safe places, and commute safety with WebSocket telemetry.",
       "description": "Engineered for families navigating everyday commutes—children going to school, young adults commuting to college, parents heading to the office, and friends on highway road trips. Built to eliminate the hazardous anxiety of 'Did you reach safely?' calls while solving the three fatal flaws of commercial tracking apps: rapid battery depletion (<4 hrs), selling private location data to insurance and ad brokers, and steep $25/mo paywalls. Combines hardware-accelerated motion coprocessor gating (<1% battery/hr), dynamic trip groups for live journey tracking, sub-50ms WebSocket broadcast, PostGIS safe-zone geofencing, and one-touch emergency sirens.",
       "role": "Solo developer",
       "tech": [
@@ -667,6 +756,7 @@
       "images": [
         "/images/projects/care-ring-cover.png"
       ],
+      "icon": "/images/projects/icons/care-ring.png",
       "period": {
         "start": "2024-03",
         "end": "2024-09"
@@ -681,7 +771,7 @@
       "status": "completed",
       "featured": true,
       "visibility": "public",
-      "summary": "A personal digital operating system for household assets, purchase invoices, warranty lifecycles, and automated maintenance schedules with multimodal AI invoice OCR.",
+      "summary": "Household asset, invoice, and warranty tracker with automated maintenance alerts and AI receipt OCR.",
       "description": "Turborepo monorepo encompassing a Next.js 14 web dashboard, React Native mobile app with camera viewfinder capture, and a modular Node.js/TypeScript backend. Features Gemini 2.5 Flash multimodal OCR for invoice extraction and Redis/BullMQ background queues for automated warranty expiration and appliance maintenance reminders.",
       "role": "Solo developer",
       "tech": [
@@ -710,6 +800,7 @@
       "images": [
         "/images/projects/home-assets.svg"
       ],
+      "icon": "/images/projects/icons/home-assets.svg",
       "period": {
         "start": "2024-06",
         "end": "2024-11"
@@ -724,7 +815,7 @@
       "status": "completed",
       "featured": true,
       "visibility": "public",
-      "summary": "High-velocity GitHub developer cockpit aggregating multi-repo pull requests, assigned issues, and organization velocity metrics into an instantaneous triage dashboard.",
+      "summary": "GitHub triage dashboard aggregating multi-repo pull requests, assigned issues, and team velocity.",
       "description": "Inspired during active engineering contributions at Real Dev Squad, GitTrackr solves developer context-switching and tab explosion across distributed repositories. Interfacing with GitHub's Search and Users APIs via scoped OAuth, it provides unified issue/PR tracking, multi-state status filters, lead-time velocity telemetry, and developer activity metrics with zero server database storage.",
       "role": "Software Engineer (Solo Developer)",
       "tech": [
@@ -751,6 +842,7 @@
       "images": [
         "/images/projects/gittrackr-dashboard.png"
       ],
+      "icon": "/images/projects/icons/gittrackr.png",
       "period": {
         "start": "2023-08",
         "end": "2024-01"
@@ -765,7 +857,7 @@
       "status": "completed",
       "featured": true,
       "visibility": "public",
-      "summary": "An open-source link-in-bio platform engineered with Next.js 14, MongoDB Atlas, and NextAuth for creators seeking live mobile previews, custom theming, and complete data sovereignty.",
+      "summary": "Open-source link-in-bio platform built with Next.js, MongoDB Atlas, and live mobile theme previews.",
       "description": "LinkHub eliminates the privacy invasion, rigid paywalls, and aggressive monetization of legacy biolink tools. Built with Next.js App Router, server-side dynamic routing, and authenticated Server Actions, it provides instant handle claims, live mobile preview sync, custom mesh gradient theming, and drag-and-drop link curation with zero third-party trackers.",
       "role": "Software Engineer & Creator",
       "tech": [
@@ -792,6 +884,7 @@
       "images": [
         "/images/projects/linkhub-hero.png"
       ],
+      "icon": "/images/projects/icons/linktree.svg",
       "period": {
         "start": "2023-11",
         "end": "2024-03"
@@ -806,7 +899,7 @@
       "status": "completed",
       "featured": true,
       "visibility": "public",
-      "summary": "My journey at Real Dev Squad: 5 AM daily standups, passing the Vanilla JS Lift Simulation gatekeeper challenge, earning 5 votes for GitHub org membership, engineering across Vanilla JS, Ember.js, React, Next.js, and Golang, and the Bangalore community meetup.",
+      "summary": "Open-source engineering journey at Real Dev Squad across Vanilla JS, Ember.js, Next.js, and Go.",
       "description": "When I joined Real Dev Squad, engineering discipline was paramount: every day began with a 5:00 AM standup call, and before touching production code, contributors had to architect and deliver a fully functional multi-floor Lift Simulation in pure Vanilla JavaScript. Once approved, I progressed across Vanilla JS (website-www), Ember.js (website-my), React/Next.js (website-status, website-dashboard), and Golang (tiny-site-backend). Consistent contributions earned me 5+ peer endorsement votes to become an official Member with GitHub organization privileges. I also attended the sponsored in-person Bangalore meetup with Ankush Dharkar, Amit Prakash, and Prakash.",
       "role": "Open Source Contributor & Core Member",
       "tech": [
@@ -837,6 +930,7 @@
       "images": [
         "/images/projects/real-dev-squad-cover.png"
       ],
+      "icon": "/images/projects/icons/real-dev-squad.png",
       "period": {
         "start": "2022-12",
         "end": "2024-07"
@@ -1527,151 +1621,159 @@
         "rating": "5/5 Expedition Rating"
       }
     ],
-    "plannedRides": [
+    "rideChecklist": [
       {
-        "id": "spiti-valley-sach-pass",
-        "slug": "spiti-valley-sach-pass",
+        "id": "spiti-valley",
         "enabled": true,
-        "title": "Spiti Valley & Sach Pass Circuit",
-        "status": "Route Reconnaissance & Scouting",
-        "origin": "Patna, Bihar",
-        "destination": "Spiti Valley & Sach Pass (Himachal Pradesh)",
-        "targetDate": "Autumn 2025",
-        "targetKm": 3200,
-        "durationDays": 16,
-        "targetElevationMeters": 4551,
-        "summary": "Tackling the most treacherous cliff-carved mountain roads on earth: Hindustan-Tibet Highway, high-altitude desert of Kaza, Kunzum La, and the notorious Sach Pass cliff-hangers.",
-        "description": "A high-risk, high-reward trans-Himalayan circuit that tests motorcycle clearance, water-crossing navigation, and high-altitude solo endurance. Entering through Shimla and the Kinnaur gorge, ascending to Tabo and Key Monastery at 12,000 ft, traversing Kunzum Pass (14,931 ft), and descending through the sheer rock walls of Sach Pass (14,482 ft) in Pangi Valley.",
-        "image": "/images/rides/spiti-cover.svg",
-        "readinessPercent": 75,
-        "highlights": [
-          "Navigating the sheer cliff-cut corridors of the Hindustan-Tibet highway.",
-          "Summiting Kunzum La (14,931 ft) and camping near the Chandratal glacial crescent.",
-          "Conquering Sach Pass (14,482 ft) — known as India's most treacherous single-lane mountain road.",
-          "Field testing cold-weather engine thermal management and air filtration in Spiti desert dust."
-        ],
-        "checkpoints": [
-          {
-            "point": "Patna Flag-Off",
-            "altitude": "53 m",
-            "note": "Plains transit through Uttar Pradesh."
-          },
-          {
-            "point": "Shimla & Narkanda",
-            "altitude": "2,708 m",
-            "note": "Himalayan gateway & mountain baseline."
-          },
-          {
-            "point": "Kalpa & Kinnaur Valley",
-            "altitude": "2,960 m",
-            "note": "Cliff corridors alongside the roaring Satluj river."
-          },
-          {
-            "point": "Kaza (Spiti Capital)",
-            "altitude": "3,650 m",
-            "note": "High-altitude desert base camp & monastery plateaus."
-          },
-          {
-            "point": "Kunzum La Summit",
-            "altitude": "4,551 m",
-            "note": "High mountain pass linking Spiti to Lahaul."
-          },
-          {
-            "point": "Sach Pass Summit",
-            "altitude": "4,414 m",
-            "note": "Treacherous unpaved rocky cliff-hangers."
-          }
-        ],
-        "preparationList": [
-          {
-            "task": "Physical high-altitude respiratory endurance training",
-            "done": true
-          },
-          {
-            "task": "Royal Enfield Meteor 350 heavy-duty sump bash plate installed",
-            "done": true
-          },
-          {
-            "task": "Auxiliary high-penetration amber fog illumination wired",
-            "done": true
-          },
-          {
-            "task": "Inner-line permits & Pangi Valley road status monitoring",
-            "done": false
-          },
-          {
-            "task": "Satellite SOS beacon & high-altitude emergency oxygen canister",
-            "done": false
-          }
-        ]
+        "title": "Spiti Valley & Kunzum La",
+        "region": "Himalayas",
+        "location": "Himachal Pradesh",
+        "routeSummary": "Shimla • Kinnaur • Tabo • Kaza • Key Monastery • Kunzum La",
+        "completed": false,
+        "statusLabel": "Planning",
+        "notes": "High-altitude cold desert loop through the Kinnaur cliffs and Kaza, exiting over Kunzum Pass toward Manali (with Sach Pass as an optional Pangi extension)."
       },
       {
-        "id": "bhutan-eastern-circuit",
-        "slug": "bhutan-eastern-circuit",
+        "id": "nepal-circuit",
         "enabled": true,
-        "title": "Bhutan & Eastern Himalayas Expedition",
-        "status": "Route Mapping & Permit Research",
-        "origin": "Patna, Bihar",
-        "destination": "Thimphu, Paro & Chele La (Kingdom of Bhutan)",
-        "targetDate": "Spring 2026",
-        "targetKm": 2400,
-        "durationDays": 12,
-        "targetElevationMeters": 3988,
-        "summary": "Cross-border expedition from Patna across the Dooars tea gardens into the Kingdom of Bhutan, ascending to Chele La Pass at 13,084 ft.",
-        "description": "An international motorcycle journey threading through North Bengal tea country to Phuentsholing, climbing into the mystical fortress valleys of Thimphu and Paro, and ascending the highest motorable road in Bhutan at Chele La with panoramas of Mt. Jomolhari.",
-        "image": "/images/rides/spiti-cover.svg",
-        "readinessPercent": 40,
-        "highlights": [
-          "International overland border crossing at Phuentsholing on two wheels.",
-          "Riding the immaculate winding alpine curves through Thimphu and Punakha Dzongs.",
-          "Summiting Chele La Pass at 13,084 ft overlooking the sacred Himalayan snow peaks.",
-          "Experiencing Bhutan's Carbon-Negative roads and preservation-first mountain ethos."
-        ],
-        "checkpoints": [
-          {
-            "point": "Patna Flag-Off",
-            "altitude": "53 m",
-            "note": "Eastbound transit across Bihar."
-          },
-          {
-            "point": "Siliguri & Dooars",
-            "altitude": "122 m",
-            "note": "Tea garden highways at the foothills."
-          },
-          {
-            "point": "Phuentsholing Border",
-            "altitude": "293 m",
-            "note": "Border entry & motorcycle immigration."
-          },
-          {
-            "point": "Thimphu",
-            "altitude": "2,334 m",
-            "note": "Capital city in alpine valley."
-          },
-          {
-            "point": "Chele La Pass",
-            "altitude": "3,988 m",
-            "note": "Highest motorable mountain pass in Bhutan."
-          }
-        ],
-        "preparationList": [
-          {
-            "task": "Overland motorcycle international entry permit documentation",
-            "done": false
-          },
-          {
-            "task": "Route mapping across Paro, Punakha, and Dochula Pass",
-            "done": true
-          },
-          {
-            "task": "Mandatory local licensed motorcycle guide coordination",
-            "done": false
-          },
-          {
-            "task": "Cold-weather rain gear and high-altitude thermal loadout",
-            "done": true
-          }
-        ]
+        "title": "Nepal Circuit (Kathmandu, Pokhara & Mustang)",
+        "region": "Cross-Border",
+        "location": "Nepal",
+        "routeSummary": "Patna • Raxaul Border • Kathmandu • Pokhara • Jomsom / Muktinath",
+        "completed": false,
+        "statusLabel": "Planning",
+        "notes": "Overland cross-border ride from Bihar into Nepal, riding the Prithvi Highway to Pokhara and climbing the Kali Gandaki valley into Lower Mustang."
+      },
+      {
+        "id": "seven-sisters",
+        "enabled": true,
+        "title": "Seven Sisters (North-East India)",
+        "region": "North-East",
+        "location": "Assam • Meghalaya • Arunachal • Nagaland • Manipur • Mizoram • Tripura",
+        "routeSummary": "Guwahati • Shillong & Sohra • Kaziranga • Tawang (Sela Pass) • Kohima",
+        "completed": false,
+        "statusLabel": "Planning",
+        "notes": "Multi-state eastern circuit covering Meghalaya's misty plateaus, Arunachal's Sela Pass & Tawang, and the eastern frontier hill states."
+      },
+      {
+        "id": "gujarat-rann-coast",
+        "enabled": true,
+        "title": "Gujarat & Rann of Kutch",
+        "region": "West India",
+        "location": "Gujarat",
+        "routeSummary": "Ahmedabad • Bhuj • White Rann • Dholavira • Gir • Dwarka • Somnath",
+        "completed": false,
+        "statusLabel": "Planning",
+        "notes": "Salt flats of the Great Rann of Kutch, the Road to Heaven causeway to Dholavira, and the Arabian Sea coast down the Saurashtra peninsula."
+      },
+      {
+        "id": "mumbai-sahyadri",
+        "enabled": true,
+        "title": "Mumbai & Sahyadri Ghats",
+        "region": "West Coast",
+        "location": "Maharashtra",
+        "routeSummary": "Pune • Lonavala • Tamhini Ghat • Malshej Ghat • Marine Drive",
+        "completed": false,
+        "statusLabel": "Planning",
+        "notes": "Western Ghats mountain passes and misty Sahyadri ridge roads dropping down to Mumbai's coastal promenade."
+      },
+      {
+        "id": "goa-konkan-coast",
+        "enabled": true,
+        "title": "Goa via Konkan Coast",
+        "region": "West Coast",
+        "location": "Maharashtra → Goa",
+        "routeSummary": "Alibaug • Ratnagiri • Malvan • Panaji • Palolem",
+        "completed": false,
+        "statusLabel": "Planning",
+        "notes": "Winding coastal state highways and creek ferry crossings down the Konkan shoreline into Goa."
+      },
+      {
+        "id": "bhutan-circuit",
+        "enabled": true,
+        "title": "Bhutan (Thimphu, Paro & Chele La)",
+        "region": "Cross-Border",
+        "location": "Kingdom of Bhutan",
+        "routeSummary": "Siliguri • Phuentsholing • Thimphu • Dochula • Punakha • Paro • Chele La",
+        "completed": false,
+        "statusLabel": "Planning",
+        "notes": "Cross-border ride from North Bengal into Bhutan's pine valleys, dzongs, and Chele La Pass."
+      },
+      {
+        "id": "rajasthan-jaisalmer",
+        "enabled": true,
+        "title": "Rajasthan Desert Circuit (Jaisalmer & Sam)",
+        "region": "West India",
+        "location": "Rajasthan",
+        "routeSummary": "Jaipur • Pushkar • Jodhpur • Jaisalmer • Longewala • Tanot",
+        "completed": false,
+        "statusLabel": "Planning",
+        "notes": "Two-wheel run across Marwar's open desert highways out to Jaisalmer, Sam dunes, and the western border tarmac on the Meteor 350."
+      },
+      {
+        "id": "ladakh-circuit",
+        "enabled": true,
+        "title": "Ladakh Circuit (Khardung La & Pangong Tso)",
+        "region": "Himalayas",
+        "location": "Ladakh • Jammu & Kashmir",
+        "routeSummary": "Delhi • Manali • Sarchu • Leh • Khardung La • Pangong Tso • Srinagar",
+        "completed": true,
+        "completedYear": 2026,
+        "distanceKm": 3971,
+        "rideSlug": "delhi-to-ladakh-circuit",
+        "notes": "Completed solo trans-Himalayan loop on the Meteor 350 across Khardung La and Pangong Tso (5,840 km total door-to-door from Patna)."
+      },
+      {
+        "id": "rameshwaram-dhanushkodi",
+        "enabled": true,
+        "title": "Rameshwaram & Dhanushkodi",
+        "region": "South India",
+        "location": "Tamil Nadu",
+        "routeSummary": "Bangalore • Madurai • Pamban Bridge • Dhanushkodi",
+        "completed": true,
+        "completedYear": 2026,
+        "distanceKm": 868,
+        "rideSlug": "bangalore-to-rameshwaram",
+        "notes": "Rode across the Pamban sea bridge out to Arichal Munai where the Bay of Bengal meets the Indian Ocean."
+      },
+      {
+        "id": "kolli-hills",
+        "enabled": true,
+        "title": "Kolli Hills (70 Hairpin Bends)",
+        "region": "South India",
+        "location": "Eastern Ghats, Tamil Nadu",
+        "routeSummary": "Namakkal • 70 Continuous Hairpins • Agaya Gangai",
+        "completed": true,
+        "completedYear": 2026,
+        "distanceKm": 95,
+        "rideSlug": "kolli-hills-70-hairpin-bends",
+        "notes": "Climbed and descended all 70 stacked switchbacks in the Eastern Ghats."
+      },
+      {
+        "id": "patna-bangalore-corridor",
+        "enabled": true,
+        "title": "Patna ⇄ Bangalore Cross-Country",
+        "region": "Cross-Country",
+        "location": "Bihar • UP • MP • Maharashtra • Telangana • AP • Karnataka",
+        "routeSummary": "Patna • Varanasi • Jabalpur • Nagpur • Hyderabad • Bangalore",
+        "completed": true,
+        "completedYear": 2026,
+        "distanceKm": 2189,
+        "rideSlug": "patna-to-bangalore",
+        "notes": "Solo north–south highway transit across seven states (plus a 2,662 km northbound return leg)."
+      },
+      {
+        "id": "nandi-hills-adiyogi",
+        "enabled": true,
+        "title": "Nandi Hills & Adiyogi",
+        "region": "South India",
+        "location": "Karnataka",
+        "routeSummary": "Bangalore • Nandi Hills • Chikkaballapura",
+        "completed": true,
+        "completedYear": 2026,
+        "distanceKm": 146,
+        "rideSlug": "bangalore-to-nandi-hills-adiyogi",
+        "notes": "Dawn ride above the clouds at Nandi Hills followed by the foothill loop to Adiyogi."
       }
     ],
     "gear": {

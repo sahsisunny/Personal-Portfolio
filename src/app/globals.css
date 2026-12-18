@@ -46,7 +46,7 @@ body {
   font-family: var(--font-sans);
   min-height: 100vh;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -410,4 +410,113 @@ article p,
 .maplibregl-popup-close-button:hover {
   color: #f1f5f9 !important;
   background: transparent !important;
+}
+
+/* Subtle animated motorcycle icon for Rides nav button */
+@keyframes bike-cruise {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-0.8px) rotate(-1.5deg);
+  }
+}
+
+@keyframes bike-wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bike-trail-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateX(0px);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(-1.5px);
+  }
+}
+
+.bike-body-anim {
+  animation: bike-cruise 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.bike-wheel-anim {
+  animation: bike-wheel-spin 1.6s linear infinite;
+}
+
+.group:hover .bike-wheel-anim {
+  animation-duration: 0.55s;
+}
+
+.bike-trail-anim {
+  animation: bike-trail-pulse 1.2s ease-in-out infinite;
+}
+
+/* Subtle animated terminal/code icon for Dev Portfolio link */
+@keyframes dev-cursor-blink {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  55%,
+  90% {
+    opacity: 0.18;
+  }
+}
+
+@keyframes dev-chevron-nudge {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(1px);
+  }
+}
+
+.dev-cursor-anim {
+  animation: dev-cursor-blink 1.4s ease-in-out infinite;
+}
+
+.dev-chevron-anim {
+  animation: dev-chevron-nudge 2.2s ease-in-out infinite;
+}
+
+.group:hover .dev-chevron-anim {
+  transform: translateX(1.2px);
+}
+
+/* Custom animated motorcycle tachometer cursor in Rides realm */
+@media (hover: hover) and (pointer: fine) {
+  html.rides-cursor-active,
+  html.rides-cursor-active *:not(iframe, input, textarea, select, [contenteditable="true"]) {
+    cursor: none !important;
+  }
+}
+
+@keyframes rider-cursor-pulse-pop {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rider-cursor-pulse-active {
+    animation: rider-cursor-pulse-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
 }

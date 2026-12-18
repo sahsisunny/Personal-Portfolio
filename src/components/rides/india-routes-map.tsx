@@ -372,7 +372,7 @@ export default function IndiaRoutesMap({ className = "", routes = [] }: IndiaRou
       <div ref={mapContainerRef} className="w-full h-[450px] sm:h-[550px]" />
 
       {/* Style Layer Selector & Reset Control */}
-      <div className="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-2">
+      <div className="absolute top-3 left-3 right-3 z-10 flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-1 bg-surface/90 backdrop-blur-md border border-border p-1 rounded-xl shadow-lg">
           <div className="hidden sm:flex items-center gap-1 px-2 py-1 text-[10px] font-mono text-muted uppercase font-bold">
             <Layers className="w-3 h-3 text-accent" />
@@ -407,7 +407,7 @@ export default function IndiaRoutesMap({ className = "", routes = [] }: IndiaRou
       </div>
 
       {/* Interactive Route Legend */}
-      <div className="absolute bottom-3 left-3 z-10 bg-surface/90 backdrop-blur-md border border-border rounded-xl p-3 text-xs font-mono space-y-1.5 shadow-lg max-w-[300px]">
+      <div className="absolute bottom-3 left-3 right-3 sm:right-auto z-10 bg-surface/90 backdrop-blur-md border border-border rounded-xl p-3 text-xs font-mono space-y-1.5 shadow-lg sm:w-[300px]">
         <div className="flex items-center justify-between font-bold text-text mb-1 border-b border-border/60 pb-1">
           <div className="flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-accent" />
@@ -424,7 +424,7 @@ export default function IndiaRoutesMap({ className = "", routes = [] }: IndiaRou
           </button>
         </div>
         {activeRoutes.length > 0 ? (
-          <div className="space-y-1 max-h-[140px] overflow-y-auto pr-1">
+          <div className="space-y-1 max-h-[110px] sm:max-h-[140px] overflow-y-auto pr-1">
             {activeRoutes.map((r, idx) => {
               const color = r.color || DEFAULT_ROUTE_COLORS[idx % DEFAULT_ROUTE_COLORS.length];
               return (

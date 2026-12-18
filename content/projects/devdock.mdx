@@ -1,0 +1,27 @@
+## Overview
+
+**DevDock** is a developer workspace and project command center for **macOS**, **Windows**, and **Linux**, with a landing and download portal at [devdock.sunnysahsi.com](https://devdock.sunnysahsi.com). It organizes local repositories, `.code-workspace` manifests, multi-account GitHub profiles, notes, and preferred IDEs into clean Profiles—without ever touching or deleting your source code.
+
+---
+
+## Dual-Runtime Architecture
+
+- **macOS (`v1.1.2`, Native Swift 6 & SwiftUI):** Built on `DevDockCore` (`SQLite3`, macOS `Security` Keychain, `AppKit`) with a Menu Bar Status Widget (supporting `−` / `+` size scaling) and on-device **Apple Foundation Models** for local project descriptions, category/tag suggestions, and one-click AI project briefs.
+- **Windows & Linux (`v1.1.2`, Electron + React + TypeScript):** Cross-platform desktop build (`Electron 35`, `React 19`, `Vite 6`) with feature parity across Profiles, Categories, Lifecycle Statuses, the 5-tab Project Command Center, Interactive Notes, and the OS System Tray Quick Launcher.
+
+---
+
+## Key Capabilities
+
+### 1. Profiles & `.code-workspace` Orchestration
+- Group projects into Profiles (*Personal*, *Office*, *Freelance*, *Learning*, or custom profiles) with optional unified local directory organization and full JSON backup/restore.
+- Import Antigravity, Cursor, or VS Code `.code-workspace` files directly inside any Profile, inspect folder counts, and launch workspaces in one click.
+
+### 2. 5-Tab Project Command Center
+- **Overview, Notes, Deployments, Links & Resources, Settings** in a focused workspace with activity & open-count tracking and one-click quick actions (*IDE*, *Repository*, *Landing Page*, *Folder*, *Terminal*).
+- **Interactive Multi-Note Workspace:** Color-coded notes per project with templates (*Checklist*, *Setup*, *Architecture*, *Credentials/URLs*), tag filtering, search, pinning, clipboard copy, and interactive `- [ ]` checklists.
+
+### 3. Multi-Account GitHub, Deployments & Smart IDE Launcher
+- Connects multiple GitHub accounts via PAT or `gh` CLI, configures per-profile or per-project Local Git Identity, and inspects branches, remotes, and uncommitted changes.
+- Surfaces live GitHub Actions workflow runs alongside project-aware deployment links (Deployed URL, Google Play Store, Apple App Store, TestFlight, Netlify, Vercel, Fly.io, Render, Railway, GitHub Releases).
+- Auto-detects installed editors (*Antigravity IDE*, *Cursor*, *VS Code*, *Zed*, *WebStorm*, *IntelliJ IDEA*, *Android Studio*, *Xcode*) and creates standalone `.app` shortcuts on macOS.

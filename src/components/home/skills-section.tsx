@@ -16,36 +16,33 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
           </h2>
 
           <p className="max-w-2xl text-muted text-base leading-relaxed">
-            Languages, frameworks, databases, and tooling I use daily and comfortably in production.
+            Core stack used in production.
           </p>
         </div>
 
         {/* Simple Multi-Column List */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {skills.groups.map((group) => (
             <div
               key={group.id}
-              className="rounded-2xl border border-border/80 bg-surface p-6 shadow-xs space-y-4"
+              className="rounded-2xl border border-border/80 bg-surface p-5 shadow-xs space-y-3"
             >
-              <div className="border-b border-border/60 pb-3">
+              <div className="border-b border-border/60 pb-2.5">
                 <h3 className="font-mono text-xs uppercase tracking-wider font-bold text-accent">
                   {group.label}
                 </h3>
               </div>
 
-              <ul className="space-y-2.5">
+              <div className="flex flex-wrap gap-1.5">
                 {group.items.map((item, idx) => (
-                  <li key={idx} className="flex items-center gap-2.5 text-sm text-text">
-                    <span
-                      aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-accent/60 flex-shrink-0"
-                    />
-                    <span className="font-medium text-text leading-tight">
-                      {item.name}
-                    </span>
-                  </li>
+                  <span
+                    key={idx}
+                    className="rounded-md bg-surface-2/80 border border-border/60 px-2.5 py-1 text-xs font-medium text-text"
+                  >
+                    {item.name}
+                  </span>
                 ))}
-              </ul>
+              </div>
             </div>
           ))}
         </div>

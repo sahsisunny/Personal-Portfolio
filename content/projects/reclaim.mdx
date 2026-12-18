@@ -1,0 +1,27 @@
+## Overview
+
+**Reclaim** is a native **Swift 6** storage analyzer and safe cleanup app for **macOS 15+ (Sequoia)** and **macOS 26+ (Tahoe Apple Intelligence)**, with an interactive web workbench and documentation at [reclaim.sunnysahsi.com](https://reclaim.sunnysahsi.com). Built around the principle *"See every byte, understand it, and clean it safely, with an undo,"* it avoids destructive auto-cleaners in favor of transparent disk accounting and reversible operations.
+
+---
+
+## Modular Swift 6 Architecture
+
+| Module | Responsibility |
+| --- | --- |
+| `PlatformAbstraction` | Core protocols and storage models shared across platforms |
+| `ScannerCore` | Parallel APFS scanner, Sunburst/Treemap layouts, SHA-256 & query engine |
+| `RulesEngine` | Ed25519-signed JSON rule packs, System Data buckets & local path explainer |
+| `CleanupPlanner` | Compiled-in `SafetyGuard`, Dry-Run Collector, Trash-First Undo receipts & Appcast |
+| `Snapshots` | Active scan CSV, JSON, and redacted diagnostic exporter |
+| `ReclaimPlatformMacOS` | `getattrlistbulk`, FSEvents subtree deltas, Full Disk Access & `FoundationModels` |
+| `ReclaimApp` / `ReclaimCLI` / `ReclaimWidget` | SwiftUI + AppKit UI (`ReclaimDesignSystem`, Liquid Glass helpers), `reclaim-bench` CLI, and WidgetKit extension |
+
+---
+
+## Key Capabilities
+
+- **Low-Impact APFS Scanner:** Uses parallel `getattrlistbulk` enumeration with compact `56`-byte `ScanNode` records, hard-link deduplication, APFS firmlink protection, and `0`-byte iCloud dataless placeholder awareness so cloud files are never auto-downloaded during scans.
+- **Polite Resource Defaults:** Stays idle on launch until the user selects a target (`Full Drive`, `Home Folder`, `User Library`, `Downloads`, `Developer Data`, or custom folder), caps worker threads (`2–4` at Utility QoS), and bounds live-map RAM refreshes.
+- **Three Synchronized Explorer Views:** Interactive **Sunburst**, squarified **Treemap** (colored by file type, age, or folder), and a virtualized AppKit **Outline List** with color-coded `% of Parent` background bars, breadcrumbs, Quick Look (`Space`), Reveal in Finder, and Open in Terminal.
+- **Compiled-In `SafetyGuard` & Trash-First Undo:** Hard-blocks macOS SIP/OS roots, system libraries, Photos/Music/TV/Mail/Messages databases, open files, and `Reclaim.app`. Developer cleanup skips `node_modules` in repos modified within 30 days, requires Dry-Run staging in Collector, and logs every removal as a one-click Trash Undo receipt.
+- **Duplicates, Similar Photos & Dual macOS Builds:** Performs 3-stage SHA-256 exact byte deduplication and 64-bit perceptual `dHash` photo clustering, and ships both `Reclaim-macOS-26.dmg` (with native `FoundationModels` on-device explanations and Liquid Glass) and `Reclaim-macOS-15.dmg`.

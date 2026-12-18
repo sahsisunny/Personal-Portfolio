@@ -6,6 +6,8 @@ import Image from "next/image";
 import { Calendar, Clock, ArrowRight, BookOpen } from "lucide-react";
 import type { BlogPost } from "@/lib/mdx";
 import { formatDate } from "@/lib/utils";
+import { useConsent } from "@/components/consent/consent-provider";
+import { PREF_KEYS, getPreference, setPreference } from "@/lib/consent";
 
 interface BlogListViewProps {
   initialPosts: BlogPost[];
@@ -14,8 +16,41 @@ interface BlogListViewProps {
 }
 
 export function BlogListView({ initialPosts, categories, tags }: BlogListViewProps) {
-  const [selectedCategory, setSelectedCategory] = React.useState("All");
-  const [selectedTag, setSelectedTag] = React.useState<string | null>(null);
+  const { hydrated, consent } = useConsent();
+  const [override, setOverride] = React.useState<{
+    category: string;
+    tag: string | null;
+  } | null>(null);
+
+  const saved = React.useMemo(() => {
+    if (!hydrated || !consent?.preferences) return null;
+    return getPreference<{ category: string; tag: string | null }>(
+      PREF_KEYS.blogFilter,
+      { category: "All", tag: null }
+    );
+  }, [hydrated, consent?.preferences]);
+
+  const selectedCategory =
+    override?.category ??
+    (saved && (saved.category === "All" || categories.includes(saved.category))
+      ? saved.category
+      : "All");
+  const selectedTag =
+    override !== null
+      ? override.tag
+      : saved && (saved.tag === null || tags.includes(saved.tag))
+      ? saved.tag
+      : null;
+
+  const updateFilters = (nextCategory: string, nextTag: string | null) => {
+    setOverride({ category: nextCategory, tag: nextTag });
+    if (consent?.preferences) {
+      setPreference(PREF_KEYS.blogFilter, {
+        category: nextCategory,
+        tag: nextTag,
+      });
+    }
+  };
 
   const filteredPosts = React.useMemo(() => {
     return initialPosts.filter((post) => {
@@ -38,7 +73,7 @@ export function BlogListView({ initialPosts, categories, tags }: BlogListViewPro
             <span>Filtered by tag: #{selectedTag}</span>
             <button
               type="button"
-              onClick={() => setSelectedTag(null)}
+              onClick={() => updateFilters(selectedCategory, null)}
               className="hover:underline font-bold"
             >
               ×
@@ -53,10 +88,7 @@ export function BlogListView({ initialPosts, categories, tags }: BlogListViewPro
             <p className="text-xs text-muted mt-1">Try selecting a different category or tag filter.</p>
             <button
               type="button"
-              onClick={() => {
-                setSelectedCategory("All");
-                setSelectedTag(null);
-              }}
+              onClick={() => updateFilters("All", null)}
               className="mt-4 text-xs font-mono text-accent hover:underline"
             >
               Clear filters
@@ -130,7 +162,7 @@ export function BlogListView({ initialPosts, categories, tags }: BlogListViewPro
                           <button
                             key={t}
                             type="button"
-                            onClick={() => setSelectedTag(t)}
+                            onClick={() => updateFilters(selectedCategory, t)}
                             className="rounded bg-surface-2 px-2 py-0.5 text-[11px] font-mono text-muted hover:text-accent hover:border-accent border border-border transition-colors"
                           >
                             #{t}
@@ -164,7 +196,7 @@ export function BlogListView({ initialPosts, categories, tags }: BlogListViewPro
           <div className="space-y-1.5">
             <button
               type="button"
-              onClick={() => setSelectedCategory("All")}
+              onClick={() => updateFilters("All", selectedTag)}
               className={`w-full flex items-center justify-between rounded-lg px-3 py-2 text-xs font-mono transition-colors ${
                 selectedCategory === "All"
                   ? "bg-accent text-accent-contrast font-bold"
@@ -180,7 +212,7 @@ export function BlogListView({ initialPosts, categories, tags }: BlogListViewPro
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => setSelectedCategory(cat)}
+                  onClick={() => updateFilters(cat, selectedTag)}
                   className={`w-full flex items-center justify-between rounded-lg px-3 py-2 text-xs font-mono transition-colors ${
                     selectedCategory === cat
                       ? "bg-accent text-accent-contrast font-bold"
@@ -205,7 +237,7 @@ export function BlogListView({ initialPosts, categories, tags }: BlogListViewPro
               <button
                 key={tag}
                 type="button"
-                onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
+                onClick={() => updateFilters(selectedCategory, selectedTag === tag ? null : tag)}
                 className={`rounded-md px-2.5 py-1 text-xs font-mono transition-colors border ${
                   selectedTag === tag
                     ? "bg-accent text-accent-contrast border-accent font-semibold"

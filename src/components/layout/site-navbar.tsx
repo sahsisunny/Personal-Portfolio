@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, Compass, FileText, ArrowUpRight } from "lucide-react";
+import { Menu, X, FileText, ArrowUpRight } from "lucide-react";
+import { AnimatedBikeIcon } from "@/components/ui/animated-bike-icon";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/utils";
 import type { FeatureFlags } from "@/lib/schema";
@@ -39,7 +40,7 @@ export function SiteNavbar({ name, features }: SiteNavbarProps) {
 
   const navLinks = [
     { label: "Home", href: "/", show: true },
-    { label: "Projects", href: "/#projects", show: isEnabled(features?.projects) },
+    { label: "Projects", href: "/projects", show: isEnabled(features?.projects) },
     { label: "Experience", href: "/#experience", show: isEnabled(features?.experience) },
     { label: "Writing", href: "/#writing", show: isEnabled(features?.blog) },
     { label: "Skills", href: "/#skills", show: isEnabled(features?.skills) },
@@ -48,11 +49,11 @@ export function SiteNavbar({ name, features }: SiteNavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-surface/80 backdrop-blur-md transition-colors">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] px-4 sm:px-6 lg:px-8 gap-4">
         {/* Logo / Identity */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 text-left transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg p-1 flex-shrink-0"
+          className="group flex items-center gap-2.5 text-left transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg p-1 flex-shrink-0 justify-self-start"
         >
           <Image
             src="/icon.svg"
@@ -72,8 +73,8 @@ export function SiteNavbar({ name, features }: SiteNavbarProps) {
           </div>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-1.5 lg:flex" aria-label="Main navigation">
+        {/* Centered Desktop Navigation */}
+        <nav className="hidden items-center justify-center gap-1 lg:flex justify-self-center" aria-label="Main navigation">
           {navLinks.map((link) => {
             const isActive =
               link.href === "/"
@@ -96,24 +97,21 @@ export function SiteNavbar({ name, features }: SiteNavbarProps) {
               </Link>
             );
           })}
+        </nav>
 
-          {/* Highlighted Rides Link with Badge */}
+        {/* Right Actions (Desktop) */}
+        <div className="hidden lg:flex items-center gap-2 justify-self-end">
           {isEnabled(features?.rides) && (
             <Link
               href="/rides"
-              className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 hover:border-amber-500/60 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 flex-shrink-0 whitespace-nowrap"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 hover:border-amber-500/60 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 flex-shrink-0 whitespace-nowrap"
+              title="Off the clock · Solo motorcycle expeditions"
             >
-              <Compass className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 flex-shrink-0" />
-              <span className="font-semibold">Rides</span>
-              <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[9px] font-mono uppercase tracking-wider font-bold text-amber-800 dark:text-amber-200 whitespace-nowrap leading-none">
-                Off the clock
-              </span>
+              <AnimatedBikeIcon className="text-amber-600 dark:text-amber-400 flex-shrink-0" />
+              <span>Rides</span>
             </Link>
           )}
 
-          <div className="mx-1.5 h-4 w-px bg-border flex-shrink-0" />
-
-          {/* Resume button */}
           {isEnabled(features?.resume) && (
             <Link
               href="/resume"
@@ -124,18 +122,17 @@ export function SiteNavbar({ name, features }: SiteNavbarProps) {
             </Link>
           )}
 
-          {/* Theme Toggle */}
-          <ThemeToggle className="ml-1 flex-shrink-0" />
-        </nav>
+          <ThemeToggle className="flex-shrink-0" />
+        </div>
 
-        {/* Mobile & Tablet controls (below lg): Theme toggle + Hamburger */}
+        {/* Mobile & Tablet controls (below lg): Rides + Theme toggle + Hamburger */}
         <div className="flex items-center gap-2 lg:hidden">
           {isEnabled(features?.rides) && (
             <Link
               href="/rides"
-              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-300 mr-1"
+              className="group hidden sm:inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-600 dark:text-amber-300 mr-1"
             >
-              <Compass className="w-3.5 h-3.5" />
+              <AnimatedBikeIcon className="text-amber-600 dark:text-amber-400" />
               <span>Rides</span>
             </Link>
           )}
@@ -238,7 +235,7 @@ export function SiteNavbar({ name, features }: SiteNavbarProps) {
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="p-1.5 rounded-lg bg-accent/15 text-accent">
-                        <Compass className="h-4 w-4" />
+                        <AnimatedBikeIcon className="w-5 h-4" />
                       </div>
                       <div className="flex flex-col">
                         <span className="text-sm font-bold text-text group-hover:text-accent transition-colors leading-tight">

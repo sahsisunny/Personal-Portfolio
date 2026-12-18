@@ -14,7 +14,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ person, socials, features }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden pt-16 pb-20 md:pt-28 md:pb-36 border-b border-border">
+    <section className="relative overflow-hidden pt-14 pb-16 md:pt-24 md:pb-28 border-b border-border">
       {/* Subtle background */}
       <div
         className="pointer-events-none absolute inset-0 -z-10"
@@ -51,15 +51,15 @@ export function HeroSection({ person, socials, features }: HeroSectionProps) {
         </div>
 
         {/* Tagline */}
-        <p className="text-base sm:text-lg text-muted max-w-lg leading-relaxed mb-10">
+        <p className="text-base sm:text-lg text-muted max-w-lg leading-relaxed mb-6">
           {person.tagline}
         </p>
 
         {/* Location & Work Mode */}
-        <div className="flex items-center gap-1.5 text-sm text-muted mb-10">
+        <div className="flex items-center gap-1.5 text-sm text-muted mb-8">
           <MapPin className="w-4 h-4 text-accent flex-shrink-0" />
           <span>
-            Based in {person.location}. Open to remote, hybrid &amp; on-site opportunities.
+            {person.location} · {person.workMode}
           </span>
         </div>
 

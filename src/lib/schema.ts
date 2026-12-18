@@ -143,6 +143,7 @@ export const ProjectSchema = z.object({
     caseStudy: z.string().nullable().optional(),
   }),
   images: z.array(ProjectImageSchema),
+  icon: z.string().nullable().optional(),
   period: z.object({
     start: z.string().nullable().optional(),
     end: z.string().nullable().optional(),
@@ -306,6 +307,22 @@ export const PlannedRideSchema = z.object({
   preparationList: z.array(PlannedRideTaskSchema),
 });
 
+export const RideChecklistItemSchema = z.object({
+  id: z.string(),
+  enabled: z.boolean().optional().default(true),
+  title: z.string(),
+  region: z.string(),
+  location: z.string(),
+  routeSummary: z.string(),
+  completed: z.boolean(),
+  completedYear: z.number().nullable().optional(),
+  distanceKm: z.number().nullable().optional(),
+  rideSlug: z.string().nullable().optional(),
+  statusLabel: z.string().nullable().optional(),
+  bestWindow: z.string().nullable().optional(),
+  notes: z.string().optional(),
+});
+
 export const RidesSectionSchema = z.object({
   enabled: z.boolean(),
   page: z.object({
@@ -324,7 +341,8 @@ export const RidesSectionSchema = z.object({
   rides: z.array(RideSchema),
   bikeDetails: BikeDetailsSchema,
   gearItems: z.array(GearItemSchema),
-  plannedRides: z.array(PlannedRideSchema),
+  plannedRides: z.array(PlannedRideSchema).optional().default([]),
+  rideChecklist: z.array(RideChecklistItemSchema).optional().default([]),
   gear: z
     .object({
       bike: z.string().nullable().optional(),
@@ -380,6 +398,7 @@ export const FeatureFlagsSchema = z.object({
   now: z.boolean().default(true),
   resume: z.boolean().default(true),
   coverLetter: z.boolean().default(true),
+  cookieConsent: z.boolean().default(true),
 }).default({
   blog: true,
   projects: true,
@@ -394,6 +413,7 @@ export const FeatureFlagsSchema = z.object({
   now: true,
   resume: true,
   coverLetter: true,
+  cookieConsent: true,
 });
 
 export const PortfolioSchema = z.object({
@@ -477,6 +497,7 @@ export type RidesSocials = NonNullable<RidesSection["socials"]>;
 export type BikeDetails = z.infer<typeof BikeDetailsSchema>;
 export type GearItem = z.infer<typeof GearItemSchema>;
 export type PlannedRide = z.infer<typeof PlannedRideSchema>;
+export type RideChecklistItem = z.infer<typeof RideChecklistItemSchema>;
 export type OpenSource = z.infer<typeof OpenSourceSchema>;
 export type FeatureFlags = z.infer<typeof FeatureFlagsSchema>;
 export type CoverLetter = z.infer<typeof CoverLetterSchema>;

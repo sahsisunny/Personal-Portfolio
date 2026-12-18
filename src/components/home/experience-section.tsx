@@ -20,9 +20,7 @@ interface ExperienceSectionProps {
 
 export function ExperienceSection({ experience }: ExperienceSectionProps) {
   // Keep track of which companies are expanded
-  const [expanded, setExpanded] = React.useState<Record<string, boolean>>({
-    fountane: true, // open by default
-  });
+  const [expanded, setExpanded] = React.useState<Record<string, boolean>>({});
 
   const toggleExpand = (id: string) => {
     setExpanded((prev) => ({
@@ -118,11 +116,11 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
   return (
     <section id="experience" className="py-16 md:py-24 border-b border-border">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold tracking-tight text-text sm:text-4xl mb-4">
-          Work Experience &amp; Backend Services
+        <h2 className="text-3xl font-bold tracking-tight text-text sm:text-4xl mb-3">
+          Experience
         </h2>
         <p className="max-w-2xl text-muted text-base mb-12">
-          From open source foundations to owning end-to-end features, Go backend services, and AI agents at Fountane.
+          From open source to full-stack &amp; AI systems at Fountane.
         </p>
 
         {/* Timeline Container */}
@@ -303,7 +301,7 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
 
                         {/* Highlights list */}
                         <ul className="mt-3 space-y-2 text-sm text-muted">
-                          {(isExpanded ? role.highlights : role.highlights.slice(0, 3)).map(
+                          {(isExpanded ? role.highlights : role.highlights.slice(0, 2)).map(
                             (hl, hlIdx) => (
                               <li key={hlIdx} className="flex items-start gap-2.5">
                                 <span className="text-accent mt-1 select-none font-mono">▸</span>
@@ -319,7 +317,7 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
                   {/* Toggle expand button if many highlights */}
                   <div className="mt-5 pt-4 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap gap-1.5">
-                      {exp.tech.map((t) => (
+                      {(isExpanded ? exp.tech : exp.tech.slice(0, 6)).map((t) => (
                         <span
                           key={t}
                           className="rounded-md bg-surface-2 px-2 py-0.5 text-xs font-mono text-muted border border-border/80"
@@ -327,6 +325,11 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
                           {t}
                         </span>
                       ))}
+                      {!isExpanded && exp.tech.length > 6 && (
+                        <span className="rounded-md bg-surface-2 px-2 py-0.5 text-xs font-mono text-muted border border-border/80">
+                          +{exp.tech.length - 6}
+                        </span>
+                      )}
                     </div>
 
                     <button

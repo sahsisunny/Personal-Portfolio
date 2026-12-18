@@ -7,12 +7,14 @@ import {
   Clock,
   Bike,
   ShieldCheck,
-  Sparkles,
+  ListChecks,
+  Check,
 } from "lucide-react";
 import {
   getRidesSection,
   getRidesSocials,
   getBikeDetails,
+  getRideChecklist,
 } from "@/lib/data";
 import { getAllRidePosts } from "@/lib/mdx";
 import { InstagramIcon, YoutubeIcon, TwitterIcon } from "@/components/ui/icons";
@@ -28,6 +30,8 @@ export default function RidesLandingPage() {
   const ridesData = getRidesSection();
   const socials = getRidesSocials();
   const bike = getBikeDetails();
+  const checklist = getRideChecklist();
+  const checklistDoneCount = checklist.filter((item) => item.completed).length;
   const allRidePosts = getAllRidePosts();
 
   // Filter out any stat that is null per Section 9.1 rules
@@ -121,7 +125,7 @@ export default function RidesLandingPage() {
           </p>
 
           {/* Quick Subpage Navigation Cards / Pills */}
-          <div className="pt-4 flex flex-wrap justify-center gap-3 sm:gap-4">
+          <div className="pt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
             <a
               href="#expeditions"
               className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-xs font-mono uppercase font-bold text-accent-contrast shadow-md hover:opacity-95 transition-all"
@@ -143,11 +147,11 @@ export default function RidesLandingPage() {
               <span>Gear & Loadout</span>
             </Link>
             <Link
-              href="/rides/upcoming"
+              href="/rides/checklist"
               className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-xs font-mono uppercase font-bold text-text hover:border-accent hover:text-accent transition-all"
             >
-              <Sparkles className="w-4 h-4 text-accent" />
-              <span>Upcoming Rides</span>
+              <ListChecks className="w-4 h-4 text-accent" />
+              <span>Ride Checklist</span>
             </Link>
           </div>
         </div>
@@ -182,7 +186,7 @@ export default function RidesLandingPage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Card 1: The Bike */}
           <Link
             href="/rides/bike"
@@ -259,40 +263,64 @@ export default function RidesLandingPage() {
             </div>
           </Link>
 
-          {/* Card 3: Upcoming Expeditions */}
+          {/* Card 3: Ride Checklist */}
           <Link
-            href="/rides/upcoming"
-            className="group flex flex-col justify-between rounded-2xl border-2 border-border bg-surface overflow-hidden shadow-xs hover:border-accent hover:shadow-xl transition-all duration-300"
+            href="/rides/checklist"
+            className="group sm:col-span-2 lg:col-span-1 flex flex-col justify-between rounded-2xl border-2 border-border bg-surface overflow-hidden shadow-xs hover:border-accent hover:shadow-xl transition-all duration-300"
           >
             <div>
-              <div className="relative aspect-16/10 w-full bg-slate-950 flex items-center justify-center overflow-hidden border-b border-border">
-                <Image
-                  src="/images/rides/spiti-cover.svg"
-                  alt="Spiti Valley & Sach Pass"
-                  title="Spiti Valley & Sach Pass Expedition"
-                  width={600}
-                  height={375}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute top-3 left-3 rounded-full bg-surface/90 border border-accent/40 px-2.5 py-0.5 text-[10px] font-mono font-bold text-accent">
-                  AUTUMN 2025 • PLANNING
+              <div className="w-full bg-surface-2 p-4 flex flex-col justify-between gap-2.5 border-b border-border sm:aspect-16/10">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-muted font-semibold">
+                    Route Logbook
+                  </span>
+                  <span className="rounded-full bg-surface border border-accent/40 px-2.5 py-0.5 text-[10px] font-mono font-bold text-accent">
+                    {checklistDoneCount}/{checklist.length} RIDDEN
+                  </span>
+                </div>
+
+                <div className="space-y-1.5">
+                  {checklist.slice(0, 3).map((item) => (
+                    <div
+                      key={item.id}
+                      className="flex items-center justify-between gap-2 rounded-lg border border-border/80 bg-surface/90 px-2.5 py-1.5 text-[11px] font-mono"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span
+                          className={
+                            item.completed
+                              ? "flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border border-success/50 bg-success/15 text-success"
+                              : "flex h-4 w-4 flex-shrink-0 rounded border border-border bg-surface-2"
+                          }
+                        >
+                          {item.completed && <Check className="w-2.5 h-2.5 stroke-[2.5]" />}
+                        </span>
+                        <span className="truncate font-semibold text-text">
+                          {item.title}
+                        </span>
+                      </div>
+                      <span className="text-[10px] text-muted flex-shrink-0">
+                        {item.region}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
               <div className="p-5 space-y-2">
                 <div className="flex items-center gap-1.5 text-xs font-mono text-accent font-bold">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>NEXT HORIZON</span>
+                  <ListChecks className="w-3.5 h-3.5" />
+                  <span>BUCKET LIST</span>
                 </div>
                 <h3 className="font-display text-2xl uppercase tracking-wide text-text group-hover:text-accent transition-colors font-bold">
-                  Spiti & Sach Pass
+                  Ride Checklist
                 </h3>
                 <p className="text-xs text-muted leading-relaxed line-clamp-3">
-                  Tackling the most treacherous cliff-carved mountain roads on earth: Hindustan-Tibet Highway and Sach Pass cliff-hangers.
+                  Circuits logged on the Meteor 350 and routes still on the list — Spiti, Nepal, Seven Sisters, Gujarat, Mumbai &amp; Goa.
                 </p>
               </div>
             </div>
             <div className="p-5 pt-0 flex items-center gap-2 text-xs font-mono font-bold text-accent uppercase tracking-wider group-hover:underline">
-              <span>View Route Blueprint</span>
+              <span>View Ride Checklist</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
             </div>
           </Link>

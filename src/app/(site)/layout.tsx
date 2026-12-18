@@ -12,7 +12,7 @@ export default function SiteLayout({
   const features = getFeatureFlags();
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg text-text transition-colors bg-tech-grid relative overflow-x-hidden print:min-h-0 print:bg-white print:bg-none print:text-black">
+    <div className="flex min-h-screen flex-col bg-bg text-text transition-colors bg-tech-grid relative overflow-x-clip print:min-h-0 print:bg-white print:bg-none print:text-black">
       {/* Subtle radial ambient glow at the top */}
       <div
         aria-hidden="true"
@@ -22,7 +22,15 @@ export default function SiteLayout({
       <main id="main-content" className="flex-1 relative z-10 print:bg-white print:p-0 print:m-0">
         {children}
       </main>
-      <SiteFooter name={person.name} socials={socials} email={person.email} features={features} />
+      <SiteFooter
+        name={person.name}
+        headline={person.headline}
+        location={person.location}
+        availabilityLabel={person.availability?.label}
+        socials={socials}
+        email={person.email}
+        features={features}
+      />
     </div>
   );
 }

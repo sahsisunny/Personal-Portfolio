@@ -9,6 +9,7 @@ import {
   type BikeDetails,
   type GearItem,
   type PlannedRide,
+  type RideChecklistItem,
   type FeatureFlags,
   type CoverLetter,
 } from "./schema";
@@ -136,6 +137,11 @@ export function getPlannedRides(): PlannedRide[] {
   return (portfolioData.rides.plannedRides ?? []).filter((r) => r.enabled !== false);
 }
 
+export function getRideChecklist(): RideChecklistItem[] {
+  if (!isFeatureEnabled("rides")) return [];
+  return (portfolioData.rides.rideChecklist ?? []).filter((item) => item.enabled !== false);
+}
+
 export function getNow() {
   return portfolioData.now;
 }
@@ -168,6 +174,7 @@ export function getFeatureFlags(): FeatureFlags {
     now: flags?.now ?? true,
     resume: flags?.resume ?? true,
     coverLetter: flags?.coverLetter ?? true,
+    cookieConsent: flags?.cookieConsent ?? true,
   };
 }
 

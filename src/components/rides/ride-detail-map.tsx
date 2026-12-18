@@ -329,7 +329,7 @@ export default function RideDetailMap({
       <div ref={mapContainerRef} className="w-full h-[400px] sm:h-[500px]" />
 
       {/* Style Layer Selector & Reset Control */}
-      <div className="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-2">
+      <div className="absolute top-3 left-3 right-3 z-10 flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-1 bg-surface/90 backdrop-blur-md border border-border p-1 rounded-xl shadow-lg">
           <div className="hidden sm:flex items-center gap-1 px-2 py-1 text-[10px] font-mono text-muted uppercase font-bold">
             <Layers className="w-3 h-3 text-accent" />
@@ -364,15 +364,17 @@ export default function RideDetailMap({
       </div>
 
       {/* Route Badge */}
-      <div className="absolute bottom-3 left-3 z-10 bg-surface/90 backdrop-blur-md border border-border rounded-xl p-2.5 px-3 text-xs font-mono shadow-lg flex items-center gap-2">
-        <MapPin className="w-3.5 h-3.5 text-accent" />
-        <span className="font-bold text-text">
-          {title} {coordinates.length > 0 ? `(${coordinates.length} GPS Points)` : "• No GPS Telemetry"}
-        </span>
+      <div className="absolute bottom-3 left-3 right-3 sm:right-auto max-w-[calc(100%-1.5rem)] z-10 bg-surface/90 backdrop-blur-md border border-border rounded-xl p-2.5 px-3 text-xs font-mono shadow-lg flex items-center justify-between sm:justify-start gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <MapPin className="w-3.5 h-3.5 text-accent shrink-0" />
+          <span className="font-bold text-text truncate">
+            {title} {coordinates.length > 0 ? `(${coordinates.length} GPS Points)` : "• No GPS Telemetry"}
+          </span>
+        </div>
         <button
           type="button"
           onClick={resetView}
-          className="ml-2 pl-2 border-l border-border/80 text-[10px] text-accent hover:underline flex items-center gap-1 cursor-pointer font-medium"
+          className="ml-2 pl-2 border-l border-border/80 text-[10px] text-accent hover:underline flex items-center gap-1 cursor-pointer font-medium shrink-0"
           title="Recenter route overview"
         >
           <RotateCcw className="w-2.5 h-2.5" />

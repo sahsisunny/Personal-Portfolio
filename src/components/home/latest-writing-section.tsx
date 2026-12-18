@@ -20,7 +20,7 @@ export function LatestWritingSection({ posts }: LatestWritingSectionProps) {
               Latest Writing
             </h2>
             <p className="mt-2 text-muted text-base">
-              Notes on building software, orchestrating AI agents, and engineering trade-offs.
+              Notes on engineering, AI agents, and architecture.
             </p>
           </div>
 

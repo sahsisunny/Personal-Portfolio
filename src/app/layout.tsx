@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Barlow, Newsreader, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { isFeatureEnabled } from "@/lib/data";
+import { ConsentProvider } from "@/components/consent/consent-provider";
+import { CookieConsentBanner } from "@/components/consent/cookie-consent-banner";
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -180,6 +183,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieConsentEnabled = isFeatureEnabled("cookieConsent");
+
   return (
     <html
       lang="en"
@@ -218,7 +223,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange={false}
         >
-          {children}
+          <ConsentProvider enabled={cookieConsentEnabled}>
+            {children}
+            <CookieConsentBanner />
+          </ConsentProvider>
         </ThemeProvider>
       </body>
     </html>
