@@ -35,12 +35,38 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Ride Not Found" };
   }
 
+  const rideUrl = `https://sunnysahsi.com/rides/${ride.slug}`;
+
   return {
     title: `${ride.title} | On Two Wheels`,
     description: ride.summary,
+    alternates: {
+      canonical: rideUrl,
+    },
     openGraph: {
+      type: "article",
+      locale: "en_IN",
+      url: rideUrl,
+      siteName: "Sunny Sahsi · On Two Wheels",
       title: `${ride.title} | On Two Wheels`,
       description: ride.summary,
+      images: [
+        {
+          url: "/og/rides.png",
+          width: 1200,
+          height: 630,
+          type: "image/png",
+          alt: `${ride.title} — On Two Wheels`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${ride.title} | On Two Wheels`,
+      description: ride.summary,
+      creator: "@sahsisunny",
+      site: "@sahsisunny",
+      images: ["/og/rides.png"],
     },
   };
 }

@@ -17,7 +17,7 @@
     "siteUrl": "https://sunnysahsi.com",
     "locale": "en-IN",
     "defaultThemeMode": "system",
-    "ogImage": "/images/og-default.svg",
+    "ogImage": "/og/default.png",
     "favicon": "/favicon.svg",
     "keywords": [
       "Sunny Sahsi",

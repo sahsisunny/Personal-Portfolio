@@ -23,7 +23,15 @@ export const metadata: Metadata = {
     title: "Resume & Experience | Sunny Sahsi",
     description:
       "Curriculum Vitae and professional engineering resume of Sunny Sahsi: Full Stack & Systems Engineer.",
-    images: ["/og/default.png"],
+    images: [
+      {
+        url: "/og/default.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Resume & Experience | Sunny Sahsi",
+      },
+    ],
   },
 };
 

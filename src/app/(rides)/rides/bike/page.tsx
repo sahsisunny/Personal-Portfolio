@@ -21,6 +21,36 @@ export const metadata: Metadata = {
   title: "The Machine | Royal Enfield Meteor 350 Touring Rig",
   description:
     "Technical specifications, touring modifications, and endurance telemetry of the Royal Enfield Meteor 350 solo expedition steed.",
+  alternates: {
+    canonical: "https://sunnysahsi.com/rides/bike",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://sunnysahsi.com/rides/bike",
+    siteName: "Sunny Sahsi · On Two Wheels",
+    title: "The Machine | Royal Enfield Meteor 350 Touring Rig",
+    description:
+      "Technical specifications, touring modifications, and endurance telemetry of the Royal Enfield Meteor 350 solo expedition steed.",
+    images: [
+      {
+        url: "/og/rides.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Royal Enfield Meteor 350 Touring Rig — Sunny Sahsi",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Machine | Royal Enfield Meteor 350 Touring Rig",
+    description:
+      "Technical specifications, touring modifications, and endurance telemetry of the Royal Enfield Meteor 350 solo expedition steed.",
+    creator: "@sahsisunny",
+    site: "@sahsisunny",
+    images: ["/og/rides.png"],
+  },
 };
 
 export default function BikePage() {

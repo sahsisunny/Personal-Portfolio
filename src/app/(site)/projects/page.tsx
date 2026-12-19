@@ -63,7 +63,7 @@ export default function ProjectsPage() {
       "A curated collection of web apps, microservice integrations, and AI agent architectures built with Next.js, Go, and TypeScript.",
     url: `${BASE_URL}/projects`,
     hasPart: projects.map((p) => {
-      const imgRaw = p.images && p.images[0] ? (typeof p.images[0] === "string" ? p.images[0] : p.images[0].src) : "/images/og-default.svg";
+      const imgRaw = p.images && p.images[0] ? (typeof p.images[0] === "string" ? p.images[0] : p.images[0].src) : "/og/default.png";
       const imgUrl = imgRaw.startsWith("http") ? imgRaw : `${BASE_URL}${imgRaw}`;
       return {
         "@type": "SoftwareApplication",

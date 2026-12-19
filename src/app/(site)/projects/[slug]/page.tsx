@@ -130,7 +130,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     ? typeof project.images[0] === "string"
       ? project.images[0]
       : project.images[0].src
-    : "/images/og-default.svg";
+    : "/og/default.png";
   const imageUrl = firstImg.startsWith("http") ? firstImg : `${BASE_URL}${firstImg}`;
 
   const softwareJsonLd = {

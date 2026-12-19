@@ -9,6 +9,36 @@ export const metadata: Metadata = {
   title: "Touring Gear & Loadout | Solo Motorcycle Expeditions",
   description:
     "Armour, helmets, waterproof luggage, electronics and survival tools tested across 15,480 km of solo motorcycle touring by Sunny Sahsi.",
+  alternates: {
+    canonical: "https://sunnysahsi.com/rides/gear",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://sunnysahsi.com/rides/gear",
+    siteName: "Sunny Sahsi · On Two Wheels",
+    title: "Touring Gear & Loadout | Solo Motorcycle Expeditions",
+    description:
+      "Armour, helmets, waterproof luggage, electronics and survival tools tested across 15,480 km of solo motorcycle touring by Sunny Sahsi.",
+    images: [
+      {
+        url: "/og/rides.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Touring Gear & Field Loadout — Sunny Sahsi",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Touring Gear & Loadout | Solo Motorcycle Expeditions",
+    description:
+      "Armour, helmets, waterproof luggage, electronics and survival tools tested across 15,480 km of solo motorcycle touring by Sunny Sahsi.",
+    creator: "@sahsisunny",
+    site: "@sahsisunny",
+    images: ["/og/rides.png"],
+  },
 };
 
 export default function GearPage() {

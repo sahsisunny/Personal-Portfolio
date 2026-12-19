@@ -20,10 +20,40 @@ import { getAllRidePosts } from "@/lib/mdx";
 import { InstagramIcon, YoutubeIcon, TwitterIcon } from "@/components/ui/icons";
 import { IndiaRoutesMapClient } from "@/components/rides/india-routes-map-client";
 
+const RIDES_OG_IMAGE = {
+  url: "/og/rides.png",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "On Two Wheels — Solo Motorcycle Touring across India by Sunny Sahsi",
+};
+
 export const metadata: Metadata = {
   title: "On Two Wheels | Solo Motorcycle Touring across India",
   description:
     "Solo motorcycle expeditions from Patna to Ladakh and Rameshwaram. Route maps, waypoints, telemetry, and stories by Sunny Sahsi on a Royal Enfield Meteor 350.",
+  alternates: {
+    canonical: "https://sunnysahsi.com/rides",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://sunnysahsi.com/rides",
+    siteName: "Sunny Sahsi · On Two Wheels",
+    title: "On Two Wheels | Solo Motorcycle Touring across India",
+    description:
+      "Solo motorcycle expeditions from Patna to Ladakh and Rameshwaram. Route maps, waypoints, telemetry, and stories by Sunny Sahsi on a Royal Enfield Meteor 350.",
+    images: [RIDES_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "On Two Wheels | Solo Motorcycle Touring across India",
+    description:
+      "Solo motorcycle expeditions from Patna to Ladakh and Rameshwaram. Route maps, waypoints, telemetry, and stories by Sunny Sahsi on a Royal Enfield Meteor 350.",
+    creator: "@sahsisunny",
+    site: "@sahsisunny",
+    images: ["/og/rides.png"],
+  },
 };
 
 export default function RidesLandingPage() {
@@ -66,6 +96,7 @@ export default function RidesLandingPage() {
     name: "On Two Wheels | Solo Motorcycle Touring across India",
     description: "Solo motorcycle adventures across India by Sunny Sahsi.",
     url: `${BASE_URL}/rides`,
+    image: `${BASE_URL}/og/rides.png`,
     hasPart: ridesData.rides.map((r) => ({
       "@type": "TouristTrip",
       name: r.title,

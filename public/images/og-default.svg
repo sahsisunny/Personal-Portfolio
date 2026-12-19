@@ -1,94 +1,150 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
   <defs>
-    <linearGradient id="og-bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0b0f17"/>
-      <stop offset="50%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#070a10"/>
+    <!-- Editorial Ink-Blue Canvas -->
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#13222E"/>
+      <stop offset="55%" stop-color="#101B24"/>
+      <stop offset="100%" stop-color="#0B131A"/>
     </linearGradient>
 
-    <linearGradient id="og-glow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#6366f1"/>
+    <!-- Soft Pangong Teal & Sea-Glass Ambient Glows -->
+    <radialGradient id="glow-teal" cx="0.18" cy="0.18" r="0.55">
+      <stop offset="0%" stop-color="#2E7C86" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#101B24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-sea" cx="0.88" cy="0.82" r="0.5">
+      <stop offset="0%" stop-color="#7FC8C2" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#101B24" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Top Brand Rule -->
+    <linearGradient id="top-rule" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E7C86"/>
+      <stop offset="72%" stop-color="#7FC8C2"/>
+      <stop offset="92%" stop-color="#C2AE8F"/>
+      <stop offset="100%" stop-color="#E1AD1C"/>
     </linearGradient>
 
-    <filter id="og-blur" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="60" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
+    <!-- SS Monogram Badge Gradient (matches src/app/icon.svg) -->
+    <linearGradient id="ss-badge-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E7C86"/>
+      <stop offset="100%" stop-color="#14212B"/>
+    </linearGradient>
 
-    <pattern id="og-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1f2937" stroke-width="0.8" stroke-opacity="0.5"/>
+    <!-- Editorial Grid Pattern -->
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1E2D38" stroke-width="1" stroke-opacity="0.5"/>
     </pattern>
+
+    <!-- Card Background Gradient -->
+    <linearGradient id="card-grad" x1="812" y1="156" x2="1128" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14212B" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0D161D" stop-opacity="0.94"/>
+    </linearGradient>
   </defs>
 
-  <!-- Background -->
-  <rect width="1200" height="630" fill="url(#og-bg)"/>
-  <rect width="1200" height="630" fill="url(#og-grid)"/>
+  <!-- Base Background -->
+  <rect width="1200" height="630" fill="url(#bg-grad)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow-teal)"/>
+  <rect width="1200" height="630" fill="url(#glow-sea)"/>
 
-  <!-- Glows -->
-  <circle cx="200" cy="180" r="160" fill="#0284c7" fill-opacity="0.15" filter="url(#og-blur)"/>
-  <circle cx="1000" cy="450" r="200" fill="#6366f1" fill-opacity="0.12" filter="url(#og-blur)"/>
-  <circle cx="600" cy="300" r="140" fill="#10b981" fill-opacity="0.08" filter="url(#og-blur)"/>
-
-  <!-- Outer Card Frame -->
-  <rect x="50" y="50" width="1100" height="530" rx="24" fill="#0f172a" fill-opacity="0.6" stroke="#1e293b" stroke-width="2"/>
-
-  <!-- Top Status Badge -->
-  <g transform="translate(90, 95)">
-    <rect width="170" height="34" rx="17" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1.2"/>
-    <circle cx="20" cy="17" r="5" fill="#34d399"/>
-    <text x="36" y="22" fill="#34d399" font-family="system-ui, -apple-system, monospace" font-size="12" font-weight="700">AVAILABLE FOR ROLES</text>
+  <!-- Subtle Topographic Contour Lines (Editorial Mountain Nod) -->
+  <g stroke="#7FC8C2" stroke-opacity="0.06" stroke-width="1.5" fill="none">
+    <path d="M 680 630 C 760 510, 880 480, 960 390 C 1040 300, 1110 250, 1200 220"/>
+    <path d="M 730 630 C 810 530, 910 500, 995 415 C 1070 340, 1135 290, 1200 265"/>
+    <path d="M 785 630 C 860 550, 945 525, 1025 445 C 1095 375, 1150 330, 1200 310"/>
   </g>
 
-  <g transform="translate(280, 95)">
-    <rect width="140" height="34" rx="17" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-width="1.2"/>
-    <text x="70" y="22" fill="#38bdf8" font-family="system-ui, -apple-system, monospace" font-size="12" font-weight="700" text-anchor="middle">PATNA, INDIA</text>
+  <!-- Outer Crisp Frame -->
+  <rect x="0" y="0" width="1200" height="4" fill="url(#top-rule)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="20" stroke="#1E2D38" stroke-width="1.5"/>
+
+  <!-- Top Header Bar -->
+  <g transform="translate(72, 60)">
+    <!-- SS Squircle Logo -->
+    <rect width="48" height="48" rx="11" fill="url(#ss-badge-grad)"/>
+    <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" stroke="#C2AE8F" stroke-opacity="0.5" stroke-width="1.2"/>
+    <text x="24" y="33" text-anchor="middle" fill="#F4F5F2" font-family="Avenir Next Condensed, Helvetica Neue, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.5">SS</text>
+    <circle cx="37.5" cy="10.5" r="3.2" fill="#E1AD1C"/>
+
+    <!-- Site Brand -->
+    <text x="64" y="23" fill="#F4F5F2" font-family="Menlo, Monaco, monospace" font-size="16" font-weight="700">sunnysahsi.com</text>
+    <text x="64" y="42" fill="#A9B6BE" font-family="Menlo, Monaco, monospace" font-size="12" letter-spacing="1.2">ENGINEERING PORTFOLIO</text>
   </g>
 
-  <!-- Main Hero Text -->
-  <text x="90" y="210" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="58" font-weight="800" letter-spacing="-1">Sunny Sahsi</text>
-  <text x="90" y="260" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">Associate Full Stack Developer &amp; Systems Engineer</text>
-  
-  <text x="90" y="315" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="18">
-    Building production AI chatbot agents, Go microservices, and high-performance Next.js apps.
-  </text>
-  <text x="90" y="345" fill="#64748b" font-family="system-ui, -apple-system, sans-serif" font-size="16">
-    Also an endurance solo motorcyclist exploring high-altitude passes across India.
-  </text>
-
-  <!-- Tech Stack Badges -->
-  <g transform="translate(90, 395)">
-    <!-- Badge 1: Go -->
-    <rect x="0" y="0" width="85" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-    <text x="42" y="24" fill="#f1f5f9" font-family="system-ui, monospace" font-size="13" font-weight="700" text-anchor="middle">Golang</text>
-
-    <!-- Badge 2: Next.js -->
-    <rect x="97" y="0" width="95" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-    <text x="144" y="24" fill="#f1f5f9" font-family="system-ui, monospace" font-size="13" font-weight="700" text-anchor="middle">Next.js</text>
-
-    <!-- Badge 3: TypeScript -->
-    <rect x="204" y="0" width="115" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-    <text x="261" y="24" fill="#f1f5f9" font-family="system-ui, monospace" font-size="13" font-weight="700" text-anchor="middle">TypeScript</text>
-
-    <!-- Badge 4: AI Agents -->
-    <rect x="331" y="0" width="115" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-    <text x="388" y="24" fill="#f1f5f9" font-family="system-ui, monospace" font-size="13" font-weight="700" text-anchor="middle">AI Agents</text>
-
-    <!-- Badge 5: MCP -->
-    <rect x="458" y="0" width="135" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-    <text x="525" y="24" fill="#f1f5f9" font-family="system-ui, monospace" font-size="13" font-weight="700" text-anchor="middle">MCP Protocol</text>
-
-    <!-- Badge 6: PostgreSQL -->
-    <rect x="605" y="0" width="115" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-    <text x="662" y="24" fill="#f1f5f9" font-family="system-ui, monospace" font-size="13" font-weight="700" text-anchor="middle">PostgreSQL</text>
+  <!-- Availability Pill (top right) -->
+  <g transform="translate(904, 66)">
+    <rect width="224" height="36" rx="18" fill="#0F1920" stroke="#243844" stroke-width="1.2"/>
+    <circle cx="22" cy="18" r="4.5" fill="#4ADE80"/>
+    <text x="38" y="22.5" fill="#D5DFE5" font-family="Menlo, Monaco, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">OPEN TO CONVERSATIONS</text>
   </g>
 
-  <!-- Bottom Bar -->
-  <line x1="90" y1="465" x2="1110" y2="465" stroke="#1e293b" stroke-width="1.5"/>
+  <!-- Left Hero Column -->
+  <g transform="translate(72, 160)">
+    <!-- Eyebrow -->
+    <text x="2" y="18" fill="#C2AE8F" font-family="Menlo, Monaco, monospace" font-size="13" font-weight="700" letter-spacing="2">FULL STACK &amp; SYSTEMS</text>
 
-  <g transform="translate(90, 495)">
-    <text x="0" y="20" fill="#f8fafc" font-family="monospace" font-size="14" font-weight="700">sunnysahsi.com</text>
-    <text x="350" y="20" fill="#94a3b8" font-family="monospace" font-size="13">github.com/sahsisunny</text>
-    <text x="650" y="20" fill="#94a3b8" font-family="monospace" font-size="13">linkedin.com/in/sahsisunny</text>
+    <!-- Display Name -->
+    <text x="0" y="114" fill="#F4F5F2" font-family="Avenir Next Condensed, Helvetica Neue, sans-serif" font-size="108" font-weight="700" letter-spacing="-1.5">Sunny Sahsi</text>
+
+    <!-- Role Subtitle -->
+    <text x="2" y="162" fill="#7FC8C2" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="30" font-weight="600" letter-spacing="-0.2">Full Stack &amp; Systems Engineer</text>
+
+    <!-- Description -->
+    <text x="2" y="210" fill="#A9B6BE" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="19" font-weight="400">Building scalable web apps with Next.js, high-performance</text>
+    <text x="2" y="238" fill="#A9B6BE" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="19" font-weight="400">Go microservices, and enterprise AI agent platforms.</text>
+
+    <!-- Tech Stack Pills -->
+    <g transform="translate(2, 274)">
+      <rect x="0" y="0" width="90" height="36" rx="8" fill="#172231" stroke="#243844" stroke-width="1"/>
+      <text x="45" y="23" text-anchor="middle" fill="#F4F5F2" font-family="Menlo, Monaco, monospace" font-size="13" font-weight="700">Go</text>
+
+      <rect x="102" y="0" width="102" height="36" rx="8" fill="#172231" stroke="#243844" stroke-width="1"/>
+      <text x="153" y="23" text-anchor="middle" fill="#F4F5F2" font-family="Menlo, Monaco, monospace" font-size="13" font-weight="700">Next.js</text>
+
+      <rect x="216" y="0" width="122" height="36" rx="8" fill="#172231" stroke="#243844" stroke-width="1"/>
+      <text x="277" y="23" text-anchor="middle" fill="#F4F5F2" font-family="Menlo, Monaco, monospace" font-size="13" font-weight="700">TypeScript</text>
+
+      <rect x="350" y="0" width="114" height="36" rx="8" fill="#172231" stroke="#2E7C86" stroke-width="1"/>
+      <text x="407" y="23" text-anchor="middle" fill="#7FC8C2" font-family="Menlo, Monaco, monospace" font-size="13" font-weight="700">AI Agents</text>
+
+      <rect x="476" y="0" width="76" height="36" rx="8" fill="#172231" stroke="#2E7C86" stroke-width="1"/>
+      <text x="514" y="23" text-anchor="middle" fill="#7FC8C2" font-family="Menlo, Monaco, monospace" font-size="13" font-weight="700">MCP</text>
+
+      <rect x="564" y="0" width="118" height="36" rx="8" fill="#172231" stroke="#243844" stroke-width="1"/>
+      <text x="623" y="23" text-anchor="middle" fill="#F4F5F2" font-family="Menlo, Monaco, monospace" font-size="13" font-weight="700">PostgreSQL</text>
+    </g>
+  </g>
+
+  <!-- Right Editorial Snapshot Card -->
+  <g transform="translate(814, 158)">
+    <rect width="314" height="314" rx="16" fill="url(#card-grad)" stroke="#243844" stroke-width="1.5"/>
+
+    <!-- Card Top Header -->
+    <circle cx="28" cy="30" r="4" fill="#E1AD1C"/>
+    <text x="42" y="34" fill="#A9B6BE" font-family="Menlo, Monaco, monospace" font-size="11.5" font-weight="700" letter-spacing="1.5">PROFILE SNAPSHOT</text>
+    <line x1="24" y1="54" x2="290" y2="54" stroke="#243844" stroke-width="1"/>
+
+    <!-- Stat 1 -->
+    <text x="26" y="96" fill="#F4F5F2" font-family="Avenir Next Condensed, Helvetica Neue, sans-serif" font-size="38" font-weight="700">600+</text>
+    <text x="26" y="119" fill="#A9B6BE" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="14">Orchestrated API endpoints</text>
+    <line x1="24" y1="138" x2="290" y2="138" stroke="#243844" stroke-width="1"/>
+
+    <!-- Stat 2 -->
+    <text x="26" y="178" fill="#7FC8C2" font-family="Avenir Next Condensed, Helvetica Neue, sans-serif" font-size="38" font-weight="700">2+ yrs</text>
+    <text x="26" y="201" fill="#A9B6BE" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="14">Production software engineering</text>
+    <line x1="24" y1="220" x2="290" y2="220" stroke="#243844" stroke-width="1"/>
+
+    <!-- Stat 3 -->
+    <text x="26" y="260" fill="#F4F5F2" font-family="Avenir Next Condensed, Helvetica Neue, sans-serif" font-size="34" font-weight="700">Go + Next.js</text>
+    <text x="26" y="284" fill="#C2AE8F" font-family="Menlo, Monaco, monospace" font-size="12">Fountane Inc. · India</text>
+  </g>
+
+  <!-- Bottom Meta Footer -->
+  <line x1="72" y1="524" x2="1128" y2="524" stroke="#243844" stroke-width="1.2"/>
+  <g transform="translate(72, 566)">
+    <text x="0" y="0" fill="#A9B6BE" font-family="Menlo, Monaco, monospace" font-size="14">India  ·  Remote / Hybrid / On-site</text>
+    <text x="1056" y="0" text-anchor="end" fill="#7FC8C2" font-family="Menlo, Monaco, monospace" font-size="14" font-weight="700">github.com/sahsisunny  ·  @sahsisunny</text>
   </g>
 </svg>

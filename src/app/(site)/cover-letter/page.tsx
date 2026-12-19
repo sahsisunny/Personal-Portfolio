@@ -21,7 +21,15 @@ export const metadata: Metadata = {
     title: "Cover Letter | Sunny Sahsi",
     description:
       "Professional engineering cover letter of Sunny Sahsi: Full Stack & Systems Engineer.",
-    images: ["/og/default.png"],
+    images: [
+      {
+        url: "/og/default.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Cover Letter | Sunny Sahsi",
+      },
+    ],
   },
 };
 

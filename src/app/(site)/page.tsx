@@ -30,10 +30,22 @@ export const metadata: Metadata = {
   description:
     "Sunny Sahsi is a Full Stack & Systems Engineer building scalable web apps with Next.js, high-performance Go backends, and enterprise AI agent orchestration platforms.",
   openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://sunnysahsi.com",
+    siteName: "Sunny Sahsi Portfolio",
     title: "Sunny Sahsi | Full Stack & Systems Engineer",
     description:
       "Sunny Sahsi is a Full Stack & Systems Engineer building scalable web apps with Next.js, high-performance Go backends, and enterprise AI agent orchestration platforms.",
-    images: ["/og/default.png"],
+    images: [
+      {
+        url: "/og/default.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Sunny Sahsi - Full Stack & Systems Engineer",
+      },
+    ],
   },
 };
 

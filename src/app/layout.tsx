@@ -85,6 +85,7 @@ export const metadata: Metadata = {
         url: "/og/default.png",
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: "Sunny Sahsi - Full Stack & Systems Engineer",
       },
     ],
@@ -156,7 +157,7 @@ const personJsonLd = {
     addressCountry: "IN",
   },
   url: BASE_URL,
-  image: `${BASE_URL}/images/og-default.svg`,
+  image: `${BASE_URL}/og/default.png`,
   sameAs: [
     "https://www.linkedin.com/in/sahsisunny/",
     "https://github.com/sahsisunny",
