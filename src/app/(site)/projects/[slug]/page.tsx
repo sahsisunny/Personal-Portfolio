@@ -68,8 +68,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: isRDS
-      ? `${project.title} | When I Joined, What I Built & What I Learned`
-      : `${project.title} | Case Study & Architecture`,
+      ? `${project.title} — Open Source Engineering Journey`
+      : `${project.title} — ${project.releaseLabel || project.status.replace("-", " ")}`,
     description: project.summary,
     keywords: [
       ...project.tech,
@@ -224,7 +224,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </span>
               )}
               <span className="rounded-full bg-accent/10 text-accent border border-accent/20 px-2.5 py-0.5 text-xs font-mono font-medium">
-                {project.status.replace("-", " ")}
+                {project.releaseLabel || project.status.replace("-", " ")}
               </span>
             </div>
           </div>
@@ -268,7 +268,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             )}
 
             {/* Meta Grid */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-xl border border-border bg-surface p-5 text-xs font-mono shadow-xs">
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 rounded-xl border border-border bg-surface p-5 text-xs font-mono shadow-xs">
+              <div>
+                <span className="text-muted block mb-1">Status</span>
+                <span className="text-text font-semibold">
+                  {project.releaseLabel || project.status.replace("-", " ")}
+                </span>
+              </div>
               <div>
                 <span className="text-muted block mb-1">Timeline</span>
                 <span className="text-text font-semibold">
@@ -312,6 +318,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </div>
               </div>
             </div>
+
+            {project.resultLine && (
+              <div className="mt-3 rounded-xl border border-border/70 bg-surface-2/60 px-4 py-2.5 text-xs font-mono text-text">
+                <span className="text-accent font-bold mr-2">Proof / Scope:</span>
+                <span>{project.resultLine}</span>
+              </div>
+            )}
 
             {/* Tech Stack Chips */}
             <div className="mt-6 flex flex-wrap gap-2">

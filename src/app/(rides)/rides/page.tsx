@@ -16,7 +16,7 @@ import {
   getBikeDetails,
   getRideChecklist,
 } from "@/lib/data";
-import { getAllRidePosts } from "@/lib/mdx";
+import { getAllRidePosts, hasFullRideJournal } from "@/lib/mdx";
 import { InstagramIcon, YoutubeIcon, TwitterIcon } from "@/components/ui/icons";
 import { IndiaRoutesMapClient } from "@/components/rides/india-routes-map-client";
 
@@ -75,6 +75,13 @@ export default function RidesLandingPage() {
   const checklist = getRideChecklist();
   const checklistDoneCount = checklist.filter((item) => item.completed).length;
   const allRidePosts = getAllRidePosts();
+  const journalStatusBySlug = new Map(
+    allRidePosts.map((p) => [p.frontmatter.slug, hasFullRideJournal(p.content)])
+  );
+  const fullJournalCount = ridesData.rides.filter((r) =>
+    journalStatusBySlug.get(r.slug)
+  ).length;
+  const routeOnlyCount = ridesData.rides.length - fullJournalCount;
 
   // Filter out any stat that is null per Section 9.1 rules
   const statsList = [
@@ -85,7 +92,7 @@ export default function RidesLandingPage() {
         }
       : null,
     ridesData.stats.totalRides
-      ? { label: "Solo Expeditions", value: `${ridesData.stats.totalRides}` }
+      ? { label: "Logged Ride Legs", value: `${ridesData.stats.totalRides}` }
       : null,
     ridesData.stats.statesCrossed
       ? { label: "States Crossed", value: `${ridesData.stats.statesCrossed}` }
@@ -289,7 +296,7 @@ export default function RidesLandingPage() {
                   className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute top-3 left-3 rounded-full bg-slate-950/85 border border-white/20 px-2.5 py-0.5 text-[10px] font-mono font-bold text-accent shadow-sm">
-                  CE LEVEL 2 • 16 ARSENAL ITEMS
+                  CE LEVEL 2 • {ridesData.gearItems.length} ARSENAL ITEMS
                 </div>
               </div>
               <div className="p-5 space-y-2">
@@ -301,7 +308,7 @@ export default function RidesLandingPage() {
                   Touring Gear & Loadout
                 </h3>
                 <p className="text-xs text-muted leading-relaxed line-clamp-3">
-                  CE Level 2 armour, ECE helmets, 55L radio-welded dry saddlebags, and survival tools tested across 15,480 km.
+                  CE Level 2 armour, ECE helmets, 70L waterproof saddlebags, and survival tools tested across 11,700 km.
                 </p>
               </div>
             </div>
@@ -414,12 +421,14 @@ export default function RidesLandingPage() {
             Completed Expeditions
           </h2>
           <p className="text-sm text-muted max-w-xl mt-1">
-            Field journals, day-by-day logs, altitude profiles, and survival lessons from the road.
+            GPS route maps, waypoints, and field notes across {ridesData.rides.length} solo rides — {fullJournalCount} full {fullJournalCount === 1 ? "journal" : "journals"} published, {routeOnlyCount} route {routeOnlyCount === 1 ? "log" : "logs"} pending full write-up.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {ridesData.rides.map((ride) => (
+          {ridesData.rides.map((ride) => {
+            const hasJournal = Boolean(journalStatusBySlug.get(ride.slug));
+            return (
             <div
               key={ride.id}
               className="group flex flex-col justify-between rounded-2xl border-2 border-border bg-surface overflow-hidden shadow-xs hover:border-accent hover:shadow-2xl transition-all duration-300"
@@ -435,6 +444,19 @@ export default function RidesLandingPage() {
                     height={500}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-103"
                   />
+
+                  <div className="absolute top-3 right-3">
+                    {hasJournal ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/85 border border-emerald-400/50 px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-300 shadow-sm">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        Full journal
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/85 border border-white/25 px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-white/80 shadow-sm">
+                        Route log · Story pending
+                      </span>
+                    )}
+                  </div>
 
                   {/* Route overlay at bottom */}
                   <div className="absolute bottom-3 left-3 right-3 bg-surface/85 backdrop-blur-xs border border-border/80 px-3 py-1.5 rounded-lg flex items-center justify-between text-xs font-mono">
@@ -464,7 +486,9 @@ export default function RidesLandingPage() {
                     {ride.durationDays && (
                       <div className="flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5 text-accent" />
-                        <span>{ride.durationDays} days</span>
+                        <span>
+                          {ride.durationDays} {ride.durationDays === 1 ? "day" : "days"}
+                        </span>
                       </div>
                     )}
                     {ride.bike && (
@@ -495,11 +519,13 @@ export default function RidesLandingPage() {
                   href={`/rides/${ride.slug}`}
                   className="inline-flex items-center gap-2 text-xs font-bold font-mono text-accent uppercase tracking-wider hover:underline"
                 >
-                  <span>View expedition</span>
+                  <span>{hasJournal ? "Read journal" : "View route map"}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

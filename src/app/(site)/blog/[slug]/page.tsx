@@ -380,7 +380,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <li className="flex items-start gap-2 aeo-key-takeaway">
                     <span className="text-accent font-mono font-bold select-none">•</span>
                     <span>
-                      <strong>Deterministic Tool Execution:</strong> 600+ OpenAPI endpoints are dynamically pruned to domain-specific candidates, eliminating tool hallucinations.
+                      <strong>Deterministic Tool Execution:</strong> OpenAPI-generated endpoints are filtered down to ~300+ allowlisted read tools, reducing tool hallucinations.
                     </span>
                   </li>
                   <li className="flex items-start gap-2 aeo-key-takeaway">

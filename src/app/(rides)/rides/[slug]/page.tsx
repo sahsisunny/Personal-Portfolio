@@ -12,7 +12,7 @@ import {
   Lightbulb,
 } from "lucide-react";
 import { getRides, getRideBySlug } from "@/lib/data";
-import { getRideStoryMdx, getRidePost } from "@/lib/mdx";
+import { getRideStoryMdx, getRidePost, hasFullRideJournal } from "@/lib/mdx";
 import { RideGallery } from "@/components/rides/ride-gallery";
 import { DayByDayTimeline } from "@/components/rides/day-by-day-timeline";
 import { YoutubeFacade } from "@/components/rides/youtube-facade";
@@ -99,6 +99,7 @@ export default async function RideDetailPage({ params }: PageProps) {
   const ridePost = getRidePost(slug);
   const mdxStory = ridePost?.content || getRideStoryMdx(slug);
   const storyContent = mdxStory || ride.story;
+  const hasJournal = hasFullRideJournal(storyContent);
   const coordinates = ridePost?.frontmatter.coordinates || [];
   const coverImage = (ridePost?.frontmatter.coverImage as string | undefined) || ride.coverImage;
 
@@ -213,7 +214,9 @@ export default async function RideDetailPage({ params }: PageProps) {
               <div className="rounded-lg bg-surface border border-border px-3.5 py-2 flex items-center gap-2">
                 <Clock className="w-4 h-4 text-accent" />
                 <span className="text-text font-semibold">Duration:</span>
-                <span>{ride.durationDays} days</span>
+                <span>
+                  {ride.durationDays} {ride.durationDays === 1 ? "day" : "days"}
+                </span>
               </div>
             )}
 
@@ -262,7 +265,7 @@ export default async function RideDetailPage({ params }: PageProps) {
             Field notes
           </h2>
 
-          {storyContent ? (
+          {hasJournal && storyContent ? (
             <div className="rounded-2xl border border-border bg-surface p-6 sm:p-10 shadow-xs prose dark:prose-invert max-w-none text-muted leading-relaxed space-y-4 text-base sm:text-lg text-justify hyphens-auto">
               <div
                 dangerouslySetInnerHTML={{
@@ -276,8 +279,13 @@ export default async function RideDetailPage({ params }: PageProps) {
               />
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-border bg-surface-2/40 p-8 text-center text-muted text-sm font-mono">
-              Story coming soon. Route notes and media are being compiled from the trip logs.
+            <div className="rounded-2xl border border-dashed border-border bg-surface-2/40 p-6 sm:p-8 space-y-2 text-muted text-sm">
+              <p className="font-mono text-xs uppercase tracking-wider font-bold text-text">
+                Field journal in progress
+              </p>
+              <p className="leading-relaxed">
+                {ride.summary} The GPS route map and ride highlights above are live — the full day-by-day write-up is still being compiled from trip logs.
+              </p>
             </div>
           )}
         </section>

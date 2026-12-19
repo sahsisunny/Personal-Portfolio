@@ -1,6 +1,8 @@
 ## Overview
 
-**Sourcebound** is a multi-user, privacy-first **"chat with your documents"** web application. Users sign up, upload PDF, Markdown, plain text, and DOCX documents (including table-heavy multi-page PDFs), and ask questions in plain language. Every answer is grounded strictly in the user's active documents with server-built citations, or refused when evidence is insufficient.
+**Sourcebound** is a multi-user **"chat with your documents"** web application. Users sign up, upload PDF, Markdown, plain text, and DOCX documents (including table-heavy multi-page PDFs), and ask questions in plain language. Every answer is grounded strictly in the user's active documents with server-built citations, or refused when evidence is insufficient.
+
+> **Privacy Tradeoff:** Document storage, auth, and vector search stay in your PostgreSQL instance, **but** when using external providers (Voyage AI / OpenAI), extracted text chunks leave the box for embedding and generation. Swap the `EmbeddingProvider` / LLM adapter for a local model if strict air-gapping is required.
 
 ---
 

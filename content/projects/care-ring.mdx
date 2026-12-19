@@ -47,7 +47,7 @@ flowchart TD
     subgraph CareRingSolution ["CareRing Open Ecosystem"]
         G["⚡ Sub-1% Battery Drain / Hr (Motion Coprocessor Gating)"]
         H["⭕ Dynamic Safe Places (School, College, Work) with Auto Alerts"]
-        I["🚗 Real-Time Trip Groups & Sub-50ms Shared Telemetry"]
+        I["🚗 Real-Time Trip Groups & Low-Latency Shared Telemetry"]
         J["🛡️ 100% Privacy Sovereignty & Zero Data Selling"]
     end
 
@@ -69,7 +69,7 @@ When families look to software for peace of mind, existing commercial tracking a
 
 ## 2. High-Level Architecture & Concurrency Pipeline
 
-CareRing is architected as an event-driven, distributed spatial pipeline designed to handle high-frequency mobile GPS breadcrumbs with sub-50ms delivery across all connected family members.
+CareRing is architected as an event-driven spatial pipeline designed to handle mobile GPS breadcrumbs with low-latency delivery across connected family members (targeting ~50–75ms server fan-out under stable connections).
 
 ```mermaid
 flowchart TD
@@ -86,7 +86,7 @@ flowchart TD
 
     subgraph EngineTier ["⚡ Fastify Real-Time Core (care-ring.onrender.com)"]
         ZodValidator["Zod Protocol Validator\n(TELEMETRY_PING / SOS)"]
-        RoomManager["WebSocket Room Fan-Out\n(Sub-50ms Circle Broadcast)"]
+        RoomManager["WebSocket Room Fan-Out\n(Low-Latency Circle Broadcast)"]
         EventEngine["Safety & Geofence Dispatcher"]
     end
 
@@ -136,7 +136,7 @@ sequenceDiagram
     Note over Member,Family: Daily Commute: Departure & Transit
     Member->>Mobile: Leaves Home (Motion Coprocessor transitions to Walking/Driving)
     Mobile->>Cloud: TELEMETRY_PING (Speed, Heading, Battery, Lat/Lng)
-    Cloud->>Family: Instant Sub-50ms Map Radar Update
+    Cloud->>Family: Real-Time Map Radar Update
     Cloud->>PostGIS: ST_DWithin Evaluation (Home Boundary)
     PostGIS-->>Cloud: EXIT Event Detected
     Cloud->>Family: Push Alert: "Sunny left Home"
@@ -230,7 +230,7 @@ export const ADAPTIVE_LOCATION_PROFILES = {
 } as const;
 ```
 
-Through rigorous benchmarking across physical iOS and Android test devices over 8-hour continuous mobile sessions, CareRing demonstrated **an average power draw of < 0.8% per hour**, allowing users to keep safety monitoring active 24/7 without battery anxiety.
+In internal 8-hour test sessions across test iOS and Android devices, CareRing targeted **< 1% average power draw per hour** using adaptive duty cycling (exact draw varies by OS, GPS signal, and movement profile).
 
 ---
 
@@ -310,7 +310,7 @@ Supported confirmed activity classifications include:
 
 ## 6. PostGIS Spatial Geofencing & Automated Safe Places
 
-CareRing provides **unlimited safe zones** (Home, School, College, Office, Coaching, Gym) evaluated with microsecond precision directly inside PostgreSQL via PostGIS spatial indexes (`ST_DWithin` on geography coordinates):
+CareRing supports **safe zones** (Home, School, College, Office, Coaching, Gym) evaluated inside PostgreSQL via PostGIS spatial indexes (`ST_DWithin` on geography coordinates, typically `<15ms` per ping in local testing):
 
 ```sql
 -- server/src/database/queries/geofenceEvaluation.sql
@@ -402,7 +402,7 @@ Unlike commercial family apps that foster an unhealthy dynamic of constant surve
   - **Precise**: Exact GPS coordinates and vector navigation (ideal for daily commutes and road trips).
   - **Blurred**: Approximates the user's location to a 500-meter neighborhood zone, preserving general whereabouts without revealing exact street addresses.
   - **Frozen**: Freezes location sharing at the last confirmed place when someone needs personal space.
-- **Strict Zero-Data-Selling Pledge**: All coordinates are encrypted in transit via TLS 1.3. Location breadcrumbs are strictly confidential to circle members and are never packaged, monetized, or shared with third-party advertisers or insurance brokers.
+- **Data Model Note:** Location breadcrumbs are stored on the self-hosted or configured Postgres backend (not sold or shared with ad brokers); users can toggle Precise, Blurred (500 m), or Frozen modes at any time.
 - **Single-Command Self-Hosting**: Privacy purists and developers can host their own CareRing infrastructure on home labs or private cloud servers using Docker Compose:
 
 ```bash
@@ -419,8 +419,8 @@ docker-compose up -d
 ### Production Benchmarks
 
 - **Binary Distribution**: Single, signed, universal production Android APK (`76.8 MB`) supporting ARM64, ARMv7, and x86_64 architectures from Android 8.0 Oreo to Android 15+.
-- **Battery Efficiency**: **< 0.8% average power drain per hour** under continuous background operation across 8-hour continuous mobile tests.
-- **WebSocket Broadcast Latency**: **< 50ms** end-to-end fanout across active circle rooms.
+- **Battery Efficiency**: Targeted **< 1% average power drain per hour** via adaptive duty cycling in internal 8-hour test sessions (results vary by device and GPS conditions).
+- **~50–75ms Local WebSocket Broadcast:** Measured in local/small-circle testing; real-world latency scales with mobile network RTT and carrier conditions.
 - **Geofence Spatial Evaluation**: **< 15ms** per location ping via PostGIS `ST_DWithin` spatial indexing.
 
 ### Core Takeaways

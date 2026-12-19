@@ -10,6 +10,7 @@ interface SiteFooterProps {
   name: string;
   headline?: string;
   location?: string;
+  availabilityStatus?: string;
   availabilityLabel?: string;
   socials: {
     github?: string | null;
@@ -24,12 +25,18 @@ export function SiteFooter({
   name,
   headline = "Full Stack & Systems Engineer",
   location = "India",
+  availabilityStatus,
   availabilityLabel,
   socials,
   email,
   features,
 }: SiteFooterProps) {
   const currentYear = new Date().getFullYear();
+
+  const compactAvailability =
+    availabilityStatus === "open-to-work"
+      ? "Open to full-time roles"
+      : availabilityLabel;
 
   const navLinks = [
     { href: "/projects", label: "Projects", show: features?.projects ?? true },
@@ -66,14 +73,17 @@ export function SiteFooter({
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              {availabilityLabel && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-success/35 bg-success/10 px-2.5 py-1 text-[11px] font-mono text-success">
-                  <span className="h-1.5 w-1.5 rounded-full bg-success" />
-                  <span>{availabilityLabel}</span>
+              {compactAvailability && (
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border border-success/35 bg-success/10 px-3 py-1 text-[11px] font-mono text-success leading-none whitespace-nowrap"
+                  title={availabilityLabel}
+                >
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-success" />
+                  <span>{compactAvailability}</span>
                 </span>
               )}
-              <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-2 px-2.5 py-1 text-[11px] font-mono text-muted">
-                <MapPin className="h-3 w-3 text-accent" />
+              <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-2 px-3 py-1 text-[11px] font-mono text-muted leading-none whitespace-nowrap">
+                <MapPin className="h-3 w-3 shrink-0 text-accent" />
                 <span>{location}</span>
               </span>
             </div>

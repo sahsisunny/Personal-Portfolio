@@ -1,13 +1,13 @@
 ## Overview
 
-**Dewey** is a calm, 100% on-device macOS file organizer built with **Swift 6** and **SwiftUI**. It inspects documents, receipts, invoices, screenshots, and media locally, suggests clean filenames and destination folders, and never deletes user files.
+**Dewey** is a calm, local-first **macOS** file organizer built with **Swift 6** and **SwiftUI**. It inspects documents, receipts, invoices, screenshots, and media on-device, suggests clean filenames and destination folders, and never deletes user files automatically.
 
 ---
 
 ## Key Capabilities
 
 - **Spatial Sorting Canvas & Review List:** Visual folder buckets with animated file cards, inline name and destination editing, and a side-by-side **Preview & Rationale** inspector explaining why each file was classified.
-- **100% On-Device Naming Pipeline:** Combines **Apple Foundation Models**, **Vision OCR**, PDF/text extraction, and deterministic rules—with zero cloud uploads.
+- **On-Device Naming Pipeline:** Combines **Apple Foundation Models**, **Vision OCR**, PDF/text extraction, and deterministic rules so file contents stay local without requiring cloud uploads.
 - **Safe File Operations & Persistent Undo:** Every rename and move routes through `FileOperationService` with an intent/completion log, dry-run mode, collision-safe naming (`(2)`, `(3)`), and one-click Undo.
 - **Auto-Sort & Quiet Hours:** Folder watcher supporting Review First, Auto-Sort High Confidence, and Paused modes, configurable quiet hours, and macOS notifications with Undo.
 - **Clean Up & Private Vault:** Surfaces duplicates, disk image installers, and old screenshots (move-only, never deletes), and isolates sensitive documents behind **Touch ID**.

@@ -290,7 +290,7 @@ export default function BikePage() {
               {bike.suspension || "41mm Telescopic Forks • Twin Emulsion Rear Shocks"}
             </div>
             <p className="text-xs text-muted">
-              130mm front travel with 6-step preload-adjustable rear twin shocks dialed for heavy 55L saddlebags and rocky terrain.
+              130mm front travel with 6-step preload-adjustable rear twin shocks dialed for heavy 70L saddlebags and rocky terrain.
             </p>
           </div>
 
@@ -389,7 +389,7 @@ export default function BikePage() {
               PROVEN ON THE ROAD
             </span>
             <h3 className="font-display text-2xl sm:text-3xl uppercase font-bold text-text">
-              15,480 KM Powered On This Machine
+              11,700 KM Logged On This Machine
             </h3>
             <p className="text-sm text-muted max-w-xl">
               Explore the field journals and GPS route maps from the expeditions where this Royal Enfield Meteor 350 led the way.

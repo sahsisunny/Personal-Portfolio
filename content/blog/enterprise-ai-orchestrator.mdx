@@ -18,7 +18,7 @@ draft: false
 The enterprise AI orchestrator is not “an LLM glued to a database.” It is an **orchestration layer** between business users (or external AI clients), **multiple backend microservices**, and **one tenant/organization scope at a time**. The service plans which read APIs to call, runs them with the **caller's credentials**, turns JSON into structured UI cards, and—on a separate track—executes **saved routines** in the background using **revocable delegated grants**. Security lives in **server-side gates**, not in prompt instructions.
 
 > [!TIP]
-> **Blueprint & Template Notice:** This architecture was generalized from real-world production engineering into a reusable, zero-trust system pattern. Reusable starter templates and code scaffolding for Go + LLM tool orchestration will be open-sourced soon!
+> **Architecture Status Notice:** This write-up documents a generalized, staging-validated system pattern (not a live client deployment) exposing ~300+ allowlisted OpenAPI read tools behind server-side tenant and RBAC gates. Implementation details such as ports, limits, and token lifetimes are illustrative defaults rather than employer-specific config.
 
 ---
 

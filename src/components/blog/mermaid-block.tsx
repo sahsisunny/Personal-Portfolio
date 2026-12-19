@@ -440,18 +440,26 @@ export function MermaidBlock({ code }: MermaidBlockProps) {
 
       {/* Body */}
       {activeTab === "diagram" && !error ? (
-        <div className="relative p-4 sm:p-6 overflow-x-auto flex items-center justify-center min-h-[180px] bg-surface/50">
+        <div
+          className="relative p-4 sm:p-6 overflow-x-auto flex items-center justify-center min-h-[180px] bg-surface/50"
+          role="img"
+          aria-label="Architecture diagram (switch to Source tab for full text representation)"
+        >
           {isLoading ? (
             <div className="flex flex-col items-center gap-2 text-muted text-xs font-mono py-8">
               <div className="w-5 h-5 border-2 border-accent border-t-transparent rounded-full animate-spin" />
               <span>Rendering diagram...</span>
+              <pre className="sr-only">{cleanCode}</pre>
             </div>
           ) : (
-            <div
-              ref={containerRef}
-              className="mermaid-svg-container w-full max-w-full flex justify-center [&_svg]:max-w-full [&_svg]:h-auto [&_svg]:rounded-lg"
-              dangerouslySetInnerHTML={{ __html: svgHtml }}
-            />
+            <>
+              <div
+                ref={containerRef}
+                className="mermaid-svg-container w-full max-w-full flex justify-center [&_svg]:max-w-full [&_svg]:h-auto [&_svg]:rounded-lg"
+                dangerouslySetInnerHTML={{ __html: svgHtml }}
+              />
+              <pre className="sr-only">{cleanCode}</pre>
+            </>
           )}
         </div>
       ) : (

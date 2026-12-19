@@ -20,6 +20,17 @@ export function RideDetailMapClient({
   title: string;
   coordinates?: [number, number][];
 }) {
-  return <RideDetailMap slug={slug} title={title} coordinates={coordinates} />;
+  return (
+    <div
+      role="region"
+      aria-label={`Interactive route map for ${title}`}
+    >
+      <RideDetailMap slug={slug} title={title} coordinates={coordinates} />
+      <p className="sr-only">
+        GPS route map for {title}
+        {coordinates.length > 0 ? ` with ${coordinates.length} recorded track points.` : "."}
+      </p>
+    </div>
+  );
 }
 

@@ -10,7 +10,7 @@ const BASE_URL = "https://sunnysahsi.com";
 export const metadata: Metadata = {
   title: "Writing & Engineering Notes",
   description:
-    "Engineering reflections on Go backend architectures, enterprise AI agent orchestration across 600+ microservice endpoints, Model Context Protocol (MCP), and distributed systems.",
+    "Engineering reflections on Go backend architectures, enterprise AI agent orchestration across ~300+ allowlisted read tools, Model Context Protocol (MCP), and distributed systems.",
   keywords: [
     "Software Architecture",
     "Go Backend",

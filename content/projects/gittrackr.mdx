@@ -166,13 +166,11 @@ The application underwent continuous polish transitioning from an initial protot
 
 ---
 
-## 6. Key Results & Developer Impact
+## 6. Key Results & Honest Tradeoffs
 
-### Quantitative Velocity Gains
-
-- **65% Reduction in Daily Triage Time**: Developers spend ~5 minutes reviewing their morning backlog instead of 15–20 minutes clicking through separate GitHub URLs.
-- **Zero Stalled Pull Requests**: By highlighting merged vs. pending review states, PR turnaround times improved significantly during sprint cycles.
-- **Single-Tab Workflow**: Reduced browser overhead from 15+ tabs down to 1 active GitTrackr window.
+- **Single-Tab Workflow:** Consolidates assigned issues, PR states, and personal velocity metrics into one dashboard instead of jumping across multiple GitHub search URLs.
+- **No Server Database:** GitHub data is fetched on demand using the authenticated session (NextAuth secure session cookies), trading offline history for minimal data retention.
+- **Known Limitation:** Triage time savings vary by team workflow; no formal multi-user time study has been run yet.
 
 ---
 

@@ -20,6 +20,23 @@ export function IndiaRoutesMapClient({
   className?: string;
   routes?: RouteDisplayItem[];
 }) {
-  return <IndiaRoutesMap className={className} routes={routes} />;
+  return (
+    <div
+      role="region"
+      aria-label={`Interactive route map of ${routes.length} solo motorcycle routes across India`}
+    >
+      <IndiaRoutesMap className={className} routes={routes} />
+      {routes.length > 0 && (
+        <ul className="sr-only">
+          {routes.map((r) => (
+            <li key={r.slug}>
+              {r.title}
+              {r.distanceKm ? ` — ${r.distanceKm.toLocaleString()} km` : ""}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
 

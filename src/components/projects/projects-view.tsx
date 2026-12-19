@@ -125,6 +125,48 @@ export function ProjectsView({ initialProjects }: ProjectsViewProps) {
             Reset all filters
           </button>
         </div>
+      ) : selectedTech === "All" && selectedStatus === "All" ? (
+        <div className="space-y-12">
+          {/* Featured 4 */}
+          <div className="space-y-4">
+            <div className="flex items-baseline justify-between gap-4 border-b border-border/70 pb-2.5">
+              <h2 className="text-sm font-mono uppercase tracking-wider font-bold text-accent">
+                Featured ({filteredProjects.filter((p) => p.featured).length})
+              </h2>
+              <span className="text-xs text-muted">
+                Primary shipped &amp; staging-validated builds
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {filteredProjects
+                .filter((p) => p.featured)
+                .map((project) => (
+                  <ProjectCard key={project.id} project={project} spotlight />
+                ))}
+            </div>
+          </div>
+
+          {/* Demoted Archive */}
+          {filteredProjects.some((p) => !p.featured) && (
+            <div className="space-y-4">
+              <div className="flex items-baseline justify-between gap-4 border-b border-border/70 pb-2.5">
+                <h2 className="text-sm font-mono uppercase tracking-wider font-bold text-muted">
+                  More Projects &amp; Archive ({filteredProjects.filter((p) => !p.featured).length})
+                </h2>
+                <span className="text-xs text-muted">
+                  Supporting tools, open source &amp; earlier builds
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredProjects
+                  .filter((p) => !p.featured)
+                  .map((project) => (
+                    <ProjectCard key={project.id} project={project} />
+                  ))}
+              </div>
+            </div>
+          )}
+        </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project) => (

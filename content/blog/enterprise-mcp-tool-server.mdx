@@ -22,7 +22,7 @@ _Companion to: [Inside an Enterprise AI Orchestrator: Multi-Service LLMs, Automa
 The in-product chat path owns the **model, prompts, and UX**. The **Model Context Protocol (MCP)** path is deliberately different: the orchestrator becomes a **tool server**—no planner, no `present_answer`, no chip UX. External clients (e.g. Claude on the web, Claude Code, Cursor remote MCP) bring their own system prompts and reasoning. Security cannot live in instructions; it must live in **OAuth consent, token exchange, tool allowlists, mandatory tenant injection, downstream RBAC, rate limits, and audit**. v1 is **read-only**, parity-filtered with interactive chat, with JSON **passthrough** like the chat executor.
 
 > [!TIP]
-> **Blueprint & Template Notice:** This architecture serves as a generic, production-ready template for exposing internal microservices safely to external MCP clients (Cursor, Claude Desktop, Windsurf) without prompt leakage or privilege escalation. Open-source starter templates are coming soon!
+> **Architecture Status Notice:** This write-up documents a staging-validated architecture pattern for exposing ~300+ allowlisted read tools safely to external MCP clients (Cursor, Claude Desktop, Windsurf). The MCP listener is **default-off** (`MCP_ENABLED=false`) and audit inserts are currently best-effort — treat fail-closed auditing as a production readiness gate before enabling externally.
 
 ---
 

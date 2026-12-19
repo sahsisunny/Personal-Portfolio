@@ -55,11 +55,11 @@
     "location": "India",
     "workMode": "Remote / Hybrid / On-site",
     "availability": {
-      "status": "open-to-conversations",
-      "label": "Open to interesting conversations",
+      "status": "open-to-work",
+      "label": "Open to full-time Full Stack / Go Backend & AI Systems roles (Remote or India)",
       "_note": "Change status to 'not-looking' or 'open-to-work' as needed. The site shows a small status pill."
     },
-    "shortBio": "Full Stack & Systems Engineer at Fountane specializing in Next.js, Go microservices, and enterprise AI orchestration. Engineered a zero-trust AI orchestrator resolving queries across 600+ microservice endpoints with sub-100ms routing latency and strict tenant isolation.",
+    "shortBio": "Full Stack & Systems Engineer at Fountane specializing in Next.js, Go microservices, and enterprise AI orchestration. Built a zero-trust AI orchestrator exposing ~300+ allowlisted read tools (validated in multi-service staging) with server-enforced tenant isolation.",
     "longBio": [
       "I'm a software engineer from India. I started building for the web while studying Computer Applications at Patna University, contributed to open source with Real Dev Squad, and joined Fountane in August 2024 as a Junior Full Stack Developer, advancing to Associate Full Stack Developer.",
       "Day to day I engineer scalable systems across Next.js and Go: high-density UI modules, transactional backend services, payment gateways, and role-based access control. I build and maintain zero-trust AI agent orchestration layers that query multi-service backends under strict tenant isolation.",
@@ -121,8 +121,8 @@
         "computedFrom": "2024-08"
       },
       {
-        "label": "Orchestrated Endpoints",
-        "value": "600+"
+        "label": "Allowlisted read tools",
+        "value": "~300+"
       },
       {
         "label": "Core stack",
@@ -295,6 +295,14 @@
           {
             "name": "SQL",
             "level": "comfortable"
+          },
+          {
+            "name": "Swift 6",
+            "level": "comfortable"
+          },
+          {
+            "name": "Kotlin",
+            "level": "comfortable"
           }
         ]
       },
@@ -321,6 +329,14 @@
           {
             "name": "Vite",
             "level": "daily"
+          },
+          {
+            "name": "SwiftUI",
+            "level": "comfortable"
+          },
+          {
+            "name": "Electron",
+            "level": "comfortable"
           }
         ]
       },
@@ -365,6 +381,18 @@
           {
             "name": "MongoDB",
             "level": "comfortable"
+          },
+          {
+            "name": "SQLite",
+            "level": "comfortable"
+          },
+          {
+            "name": "PostGIS",
+            "level": "comfortable"
+          },
+          {
+            "name": "Prisma",
+            "level": "comfortable"
           }
         ]
       },
@@ -387,6 +415,36 @@
           {
             "name": "RAG & Vector Embeddings",
             "level": "learning"
+          }
+        ]
+      },
+      {
+        "id": "infra-testing",
+        "label": "Infra, CI/CD & Testing",
+        "items": [
+          {
+            "name": "Docker",
+            "level": "comfortable"
+          },
+          {
+            "name": "GitHub Actions",
+            "level": "comfortable"
+          },
+          {
+            "name": "GitLab CI/CD",
+            "level": "daily"
+          },
+          {
+            "name": "Helm",
+            "level": "learning"
+          },
+          {
+            "name": "Vitest",
+            "level": "daily"
+          },
+          {
+            "name": "Playwright",
+            "level": "comfortable"
           }
         ]
       },
@@ -434,8 +492,8 @@
       "featured": true,
       "visibility": "public-after-review",
       "visibilityNote": "Validated in multi-service staging environment. Architecture blueprint, zero-trust security invariants, and tool execution layer documented below.",
-      "summary": "Go backend orchestrating natural-language queries across 600+ microservice APIs with zero-trust RBAC.",
-      "description": "A dedicated Go orchestration service connecting operational teams to multi-service enterprise backends. The agent translates natural-language queries into controlled API operations across 600+ microservice endpoints, injects tenant isolation in server code to prevent prompt drift, and streams verified structured cards to the client.",
+      "summary": "Go orchestrator routing natural-language queries across ~300+ allowlisted read tools (staging-validated) with zero-trust RBAC.",
+      "description": "A dedicated Go orchestration service connecting operational teams to multi-service enterprise backends. Validated in a multi-service staging environment, the agent translates natural-language queries into ~300+ OpenAPI-generated, allowlisted GET read tools, injects tenant isolation in server code to prevent prompt drift, and streams verified structured cards to the client.",
       "role": "Solo developer",
       "tech": [
         "Go",
@@ -452,8 +510,8 @@
         "Designed asynchronous routine execution framework with human approval gates and revocable grants."
       ],
       "metrics": {
-        "_note": "Add real numbers only (response accuracy, latency, tools supported).",
-        "toolsCount": null,
+        "_note": "Matches staging-validated OpenAPI read allowlist (~300+ GET tools); latency benchmark not yet published.",
+        "toolsCount": 300,
         "avgLatencyMs": null
       },
       "links": {
@@ -469,7 +527,9 @@
         "start": "2024",
         "end": null
       },
-      "outcome": "Shipping the agent orchestrator proved that strict tenant isolation and caller-scoped JWT forwarding are non-negotiable at enterprise scale—retrofitting them later would have been far more costly than designing them in upfront. The hardest part wasn't the LLM integration but preserving context boundaries across 600+ microservices without leaking state between sessions. In future iterations I want to introduce structured tool-call tracing so every agent decision is auditable, and add a circuit-breaker layer to degrade gracefully when downstream APIs are slow rather than surfacing raw timeouts to users."
+      "outcome": "Building and staging-validating the agent orchestrator proved that strict tenant isolation and caller-scoped JWT forwarding are non-negotiable at enterprise scale—retrofitting them later would have been far more costly than designing them in upfront. The hardest part wasn't the LLM integration but preserving context boundaries across ~300+ allowlisted read tools without leaking state between sessions. In future iterations I want to introduce structured tool-call tracing so every agent decision is auditable, and add a circuit-breaker layer to degrade gracefully when downstream APIs are slow rather than surfacing raw timeouts to users.",
+      "releaseLabel": "Staging-validated",
+      "resultLine": "~300+ allowlisted read tools · Zero-trust RBAC & OAuth/MCP"
     },
     {
       "id": "devdock",
@@ -511,7 +571,9 @@
         "start": "2026-12",
         "end": "2026-12"
       },
-      "outcome": "Shipped v1.1.2 across macOS (native Swift 6), Windows, and Linux (Electron) with feature parity, automated SHA-256 checksums, and in-app updates—eliminating context-switching friction across multi-account repositories and local IDEs."
+      "outcome": "Shipped v1.1.2 across macOS (native Swift 6), Windows, and Linux (Electron) with feature parity, automated SHA-256 checksums, and in-app updates—eliminating context-switching friction across multi-account repositories and local IDEs.",
+      "releaseLabel": "Shipped · v1.1.2",
+      "resultLine": "macOS (Swift 6), Windows & Linux (Electron) · SHA-256 release checksums"
     },
     {
       "id": "reclaim",
@@ -552,7 +614,9 @@
         "start": "2026-12",
         "end": "2026-12"
       },
-      "outcome": "Shipped v0.1.0 with dual native macOS 15+ (Sequoia) and macOS 26+ (Tahoe Apple Intelligence) DMG builds, a reclaim-bench CLI, and an interactive web workbench at reclaim.sunnysahsi.com—proving disk cleanup tools can be both fast and strictly non-destructive."
+      "outcome": "Shipped v0.1.0 with dual native macOS 15+ (Sequoia) and macOS 26+ (Tahoe Apple Intelligence) DMG builds, a reclaim-bench CLI, and an interactive web workbench at reclaim.sunnysahsi.com—proving disk cleanup tools can be both fast and strictly non-destructive.",
+      "releaseLabel": "Beta · v0.1.0",
+      "resultLine": "Dual native macOS 15+/26+ DMGs (beta) · SIP roots stay protected by macOS"
     },
     {
       "id": "paisio",
@@ -562,7 +626,7 @@
       "status": "completed",
       "featured": true,
       "visibility": "public",
-      "summary": "Offline-first personal finance, Splitwise-style group expense, and loan/EMI manager for iOS & Android.",
+      "summary": "Offline-first personal finance, group expense, and loan/EMI manager (published on Google Play; Expo/RN codebase).",
       "description": "One private, offline-first place to record personal money, split group expenses across all four split modes (Equal, Exact, Percentage, Shares), and manage loans, EMIs, and credit cards. Features a deterministic natural-language quick-add parser, minimum-transfer debt simplification, Avalanche vs. Snowball payoff comparison, passphrase-encrypted .paisio backups, biometric lock, and 24 Indian & global languages.",
       "role": "Solo developer",
       "tech": [
@@ -593,7 +657,9 @@
         "start": "2026-12",
         "end": "2026-12"
       },
-      "outcome": "Published on Google Play as a fully offline-first finance companion without cloud lock-in or telemetry. Designing a single accounting truth across personal ledgers, group splits, and loan principal repayments eliminated the double-counting bugs common in consumer expense trackers."
+      "outcome": "Published on Google Play as a fully offline-first finance companion without cloud lock-in or telemetry. Designing a single accounting truth across personal ledgers, group splits, and loan principal repayments eliminated the double-counting bugs common in consumer expense trackers.",
+      "releaseLabel": "Shipped · Google Play",
+      "resultLine": "Published on Google Play · Offline-first SQLite, 24 UI locales"
     },
     {
       "id": "sourcebound",
@@ -601,9 +667,9 @@
       "enabled": true,
       "title": "Sourcebound",
       "status": "completed",
-      "featured": true,
+      "featured": false,
       "visibility": "public",
-      "summary": "Privacy-first RAG document chat with Next.js, Express, and pgvector using table-safe chunking and citations.",
+      "summary": "Grounded RAG document chat with Next.js, Express, and pgvector using table-safe chunking and citations.",
       "description": "A privacy-first document Q&A application where users upload PDF, Markdown, plain text, and DOCX files and ask natural-language questions grounded strictly in their active documents. Uses a single PostgreSQL 16 + pgvector + tsvector database with Reciprocal Rank Fusion (RRF), coordinate-clustered Markdown table reconstruction, two-stage refusal gates, atomic document versioning, and transactional hard delete.",
       "role": "Solo developer",
       "tech": [
@@ -635,7 +701,9 @@
         "start": "2026-12",
         "end": "2026-12"
       },
-      "outcome": "Consolidating relational state, job queues (FOR UPDATE SKIP LOCKED), full-text search, and pgvector embeddings into a single PostgreSQL 16 instance made atomic version swaps and transactional hard deletes straightforward without distributed state drift."
+      "outcome": "Consolidating relational state, job queues (FOR UPDATE SKIP LOCKED), full-text search, and pgvector embeddings into a single PostgreSQL 16 instance made atomic version swaps and transactional hard deletes straightforward without distributed state drift.",
+      "releaseLabel": "Open source · Repo",
+      "resultLine": "Postgres 16 + pgvector RAG · Note: external embeddings leave the box unless swapped"
     },
     {
       "id": "dewey",
@@ -643,9 +711,9 @@
       "enabled": true,
       "title": "Dewey",
       "status": "completed",
-      "featured": true,
+      "featured": false,
       "visibility": "public",
-      "summary": "100% on-device macOS file organizer in Swift 6 using Apple Foundation Models, Vision OCR, and FTS5.",
+      "summary": "Local-first macOS file organizer in Swift 6 using Apple Foundation Models, Vision OCR, and FTS5.",
       "description": "A native macOS file organizer that inspects documents, receipts, invoices, screenshots, and media locally, suggests clean filenames and destination folders on a spatial sorting canvas, and never deletes user files. Powered by Apple Foundation Models, Vision OCR, persistent undo logs, Touch ID private vault isolation, and FTS5 search.",
       "role": "Solo developer",
       "tech": [
@@ -658,7 +726,7 @@
       ],
       "highlights": [
         "Spatial Sorting Canvas and Review List with animated file cards, inline editing, and a side-by-side Preview & Rationale inspector.",
-        "100% on-device naming pipeline combining Apple Foundation Models, Vision OCR, PDF/text extraction, and deterministic rules with zero cloud uploads.",
+        "Local-first naming pipeline combining Apple Foundation Models, Vision OCR, PDF/text extraction, and deterministic rules without requiring cloud uploads.",
         "Persistent FileOperationService with intent/completion logging, dry-run mode, collision-safe naming, and one-click Undo.",
         "Auto-Sort folder watcher with configurable quiet hours, duplicate/installer cleanup (move-only), Touch ID Private Vault, and Spotlight/FTS5 search."
       ],
@@ -675,7 +743,9 @@
         "start": "2026-12",
         "end": "2026-12"
       },
-      "outcome": "Shipped v1.0.0 with native macOS DMG and cross-platform desktop releases. Routing every rename and move through an intent-logged operation service guaranteed that users can always trust automated file organization with instant undo."
+      "outcome": "Shipped v1.0.0 as a native macOS DMG. Routing every rename and move through an intent-logged operation service makes automated file organization reversible with one-click Undo.",
+      "releaseLabel": "Shipped · v1.0.0",
+      "resultLine": "Native macOS DMG · On-device Foundation Models & Vision OCR"
     },
     {
       "id": "vivah-manager",
@@ -683,7 +753,7 @@
       "enabled": true,
       "title": "Vivah Manager",
       "status": "completed",
-      "featured": true,
+      "featured": false,
       "visibility": "public",
       "summary": "Offline-first Indian wedding planner for rituals, budgets, guests, Vyavhar register, and local SIM SMS.",
       "description": "Built for North Indian and Bihar weddings, Vivah Manager brings together day-wise ritual timelines, 15-minute drag-and-drop scheduling, Indian-grouped budget & advance tracking, guest & stay room management, a PIN/biometric-locked Vyavhar (Nyota) register, scaling grocery lists, and native Android local SIM bulk SMS in Hindi and English.",
@@ -717,7 +787,9 @@
         "start": "2026-11",
         "end": "2026-12"
       },
-      "outcome": "Designed around real family wedding workflows in Bihar where connectivity is unreliable and coordination happens across elders, vendors, and guests in both Hindi and English. Keeping all state offline-first with portable .wmbackup archives and Bluetooth sync removed any dependency on cloud accounts."
+      "outcome": "Designed around real family wedding workflows in Bihar where connectivity is unreliable and coordination happens across elders, vendors, and guests in both Hindi and English. Keeping all state offline-first with portable .wmbackup archives and Bluetooth sync removed any dependency on cloud accounts.",
+      "releaseLabel": "Open source · Repo",
+      "resultLine": "Open source repo · Offline-first Expo SDK 58 (no Play Store release; SMS policy tradeoff)"
     },
     {
       "id": "care-ring",
@@ -725,10 +797,10 @@
       "enabled": true,
       "title": "CareRing",
       "status": "completed",
-      "featured": true,
+      "featured": false,
       "visibility": "public",
       "summary": "Real-time family location sharing, geofenced safe places, and commute safety with WebSocket telemetry.",
-      "description": "Engineered for families navigating everyday commutes—children going to school, young adults commuting to college, parents heading to the office, and friends on highway road trips. Built to eliminate the hazardous anxiety of 'Did you reach safely?' calls while solving the three fatal flaws of commercial tracking apps: rapid battery depletion (<4 hrs), selling private location data to insurance and ad brokers, and steep $25/mo paywalls. Combines hardware-accelerated motion coprocessor gating (<1% battery/hr), dynamic trip groups for live journey tracking, sub-50ms WebSocket broadcast, PostGIS safe-zone geofencing, and one-touch emergency sirens.",
+      "description": "Engineered for families navigating everyday commutes—children going to school, young adults commuting to college, parents heading to the office, and friends on highway road trips. Built to reduce constant check-in calls while addressing battery drain, ad-broker data sharing, and subscription lock-in via self-hosting. Combines hardware-accelerated motion coprocessor gating (<1% battery/hr), dynamic trip groups for live journey tracking, low-latency WebSocket broadcast, PostGIS safe-zone geofencing, and one-touch emergency sirens.",
       "role": "Solo developer",
       "tech": [
         "React Native",
@@ -741,10 +813,10 @@
         "TypeScript"
       ],
       "highlights": [
-        "Sub-50ms WebSocket telemetry propagation with 60 FPS mobile coordinate interpolation (MarkerInterpolator).",
+        "Low-latency WebSocket telemetry propagation (~50–75ms local testing) with 60 FPS mobile coordinate interpolation (MarkerInterpolator).",
         "Hardware-accelerated motion coprocessor filtering achieving sub-1% battery drain per hour.",
         "Dynamic trip groups and everyday family circles for live commute tracking, speed, and battery monitoring.",
-        "PostGIS spatial indexing (ST_DWithin) for microsecond safe-zone arrival/departure triggers (School, College, Work).",
+        "PostGIS spatial indexing (ST_DWithin) for indexed safe-zone arrival/departure triggers (<15ms local testing) (School, College, Work).",
         "Smart Activity Detection state machine (Stationary, Walking, Running, Cycling, Driving, Riding) rejecting naive speed lookups.",
         "One-touch emergency SOS siren broadcast with Do-Not-Disturb override and real-time distress coordinate streaming."
       ],
@@ -761,7 +833,9 @@
         "start": "2024-03",
         "end": "2024-09"
       },
-      "outcome": "Building CareRing showed me that real-time location systems live or die on battery efficiency—the sub-1% drain per hour target forced every design decision, from the motion coprocessor filtering strategy to the WebSocket keep-alive cadence. Achieving sub-50ms telemetry propagation was straightforward in isolation; keeping it stable under concurrent family members with intermittent connectivity was the real engineering challenge. Next, I'd add a local-first offline queue so location updates survive network gaps and replay in order once connectivity resumes."
+      "outcome": "Building CareRing showed me that real-time location systems live or die on battery efficiency—targeting <1% drain per hour drove the motion coprocessor gating and adaptive duty cycle. Keeping WebSocket fan-out stable across intermittent mobile networks was the real challenge (internal local tests showed ~50–75ms server broadcast, not including cellular RTT). Next, I want to add a local-first offline queue so location updates survive network gaps and replay in order.",
+      "releaseLabel": "Shipped · Live web",
+      "resultLine": "Live at carering.sunnysahsi.com · WebSocket + PostGIS"
     },
     {
       "id": "home-assets",
@@ -769,10 +843,10 @@
       "enabled": true,
       "title": "Home Asset Manager",
       "status": "completed",
-      "featured": true,
+      "featured": false,
       "visibility": "public",
       "summary": "Household asset, invoice, and warranty tracker with automated maintenance alerts and AI receipt OCR.",
-      "description": "Turborepo monorepo encompassing a Next.js 14 web dashboard, React Native mobile app with camera viewfinder capture, and a modular Node.js/TypeScript backend. Features Gemini 2.5 Flash multimodal OCR for invoice extraction and Redis/BullMQ background queues for automated warranty expiration and appliance maintenance reminders.",
+      "description": "Turborepo monorepo encompassing a Next.js 14 web dashboard, React Native mobile app with camera viewfinder capture, and a modular Node.js/TypeScript backend. Features multimodal invoice OCR (updated to Gemini 2.5 Flash after the initial 2024 build) for invoice extraction and Redis/BullMQ background queues for automated warranty expiration and appliance maintenance reminders.",
       "role": "Solo developer",
       "tech": [
         "Next.js",
@@ -788,7 +862,7 @@
       ],
       "highlights": [
         "Turborepo monorepo sharing strict Zod schemas and validation models across web, mobile, and API.",
-        "Gemini 2.5 Flash multimodal OCR for automated extraction of invoice serial numbers, vendors, and warranty dates.",
+        "Multimodal invoice OCR (updated to Gemini 2.5 Flash) for automated extraction of invoice serial numbers, vendors, and warranty dates.",
         "Distributed BullMQ background job queues with Redis for warranty expiry alerts and recurring maintenance reminders.",
         "Multi-platform UI with Next.js 14 App Router for desktop management and Expo React Native for mobile camera capture."
       ],
@@ -805,7 +879,9 @@
         "start": "2024-06",
         "end": "2024-11"
       },
-      "outcome": "The Home Asset Manager reinforced how much friction disappears when you share strict Zod schemas across the full stack from day one—runtime mismatches that would normally surface in production were caught at the type level during development. The multimodal OCR pipeline with Gemini 2.5 Flash exceeded accuracy expectations on structured invoices but highlighted the need for a human-review fallback for handwritten receipts. In the next phase I'd add warranty expiry push notifications and a cost-of-ownership timeline so the tool shifts from reactive record-keeping to proactive maintenance planning."
+      "outcome": "Sharing strict Zod schemas across the full stack prevented runtime mismatches between mobile, web, and server. The OCR pipeline worked well on printed invoices but needed a human-review fallback for handwritten receipts. Backend BullMQ queues already schedule warranty reminder jobs; the next phase adds mobile push delivery refinements and a cost-of-ownership timeline.",
+      "releaseLabel": "Open source · Repo",
+      "resultLine": "Full-stack asset tracker with Gemini OCR & BullMQ alerts"
     },
     {
       "id": "gittrackr",
@@ -813,7 +889,7 @@
       "enabled": true,
       "title": "GitTrackr",
       "status": "completed",
-      "featured": true,
+      "featured": false,
       "visibility": "public",
       "summary": "GitHub triage dashboard aggregating multi-repo pull requests, assigned issues, and team velocity.",
       "description": "Inspired during active engineering contributions at Real Dev Squad, GitTrackr solves developer context-switching and tab explosion across distributed repositories. Interfacing with GitHub's Search and Users APIs via scoped OAuth, it provides unified issue/PR tracking, multi-state status filters, lead-time velocity telemetry, and developer activity metrics with zero server database storage.",
@@ -831,7 +907,7 @@
       "highlights": [
         "Unified dual-stream cockpit toggling between assigned issues and pull requests with multi-state filters (All, Open, Merged, Closed).",
         "Interactive velocity telemetry and lead-time analytics tracking PR throughput across 7-day, 4-week, and quarterly windows.",
-        "Zero-database, privacy-first architecture executing queries client-side via scoped GitHub OAuth tokens in memory.",
+        "No-database architecture proxying GitHub queries on demand using scoped NextAuth session cookies.",
         "Multi-tenant organization switcher, layout-stable contribution calendar, and inbound contact delivery with Resend."
       ],
       "links": {
@@ -847,7 +923,9 @@
         "start": "2023-08",
         "end": "2024-01"
       },
-      "outcome": "GitTrackr made it clear that developer tooling must feel instantaneous—even a 200ms delay on filter switches broke the flow state the cockpit was designed to protect. The dual-stream PR/issue toggle required careful cache invalidation to avoid stale state when switching between views. Going forward I'd integrate webhook-driven real-time updates to replace the polling interval, and add anomaly detection on the velocity telemetry to surface burnout signals or sprint drift before they affect delivery."
+      "outcome": "GitTrackr made it clear that developer tooling must feel instantaneous—even a 200ms delay on filter switches broke the flow state the cockpit was designed to protect. The dual-stream PR/issue toggle required careful cache invalidation to avoid stale state when switching between views. Going forward I'd integrate webhook-driven real-time updates to replace the polling interval, and add anomaly detection on the velocity telemetry to surface burnout signals or sprint drift before they affect delivery.",
+      "releaseLabel": "Shipped · Live web",
+      "resultLine": "Live at gittrackr.sunnysahsi.com · Zero-DB GitHub cockpit"
     },
     {
       "id": "linktree",
@@ -855,7 +933,7 @@
       "enabled": true,
       "title": "LinkHub",
       "status": "completed",
-      "featured": true,
+      "featured": false,
       "visibility": "public",
       "summary": "Open-source link-in-bio platform built with Next.js, MongoDB Atlas, and live mobile theme previews.",
       "description": "LinkHub eliminates the privacy invasion, rigid paywalls, and aggressive monetization of legacy biolink tools. Built with Next.js App Router, server-side dynamic routing, and authenticated Server Actions, it provides instant handle claims, live mobile preview sync, custom mesh gradient theming, and drag-and-drop link curation with zero third-party trackers.",
@@ -871,10 +949,10 @@
         "Framer Motion"
       ],
       "highlights": [
-        "Server-rendered dynamic /[uri] routes for instant SEO indexing and crawler OpenGraph tag delivery.",
+        "Server-rendered dynamic /[uri] routes for crawler-friendly SSR HTML and OpenGraph tag delivery.",
         "Authenticated Next.js Server Actions for link mutations, theme configuration, and profile curation.",
         "Live desktop smartphone preview with Dynamic Island frame and real-time iframe synchronization.",
-        "Zero third-party trackers, zero advertising pixels, and full creator data sovereignty under GDPR/CCPA."
+        "No third-party ad pixels or trackers; relies on platform defaults (Atlas/HTTPS) for transport and storage encryption."
       ],
       "links": {
         "repo": "https://github.com/sahsisunny/linktree",
@@ -889,7 +967,9 @@
         "start": "2023-11",
         "end": "2024-03"
       },
-      "outcome": "Building LinkHub end-to-end reinforced the compounding benefit of server-rendered dynamic routes for SEO—crawler indexing was near-instant compared to client-rendered alternatives. The biggest lesson was in NextAuth session handling: keeping theme and profile mutations inside authenticated Server Actions eliminated an entire class of CSRF surface area. Next I'd add analytics on link click-through rates and A/B test different card layouts, since the platform's value is ultimately measured by whether the links actually get clicked."
+      "outcome": "Building LinkHub end-to-end reinforced how cleanly server-rendered dynamic routes serve crawlers compared to client-only pages. Keeping theme and profile mutations inside authenticated Server Actions simplified CSRF protection. Next I would add privacy-respecting click-through metrics, since link-in-bio value depends on knowing which links actually get used.",
+      "releaseLabel": "Shipped · Live web",
+      "resultLine": "Live at linkhub.sunnysahsi.com · SSR Next.js + MongoDB"
     },
     {
       "id": "real-dev-squad",
@@ -897,7 +977,7 @@
       "enabled": true,
       "title": "Real Dev Squad (RDS)",
       "status": "completed",
-      "featured": true,
+      "featured": false,
       "visibility": "public",
       "summary": "Open-source engineering journey at Real Dev Squad across Vanilla JS, Ember.js, Next.js, and Go.",
       "description": "When I joined Real Dev Squad, engineering discipline was paramount: every day began with a 5:00 AM standup call, and before touching production code, contributors had to architect and deliver a fully functional multi-floor Lift Simulation in pure Vanilla JavaScript. Once approved, I progressed across Vanilla JS (website-www), Ember.js (website-my), React/Next.js (website-status, website-dashboard), and Golang (tiny-site-backend). Consistent contributions earned me 5+ peer endorsement votes to become an official Member with GitHub organization privileges. I also attended the sponsored in-person Bangalore meetup with Ankush Dharkar, Amit Prakash, and Prakash.",
@@ -917,10 +997,10 @@
       "highlights": [
         "Joined the daily 5:00 AM standup calls, practicing rigorous engineering discipline, daily blocker resolution, and distributed asynchronous communication.",
         "Passed the qualifying gatekeeper challenge by architecting a multi-floor, multi-elevator simulation in pure Vanilla JS with separated state store and algorithmic dispatch engine.",
-        "Elected as an official Member with elevated GitHub organization privileges after securing 5+ endorsement votes from existing core members.",
+        "Elected as an official Member with elevated GitHub organization privileges after securing 5 endorsement votes from existing core members.",
         "Contributed across frontend ecosystems: Vanilla JS on website-www, Ember.js feature-flagged OOO workflows on website-my, and React/Next.js roadmap tooling on website-status.",
         "Engineered Golang backend microservices on tiny-site-backend, delivering authenticated URL list retrieval routes and API middleware.",
-        "Attended the all-expenses-covered in-person community meetup in Bangalore arranged by Prakash and sponsored by Ankush Dharkar, Amit Prakash, and Prakash, bonding over games and go-karting."
+        "Attended the in-person Bangalore community meetup sponsored by core leads, collaborating with distributed contributors."
       ],
       "links": {
         "repo": "https://github.com/Real-Dev-Squad",
@@ -935,7 +1015,9 @@
         "start": "2022-12",
         "end": "2024-07"
       },
-      "outcome": "Real Dev Squad shaped my engineering foundation. The 5 AM standups built unwavering discipline, while the Lift Simulation proved that strong software design principles—like separating state management and algorithmic controllers from rendering—transcend any UI framework. Shipping code across Vanilla JS, Ember.js, React, Next.js, and Golang taught me to be truly tech-agnostic. Beyond code, earning member privileges through peer votes and attending the Bangalore meetup sponsored by Ankush, Amit, and Prakash taught me that high-trust communities are what transform developers into leaders."
+      "outcome": "Real Dev Squad shaped my engineering foundation. The 5 AM standups built discipline, and the Lift Simulation proved that separating state management and dispatch logic from rendering transcends UI frameworks. Shipping across Vanilla JS, Ember.js, React, Next.js, and Go overlapped slightly with starting at Fountane in Aug 2024 before tapering off in Nov 2024. Earning org membership through peer votes taught me how high-trust open-source communities review and ship code.",
+      "releaseLabel": "Open source · 2022–24",
+      "resultLine": "Elected core member (5+ peer votes) across JS, Ember, Next.js & Go"
     }
   ],
   "openSource": [
@@ -993,7 +1075,7 @@
     },
     "postIdeas": [
       {
-        "title": "Building an AI agent over 600+ APIs: what broke first",
+        "title": "Building an AI agent over ~300+ allowlisted tools: what broke first",
         "category": "AI",
         "why": "Your current work, rare topic, strong signal."
       },
@@ -1218,7 +1300,7 @@
           "waypoints": []
         },
         "highlights": [
-          "Transversing the heart of India from Gangetic plains to Deccan plateau.",
+          "Traversing the heart of India from Gangetic plains to Deccan plateau.",
           "Navigating the Hyderabad Outer Ring Road corridor."
         ],
         "dayByDay": [],
@@ -1367,7 +1449,7 @@
         "Tractor Low-End Thump (27 Nm @ 4,000 RPM): Seamless hill-climbing without frequent gear hunting on 17,500 ft Himalayan switchbacks.",
         "480 km Realistic Fuel Range: 15L teardrop tank essential for crossing remote fuel-dry stretches like the 365 km stretch between Tandi and Karu in Ladakh.",
         "Counterbalanced J-Series Engine: Eliminates high-rpm handlebar buzz, enabling fatigue-free 600+ km daily endurance touring.",
-        "Rock-solid Mechanical Reliability: Zero engine breakdown or mechanical drop across 15,480 km of solo cross-country touring."
+        "Rock-solid Mechanical Reliability: Zero engine breakdown or mechanical drop across 11,700 km of solo cross-country touring."
       ],
       "modifications": [
         {
@@ -1392,7 +1474,7 @@
         },
         {
           "title": "Heavy-Duty Touring Saddle Stays & Pannier Rails",
-          "description": "Dual-sided tubular steel stays with integrated lower support rails preventing 55L saddlebags from touching the rear tire and hot exhaust.",
+          "description": "Dual-sided tubular steel stays with integrated lower support rails preventing 70L saddlebags from touching the rear tire and hot exhaust.",
           "category": "Chassis & Luggage"
         },
         {
@@ -1419,8 +1501,8 @@
       "telemetryStats": [
         {
           "label": "Top Solo Odometer",
-          "value": "15,480 KM",
-          "subtext": "Logged across 14 states"
+          "value": "11,700 KM",
+          "subtext": "Logged across 8 rides & 14 states"
         },
         {
           "label": "Highest Elevation Summit",
@@ -1449,7 +1531,7 @@
         "spec": "CE Class A (EN 17092-4:2020) • Cerros Zero-G CE Level 2 Armours (Shoulders, Elbows, Back, Chest) • 600D Dobby Weave & 3D Dual-Fold Mesh",
         "description": "Endurance mesh touring jacket engineered with a high-density 600D Dobby weave chassis and 3D dual-fold airflow panels. Outfitted with complete Cerros Zero-G CE Level 2 impact protection across back, chest, shoulders, and elbows, plus jacket-to-pants connection zipper and DWR coating.",
         "image": "/images/gear/rynox-air-gt-4-jacket.webp",
-        "fieldNotes": "Kept high airflow active in 40°C+ Deccan heat while maintaining full CE Level 2 armor protection across all impact zones over 15,480 km.",
+        "fieldNotes": "Kept high airflow active in 40°C+ Deccan heat while maintaining full CE Level 2 armor protection across all impact zones over 11,700 km.",
         "rating": "5/5 Expedition Rating"
       },
       {
@@ -1721,7 +1803,7 @@
         "completedYear": 2026,
         "distanceKm": 3971,
         "rideSlug": "delhi-to-ladakh-circuit",
-        "notes": "Completed solo trans-Himalayan loop on the Meteor 350 across Khardung La and Pangong Tso (5,840 km total door-to-door from Patna)."
+        "notes": "Completed solo trans-Himalayan loop on the Meteor 350 across Khardung La and Pangong Tso (5,740 km total door-to-door from Patna)."
       },
       {
         "id": "rameshwaram-dhanushkodi",
@@ -1813,7 +1895,7 @@
   },
   "contact": {
     "heading": "Let's build something",
-    "subheading": "Open to interesting engineering conversations, collaborations and ride stories.",
+    "subheading": "Hiring for Full Stack, Go Backend, or AI Systems roles? Email me directly or send a note below.",
     "email": "sahsisunny@gmail.com",
     "form": {
       "enabled": true,
@@ -1823,12 +1905,12 @@
     "responseTime": null
   },
   "now": {
-    "updated": "2026-11",
+    "updated": "2026-12",
     "items": [
       "Working as an Associate Full Stack Developer at Fountane (Next.js + Go).",
-      "Building an AI chatbot agent that talks to a large set of APIs.",
-      "Going deeper on AWS, system design and distributed systems.",
-      "Planning the next ride and editing footage from the last ones."
+      "Hardening a Go AI orchestrator over ~300+ allowlisted read tools (staging-validated).",
+      "Shipping indie builds: Paisio (Google Play), DevDock v1.1.2 (cross-platform), and Reclaim v0.1.0 beta (macOS).",
+      "Finishing write-ups for the remaining 6 solo motorcycle route logs from 2026."
     ]
   },
   "tools": {
@@ -1857,8 +1939,8 @@
     "subject": "Application for Full Stack & Systems Engineer",
     "salutation": "Dear Hiring Team,",
     "paragraphs": [
-      "I am writing to express my strong interest in joining your engineering organization as a Full Stack & Systems Engineer. With extensive hands-on experience engineering production systems across Next.js and Go microservices—most prominently architecting a zero-trust enterprise AI orchestrator coordinating 600+ microservice endpoints—I specialize in building performant, fault-tolerant architectures that bridge complex distributed backends with intuitive, high-density user interfaces.",
-      "At Fountane, I led the core technical architecture of our enterprise AI orchestrator in Go. Rather than relying on fragile prompt engineering, I engineered a high-concurrency tool routing runtime that parses natural-language queries into parallelized API operations across 600+ microservice endpoints with sub-100ms dispatch latency. Security is enforced as a strict architectural invariant: by forwarding caller-scoped session tokens (JWTs) and programmatically injecting tenant IDs in Go, we eliminated prompt-based tenant drift with 99.9% tenant isolation compliance. Additionally, I designed an autonomous routine runtime for scheduled and event-driven business workflows with human-in-the-loop approvals, reducing operational manual inquiry handling by over 60%.",
+      "I am writing to express my strong interest in joining your engineering organization as a Full Stack & Systems Engineer. With hands-on experience engineering production systems across Next.js and Go microservices—including architecting a staging-validated, zero-trust enterprise AI orchestrator exposing ~300+ allowlisted read tools—I specialize in building performant, fault-tolerant architectures that bridge complex distributed backends with intuitive, high-density user interfaces.",
+      "At Fountane, I led the core technical architecture of our enterprise AI orchestrator in Go. Rather than relying on fragile prompt engineering, I built a tool-routing runtime that maps natural-language queries onto ~300+ OpenAPI-derived, allowlisted GET read tools across multiple microservices, validated in a multi-service staging environment. Security is enforced as a strict architectural invariant: by forwarding caller-scoped session tokens (JWTs) and programmatically injecting tenant IDs in Go, tenant scope cannot drift via prompts. Additionally, I designed an autonomous routine runtime for scheduled and event-driven business workflows with human-in-the-loop approvals and revocable grants.",
       "Complementing my systems work, I engineer responsive web applications using Next.js 15, TypeScript, and React, optimizing rendering lifecycles to reduce page load times by 40% on datasets exceeding 10,000+ records. On the backend tier, I design Go microservices backed by PostgreSQL and MySQL, guaranteeing strict transactional consistency (ACID), automated webhook verification for payment gateways, and dynamic role-based authorization (RBAC). I maintain 85%+ Vitest test coverage on critical business workflows and manage automated GitLab CI/CD release pipelines to ensure reliable, zero-downtime deployments.",
       "I approach engineering with high ownership, deep analytical rigor, and a commitment to measurable outcomes—the same discipline that fuels my solo motorcycle endurance expeditions across thousands of kilometers through Ladakh and Rameshwaram. I would welcome the opportunity to discuss how my systems mindset, Go microservice expertise, and full-stack execution can make an immediate and lasting contribution to your team."
     ],

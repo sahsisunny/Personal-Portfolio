@@ -16,7 +16,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
           </h2>
 
           <p className="max-w-2xl text-muted text-base leading-relaxed">
-            Core stack used in production.
+            Production stack at work, shipped project technologies, and daily tooling.
           </p>
         </div>
 

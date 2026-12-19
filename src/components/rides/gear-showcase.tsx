@@ -139,7 +139,7 @@ export function GearShowcase({ initialItems }: GearShowcaseProps) {
               <span className="text-emerald-400 font-bold">
                 {gear.rating || "Expedition Tested"}
               </span>
-              <span className="text-muted/70">15,480 KM Road Proof</span>
+              <span className="text-muted/70">11,700 KM Road Proof</span>
             </div>
           </div>
         ))}

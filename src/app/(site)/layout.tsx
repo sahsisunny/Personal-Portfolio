@@ -26,6 +26,7 @@ export default function SiteLayout({
         name={person.name}
         headline={person.headline}
         location={person.location}
+        availabilityStatus={person.availability?.status}
         availabilityLabel={person.availability?.label}
         socials={socials}
         email={person.email}

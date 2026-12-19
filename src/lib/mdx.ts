@@ -141,6 +141,17 @@ export interface RidePost {
   content: string;
 }
 
+export function hasFullRideJournal(content: string | null | undefined): boolean {
+  if (!content) return false;
+  const trimmed = content.trim();
+  if (trimmed.length < 400) return false;
+  const lower = trimmed.toLowerCase();
+  if (lower.includes("will be added soon") || lower.includes("story coming soon")) {
+    return false;
+  }
+  return true;
+}
+
 export function getRideStoryMdx(slug: string): string | null {
   ensureDirectory(RIDES_DIR);
   const filePath = path.join(RIDES_DIR, `${slug}.mdx`);

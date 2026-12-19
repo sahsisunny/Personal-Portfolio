@@ -7,6 +7,7 @@ import {
   getExperiences,
   getSkills,
   getFeaturedProjects,
+  getProjects,
   getRidesSection,
   getContact,
   getFeatureFlags,
@@ -83,6 +84,7 @@ export default function HomePage() {
   const experience = getExperiences();
   const skills = getSkills();
   const featuredProjects = getFeaturedProjects();
+  const totalProjectsCount = getProjects().length;
   const blogPosts = getAllBlogPosts(false);
   const rides = getRidesSection();
   const contact = getContact();
@@ -117,7 +119,12 @@ export default function HomePage() {
       />
 
       <HeroSection person={person} socials={socials} features={features} />
-      {features.projects && <FeaturedProjectsSection projects={featuredProjects} />}
+      {features.projects && (
+        <FeaturedProjectsSection
+          projects={featuredProjects}
+          totalCount={totalProjectsCount}
+        />
+      )}
       {features.experience && <ExperienceSection experience={experience} />}
       {features.blog && <LatestWritingSection posts={blogPosts} />}
       {features.skills && <SkillsSection skills={skills} />}

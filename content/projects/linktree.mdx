@@ -60,7 +60,7 @@ flowchart TD
 
 ### Architectural Highlights
 
-- **Server-Side Rendering (`/[uri]` Dynamic Route):** Every creator page is server-rendered on demand. When search engines or social media crawlers fetch `linkhub.sunnysahsi.com/username`, the complete DOM, OpenGraph tags, and icons are rendered instantly without client-side hydration delays.
+- **Server-Side Rendering (`/[uri]` Dynamic Route):** Every creator page is server-rendered on demand. When search engines or social media crawlers fetch `linkhub.sunnysahsi.com/username`, the complete DOM, OpenGraph tags, and icons are returned directly in the HTML response without waiting on client-side hydration.
 - **Server Actions for Data Mutations:** Link creation, profile updates, and theme switches execute through authenticated Next.js Server Actions, reducing client bundle size and eliminating unnecessary boilerplate REST endpoints.
 - **Fault-Tolerant Database Initialization:** Database connections are pooled lazily with fallback promises, preventing build-time static page collection crashes when external credentials are unmounted.
 

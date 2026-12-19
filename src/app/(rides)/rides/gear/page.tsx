@@ -10,7 +10,7 @@ const BASE_URL = "https://sunnysahsi.com";
 export const metadata: Metadata = {
   title: "Touring Gear & Loadout | Solo Motorcycle Expeditions",
   description:
-    "Armour, helmets, waterproof luggage, electronics and survival tools tested across 15,480 km of solo motorcycle touring by Sunny Sahsi.",
+    "Armour, helmets, waterproof luggage, electronics and survival tools tested across 11,700 km of solo motorcycle touring by Sunny Sahsi.",
   keywords: [
     "Motorcycle Touring Gear India",
     "Rynox Riding Jacket",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: "Sunny Sahsi · On Two Wheels",
     title: "Touring Gear & Loadout | Solo Motorcycle Expeditions",
     description:
-      "Armour, helmets, waterproof luggage, electronics and survival tools tested across 15,480 km of solo motorcycle touring by Sunny Sahsi.",
+      "Armour, helmets, waterproof luggage, electronics and survival tools tested across 11,700 km of solo motorcycle touring by Sunny Sahsi.",
     images: [
       {
         url: "/og/rides.png",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Touring Gear & Loadout | Solo Motorcycle Expeditions",
     description:
-      "Armour, helmets, waterproof luggage, electronics and survival tools tested across 15,480 km of solo motorcycle touring by Sunny Sahsi.",
+      "Armour, helmets, waterproof luggage, electronics and survival tools tested across 11,700 km of solo motorcycle touring by Sunny Sahsi.",
     creator: "@sahsisunny",
     site: "@sahsisunny",
     images: ["/og/rides.png"],
@@ -111,7 +111,7 @@ export default function GearPage() {
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/15 px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider text-accent">
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>EXPEDITION ARSENAL • 15,480 KM TESTED</span>
+            <span>EXPEDITION ARSENAL • 11,700 KM TESTED</span>
           </div>
 
           <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-wider text-text">

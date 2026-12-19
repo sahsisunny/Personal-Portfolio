@@ -39,6 +39,68 @@ function getYearLabel(project: Project): string {
   return raw.slice(0, 4);
 }
 
+function getStatusBadge(project: Project, isOpenSource: boolean) {
+  if (project.releaseLabel) {
+    const isStaging =
+      project.status === "in-progress" ||
+      project.releaseLabel.toLowerCase().includes("staging");
+    const isWip = project.status === "work-in-progress";
+    const isShipped = project.releaseLabel.toLowerCase().includes("shipped");
+
+    if (isStaging) {
+      return (
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/10 border border-sky-500/25 px-2 py-0.5 text-[11px] font-mono text-sky-700 dark:text-sky-300 shrink-0">
+          <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
+          {project.releaseLabel}
+        </span>
+      );
+    }
+    if (isWip) {
+      return (
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 text-[11px] font-mono text-amber-700 dark:text-amber-300 shrink-0">
+          <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+          {project.releaseLabel}
+        </span>
+      );
+    }
+    if (isShipped) {
+      return (
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 text-[11px] font-mono text-emerald-700 dark:text-emerald-300 shrink-0">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          {project.releaseLabel}
+        </span>
+      );
+    }
+    return (
+      <span className="inline-flex items-center rounded-full bg-surface-2 border border-border px-2 py-0.5 text-[11px] font-mono text-muted shrink-0">
+        {project.releaseLabel}
+      </span>
+    );
+  }
+
+  if (project.status === "in-progress") {
+    return (
+      <span className="inline-flex items-center gap-1.5 text-sky-700 dark:text-sky-300 shrink-0">
+        <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
+        In Progress
+      </span>
+    );
+  }
+  if (project.status === "work-in-progress") {
+    return (
+      <span className="inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-300 shrink-0">
+        <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+        WIP
+      </span>
+    );
+  }
+  if (isOpenSource) {
+    return <span className="text-sky-700 dark:text-sky-300 shrink-0">Open Source</span>;
+  }
+  const yearLabel = getYearLabel(project);
+  return yearLabel ? <span className="shrink-0">{yearLabel}</span> : null;
+}
+
 /**
  * Editorial Inset Frame project card used across Home and /projects.
  */
@@ -52,7 +114,6 @@ export function ProjectCard({ project, spotlight = false }: ProjectCardProps) {
       ? project.images[0]
       : project.images[0].src
     : null;
-  const yearLabel = getYearLabel(project);
   const metaTech = project.tech.slice(0, 2).join(" · ");
 
   const cardInner = (
@@ -105,21 +166,7 @@ export function ProjectCard({ project, spotlight = false }: ProjectCardProps) {
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2 text-xs font-mono text-muted">
                 <span className="truncate">{metaTech}</span>
-                {project.status === "in-progress" ? (
-                  <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 shrink-0">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    Active
-                  </span>
-                ) : project.status === "work-in-progress" ? (
-                  <span className="inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-300 shrink-0">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                    WIP
-                  </span>
-                ) : isOpenSource ? (
-                  <span className="text-sky-700 dark:text-sky-300 shrink-0">Open Source</span>
-                ) : yearLabel ? (
-                  <span className="shrink-0">{yearLabel}</span>
-                ) : null}
+                {getStatusBadge(project, isOpenSource)}
               </div>
 
               <h3 className="text-base sm:text-lg font-bold text-text group-hover:text-accent transition-colors leading-snug truncate mt-0.5">
@@ -131,6 +178,12 @@ export function ProjectCard({ project, spotlight = false }: ProjectCardProps) {
           <p className="text-xs sm:text-sm text-muted leading-relaxed line-clamp-2">
             {project.summary}
           </p>
+
+          {project.resultLine && (
+            <p className="text-[11px] font-mono text-text/90 bg-surface-2/70 border border-border/60 rounded-lg px-2.5 py-1.5 leading-snug">
+              {project.resultLine}
+            </p>
+          )}
         </div>
       </div>
 

@@ -6,7 +6,7 @@ interface AboutSectionProps {
   stats?: StatItem[];
 }
 
-export function AboutSection({ person }: AboutSectionProps) {
+export function AboutSection({}: AboutSectionProps) {
   return (
     <section id="about" className="py-16 md:py-24 border-b border-border">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -16,7 +16,7 @@ export function AboutSection({ person }: AboutSectionProps) {
           </h2>
 
           <p className="text-base sm:text-lg text-muted leading-relaxed font-sans">
-            {person.shortBio}
+            I started shipping web software while completing my BCA at Patna University, earned org membership in Real Dev Squad through peer-reviewed open source work, and joined Fountane in August 2024—advancing from Junior to Associate Full Stack Developer in October 2026. Outside work, I ride solo across India on a Royal Enfield Meteor 350 and document routes, gear, and engineering notes here.
           </p>
 
           {/* Current Focus Highlight Pill */}
@@ -24,7 +24,7 @@ export function AboutSection({ person }: AboutSectionProps) {
             <Sparkles className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
             <div className="text-xs sm:text-sm text-text font-mono leading-relaxed">
               <strong className="text-accent font-bold">Focus:</strong> Zero-trust AI agent
-              orchestration across 600+ microservice endpoints with caller-scoped RBAC.
+              orchestration across ~300+ allowlisted read tools (staging-validated) with caller-scoped RBAC.
             </div>
           </div>
         </div>

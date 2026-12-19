@@ -131,7 +131,9 @@ export function BlogListView({ initialPosts, categories, tags }: BlogListViewPro
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                        <span>By {post.frontmatter.authors?.[0] || "Sunny Sahsi"}</span>
+                        <span>•</span>
                         <div className="flex items-center gap-1">
                           <Calendar className="w-3.5 h-3.5" />
                           <time dateTime={post.frontmatter.date}>

@@ -123,6 +123,8 @@ export const ProjectSchema = z.object({
   title: z.string(),
   status: z.enum(["completed", "in-progress", "work-in-progress"]),
   featured: z.boolean(),
+  releaseLabel: z.string().nullable().optional(),
+  resultLine: z.string().nullable().optional(),
   visibility: z.enum(["public", "public-after-review", "private"]),
   visibilityNote: z.string().optional(),
   summary: z.string(),
