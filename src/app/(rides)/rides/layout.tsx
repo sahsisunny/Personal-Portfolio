@@ -11,9 +11,32 @@ import { RiderBackgroundEffects } from "@/components/rides/rider-background-effe
 import { RiderCursor } from "@/components/rides/rider-cursor";
 
 export const metadata = {
-  title: "On Two Wheels | Solo Motorcycle Touring across India",
+  title: {
+    default: "On Two Wheels | Solo Motorcycle Touring across India",
+    template: "%s | Sunny Sahsi",
+  },
   description:
     "Solo motorcycle adventures from Patna to Ladakh and Rameshwaram. Maps, stories, timelines and photos from the road.",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Sunny Sahsi · On Two Wheels",
+    images: [
+      {
+        url: "/og/rides.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "On Two Wheels — Solo Motorcycle Touring across India",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@sahsisunny",
+    site: "@sahsisunny",
+    images: ["/og/rides.png"],
+  },
 };
 
 export default function RidesLayout({

@@ -5,12 +5,22 @@ import { getRideChecklist, getRidesSocials, isFeatureEnabled } from "@/lib/data"
 import { RideChecklistView } from "@/components/rides/ride-checklist-view";
 import { InstagramIcon, YoutubeIcon, TwitterIcon } from "@/components/ui/icons";
 
+const BASE_URL = "https://sunnysahsi.com";
+
 export const metadata: Metadata = {
   title: "Ride Checklist | On Two Wheels",
   description:
     "Motorcycle bucket list and completed expedition checklist across India and beyond — Ladakh, Rameshwaram, Spiti, Nepal, Seven Sisters, Gujarat, Mumbai, and Goa.",
+  keywords: [
+    "India Motorcycle Bucket List",
+    "Ladakh Spiti Ride Checklist",
+    "Solo Touring Routes India",
+    "On Two Wheels Checklist",
+    "Sunny Sahsi",
+  ],
+  authors: [{ name: "Sunny Sahsi", url: BASE_URL }],
   alternates: {
-    canonical: "https://sunnysahsi.com/rides/checklist",
+    canonical: `${BASE_URL}/rides/checklist`,
   },
   openGraph: {
     type: "website",
@@ -49,8 +59,41 @@ export default function RideChecklistPage() {
   const checklistItems = getRideChecklist();
   const socials = getRidesSocials();
 
+  const checklistJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Ride Checklist | On Two Wheels",
+    description:
+      "Bucket list and completed solo motorcycle routes across India and neighboring regions.",
+    url: `${BASE_URL}/rides/checklist`,
+    numberOfItems: checklistItems.length,
+    itemListElement: checklistItems.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.title,
+    })),
+  };
+
+  const breadcrumbsJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+      { "@type": "ListItem", position: 2, name: "Rides", item: `${BASE_URL}/rides` },
+      { "@type": "ListItem", position: 3, name: "Checklist", item: `${BASE_URL}/rides/checklist` },
+    ],
+  };
+
   return (
     <div className="space-y-14 sm:space-y-16 pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(checklistJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+      />
       {/* Header Banner */}
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-surface via-surface-2/40 to-bg py-16 sm:py-24">
         <div

@@ -31,12 +31,14 @@ export const metadata: Metadata = {
       "Deep dives into multi-service AI orchestration, zero-trust RBAC in enterprise platforms, and building MCP tool servers for Claude & Cursor.",
     url: `${BASE_URL}/blog`,
     type: "website",
+    locale: "en_IN",
     siteName: "Sunny Sahsi Portfolio",
     images: [
       {
         url: `${BASE_URL}/og/default.png`,
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: "Sunny Sahsi Writing & Engineering Notes",
       },
     ],
@@ -48,6 +50,7 @@ export const metadata: Metadata = {
       "Deep dives into multi-service AI orchestration, zero-trust RBAC in enterprise platforms, and building MCP tool servers for Claude & Cursor.",
     images: [`${BASE_URL}/og/default.png`],
     creator: "@sahsisunny",
+    site: "@sahsisunny",
   },
 };
 
@@ -67,12 +70,9 @@ export default function BlogPage() {
     description:
       "Reflections on system architecture, orchestrating AI chatbot agents, building with Next.js & Go, and high-altitude motorcycle journeys across India.",
     url: `${BASE_URL}/blog`,
-    author: {
-      "@type": "Person",
-      name: "Sunny Sahsi",
-      jobTitle: "Associate Full Stack Developer",
-      url: BASE_URL,
-    },
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    author: { "@id": `${BASE_URL}/#person` },
     hasPart: posts.map((p) => ({
       "@type": "BlogPosting",
       headline: p.frontmatter.title,

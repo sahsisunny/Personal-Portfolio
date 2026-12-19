@@ -10,14 +10,27 @@ import {
 
 export const dynamic = "force-dynamic";
 
+const BASE_URL = "https://sunnysahsi.com";
+
 export const metadata: Metadata = {
   title: "Cover Letter",
   description:
     "Professional engineering cover letter of Sunny Sahsi: Full Stack & Systems Engineer specializing in Next.js, Go, and enterprise AI agent orchestration.",
+  keywords: [
+    "Sunny Sahsi Cover Letter",
+    "Full Stack Engineer",
+    "Systems Engineer",
+    "Go Backend Developer",
+    "Next.js Engineer",
+  ],
   alternates: {
-    canonical: "https://sunnysahsi.com/cover-letter",
+    canonical: `${BASE_URL}/cover-letter`,
   },
   openGraph: {
+    type: "article",
+    locale: "en_IN",
+    url: `${BASE_URL}/cover-letter`,
+    siteName: "Sunny Sahsi Portfolio",
     title: "Cover Letter | Sunny Sahsi",
     description:
       "Professional engineering cover letter of Sunny Sahsi: Full Stack & Systems Engineer.",
@@ -30,6 +43,15 @@ export const metadata: Metadata = {
         alt: "Cover Letter | Sunny Sahsi",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cover Letter | Sunny Sahsi",
+    description:
+      "Professional engineering cover letter of Sunny Sahsi: Full Stack & Systems Engineer.",
+    creator: "@sahsisunny",
+    site: "@sahsisunny",
+    images: ["/og/default.png"],
   },
 };
 
@@ -49,14 +71,29 @@ export default async function CoverLetterPage({
   const socials = getSocials();
   const coverLetter = getCoverLetter();
 
+  const breadcrumbsJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+      { "@type": "ListItem", position: 2, name: "Cover Letter", item: `${BASE_URL}/cover-letter` },
+    ],
+  };
+
   return (
-    <CoverLetterView
-      key={initialTheme}
-      initialTheme={initialTheme}
-      person={person}
-      socials={socials}
-      coverLetter={coverLetter}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+      />
+      <CoverLetterView
+        key={initialTheme}
+        initialTheme={initialTheme}
+        person={person}
+        socials={socials}
+        coverLetter={coverLetter}
+      />
+    </>
   );
 }
 

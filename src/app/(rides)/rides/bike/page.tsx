@@ -17,12 +17,22 @@ import {
 } from "lucide-react";
 import { getBikeDetails, getRides, isFeatureEnabled } from "@/lib/data";
 
+const BASE_URL = "https://sunnysahsi.com";
+
 export const metadata: Metadata = {
   title: "The Machine | Royal Enfield Meteor 350 Touring Rig",
   description:
     "Technical specifications, touring modifications, and endurance telemetry of the Royal Enfield Meteor 350 solo expedition steed.",
+  keywords: [
+    "Royal Enfield Meteor 350",
+    "Meteor 350 Touring Setup",
+    "Motorcycle Touring Modifications India",
+    "349cc J-Series Engine",
+    "Sunny Sahsi Bike",
+  ],
+  authors: [{ name: "Sunny Sahsi", url: BASE_URL }],
   alternates: {
-    canonical: "https://sunnysahsi.com/rides/bike",
+    canonical: `${BASE_URL}/rides/bike`,
   },
   openGraph: {
     type: "website",
@@ -61,8 +71,42 @@ export default function BikePage() {
   const bike = getBikeDetails();
   const rides = getRides();
 
+  const bikeJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Vehicle",
+    name: bike.name,
+    brand: { "@type": "Brand", name: "Royal Enfield" },
+    model: bike.name,
+    description:
+      "Touring-modified Royal Enfield Meteor 350 Stellar Black used for solo cross-country motorcycle expeditions across India.",
+    url: `${BASE_URL}/rides/bike`,
+    image: `${BASE_URL}/images/rides/meteor-350.webp`,
+    vehicleEngine: {
+      "@type": "EngineSpecification",
+      engineDisplacement: { "@type": "QuantitativeValue", value: bike.displacement },
+    },
+  };
+
+  const breadcrumbsJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+      { "@type": "ListItem", position: 2, name: "Rides", item: `${BASE_URL}/rides` },
+      { "@type": "ListItem", position: 3, name: "The Machine", item: `${BASE_URL}/rides/bike` },
+    ],
+  };
+
   return (
     <div className="space-y-16 sm:space-y-24 pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(bikeJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+      />
       {/* Header Banner */}
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-surface via-surface-2/40 to-bg py-16 sm:py-24">
         <div

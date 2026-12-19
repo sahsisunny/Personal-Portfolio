@@ -28,12 +28,14 @@ export const metadata: Metadata = {
       "A curated collection of web apps, microservice integrations, and AI agent architectures built with Next.js, Go, and TypeScript.",
     url: `${BASE_URL}/projects`,
     type: "website",
+    locale: "en_IN",
     siteName: "Sunny Sahsi Portfolio",
     images: [
       {
         url: `${BASE_URL}/og/default.png`,
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: "Sunny Sahsi Projects & Case Studies",
       },
     ],
@@ -45,6 +47,7 @@ export const metadata: Metadata = {
       "A curated collection of web apps, microservice integrations, and AI agent architectures built with Next.js, Go, and TypeScript.",
     images: [`${BASE_URL}/og/default.png`],
     creator: "@sahsisunny",
+    site: "@sahsisunny",
   },
 };
 
@@ -62,8 +65,11 @@ export default function ProjectsPage() {
     description:
       "A curated collection of web apps, microservice integrations, and AI agent architectures built with Next.js, Go, and TypeScript.",
     url: `${BASE_URL}/projects`,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${BASE_URL}/#website` },
     hasPart: projects.map((p) => {
-      const imgRaw = p.images && p.images[0] ? (typeof p.images[0] === "string" ? p.images[0] : p.images[0].src) : "/og/default.png";
+      const candidate = p.images && p.images[0] ? (typeof p.images[0] === "string" ? p.images[0] : p.images[0].src) : undefined;
+      const imgRaw = candidate && !candidate.endsWith(".svg") ? candidate : "/og/default.png";
       const imgUrl = imgRaw.startsWith("http") ? imgRaw : `${BASE_URL}${imgRaw}`;
       return {
         "@type": "SoftwareApplication",
@@ -74,8 +80,7 @@ export default function ProjectsPage() {
         operatingSystem: "Cloud, Web",
         image: imgUrl,
         author: {
-          "@type": "Person",
-          name: "Sunny Sahsi",
+          "@id": `${BASE_URL}/#person`,
         },
       };
     }),

@@ -40,6 +40,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${ride.title} | On Two Wheels`,
     description: ride.summary,
+    keywords: [
+      ride.title,
+      `${ride.origin} to ${ride.destination}`,
+      ride.origin,
+      ride.destination,
+      "Solo Motorcycle Touring India",
+      "Royal Enfield Meteor 350",
+      "Sunny Sahsi",
+    ],
+    authors: [{ name: "Sunny Sahsi", url: "https://sunnysahsi.com" }],
+    creator: "Sunny Sahsi",
+    publisher: "Sunny Sahsi",
     alternates: {
       canonical: rideUrl,
     },
@@ -99,7 +111,24 @@ export default async function RideDetailPage({ params }: PageProps) {
     name: ride.title,
     description: ride.summary,
     url: rideUrl,
+    image: `${BASE_URL}/og/rides.png`,
+    inLanguage: "en-IN",
     touristType: "Solo Motorcycle Touring",
+    provider: { "@id": `${BASE_URL}/#person` },
+    ...(ride.dayByDay && ride.dayByDay.length > 0
+      ? {
+          itinerary: {
+            "@type": "ItemList",
+            numberOfItems: ride.dayByDay.length,
+            itemListElement: ride.dayByDay.map((d) => ({
+              "@type": "ListItem",
+              position: d.day,
+              name: `Day ${d.day}: ${d.from} to ${d.to}`,
+              description: d.note || `${d.from} to ${d.to}`,
+            })),
+          },
+        }
+      : {}),
     subTrip: (ride.dayByDay ?? []).map((d) => ({
       "@type": "TouristTrip",
       name: `Day ${d.day}: ${d.from} to ${d.to}`,

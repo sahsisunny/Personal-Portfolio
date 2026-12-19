@@ -53,12 +53,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const projectUrl = `${BASE_URL}/projects/${project.slug}`;
   const isRDS = project.slug === "real-dev-squad";
-  const firstImg = project.images && project.images[0]
+  const candidateImg = project.images && project.images[0]
     ? typeof project.images[0] === "string"
       ? project.images[0]
       : project.images[0].src
-    : "/og/default.png";
+    : undefined;
+  const firstImg = candidateImg && !candidateImg.endsWith(".svg") ? candidateImg : "/og/default.png";
   const imageUrl = firstImg.startsWith("http") ? firstImg : `${BASE_URL}${firstImg}`;
+  const ogImageType = imageUrl.toLowerCase().endsWith(".png")
+    ? "image/png"
+    : imageUrl.toLowerCase().endsWith(".jpg") || imageUrl.toLowerCase().endsWith(".jpeg")
+    ? "image/jpeg"
+    : undefined;
 
   return {
     title: isRDS
@@ -81,6 +87,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     openGraph: {
       type: "article",
+      locale: "en_IN",
       url: projectUrl,
       title: `${project.title} | Sunny Sahsi`,
       description: project.summary,
@@ -89,7 +96,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         {
           url: imageUrl,
           width: 1200,
-          height: 675,
+          height: firstImg === "/og/default.png" ? 630 : 675,
+          ...(ogImageType ? { type: ogImageType } : {}),
           alt: `${project.title} showcase`,
         },
       ],
@@ -100,6 +108,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: project.summary,
       images: [imageUrl],
       creator: "@sahsisunny",
+      site: "@sahsisunny",
     },
   };
 }
@@ -126,11 +135,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const isRDS = project.slug === "real-dev-squad";
 
   const projectUrl = `${BASE_URL}/projects/${project.slug}`;
-  const firstImg = project.images && project.images[0]
+  const candidateImg = project.images && project.images[0]
     ? typeof project.images[0] === "string"
       ? project.images[0]
       : project.images[0].src
-    : "/og/default.png";
+    : undefined;
+  const firstImg = candidateImg && !candidateImg.endsWith(".svg") ? candidateImg : "/og/default.png";
   const imageUrl = firstImg.startsWith("http") ? firstImg : `${BASE_URL}${firstImg}`;
 
   const softwareJsonLd = {
@@ -144,17 +154,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Cloud, Web, Cross-Platform",
     programmingLanguage: project.tech,
-    author: {
-      "@type": "Person",
-      name: "Sunny Sahsi",
-      jobTitle: "Associate Full Stack Developer",
-      url: BASE_URL,
-    },
-    creator: {
-      "@type": "Person",
-      name: "Sunny Sahsi",
-      url: BASE_URL,
-    },
+    author: { "@id": `${BASE_URL}/#person` },
+    creator: { "@id": `${BASE_URL}/#person` },
     offers: {
       "@type": "Offer",
       price: "0",

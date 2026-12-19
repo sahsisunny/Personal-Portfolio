@@ -5,12 +5,23 @@ import { ShieldCheck, ArrowRight, PackageCheck, Layers } from "lucide-react";
 import { getGearItems, isFeatureEnabled } from "@/lib/data";
 import { GearShowcase } from "@/components/rides/gear-showcase";
 
+const BASE_URL = "https://sunnysahsi.com";
+
 export const metadata: Metadata = {
   title: "Touring Gear & Loadout | Solo Motorcycle Expeditions",
   description:
     "Armour, helmets, waterproof luggage, electronics and survival tools tested across 15,480 km of solo motorcycle touring by Sunny Sahsi.",
+  keywords: [
+    "Motorcycle Touring Gear India",
+    "Rynox Riding Jacket",
+    "ViaTerra Saddlebags",
+    "SMK Modular Helmet",
+    "Ladakh Packing List",
+    "Sunny Sahsi Gear",
+  ],
+  authors: [{ name: "Sunny Sahsi", url: BASE_URL }],
   alternates: {
-    canonical: "https://sunnysahsi.com/rides/gear",
+    canonical: `${BASE_URL}/rides/gear`,
   },
   openGraph: {
     type: "website",
@@ -48,8 +59,48 @@ export default function GearPage() {
 
   const gearItems = getGearItems();
 
+  const gearJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Touring Gear & Field Loadout | Sunny Sahsi",
+    description:
+      "Armour, helmets, waterproof luggage, electronics and survival tools tested across solo motorcycle touring in India.",
+    url: `${BASE_URL}/rides/gear`,
+    image: `${BASE_URL}/og/rides.png`,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    author: { "@id": `${BASE_URL}/#person` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: gearItems.length,
+      itemListElement: gearItems.map((item, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: item.name,
+      })),
+    },
+  };
+
+  const breadcrumbsJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+      { "@type": "ListItem", position: 2, name: "Rides", item: `${BASE_URL}/rides` },
+      { "@type": "ListItem", position: 3, name: "Gear", item: `${BASE_URL}/rides/gear` },
+    ],
+  };
+
   return (
     <div className="space-y-16 sm:space-y-20 pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(gearJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+      />
       {/* Header Banner */}
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-surface via-surface-2/40 to-bg py-16 sm:py-24">
         <div

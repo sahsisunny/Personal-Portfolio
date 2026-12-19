@@ -32,6 +32,18 @@ export const metadata: Metadata = {
   title: "On Two Wheels | Solo Motorcycle Touring across India",
   description:
     "Solo motorcycle expeditions from Patna to Ladakh and Rameshwaram. Route maps, waypoints, telemetry, and stories by Sunny Sahsi on a Royal Enfield Meteor 350.",
+  keywords: [
+    "Sunny Sahsi Rides",
+    "Solo Motorcycle Touring India",
+    "Patna to Ladakh Bike Ride",
+    "Bangalore to Rameshwaram Ride",
+    "Royal Enfield Meteor 350 Touring",
+    "Kolli Hills 70 Hairpin Bends",
+    "Indian Motorcycle Travel Blog",
+  ],
+  authors: [{ name: "Sunny Sahsi", url: "https://sunnysahsi.com" }],
+  creator: "Sunny Sahsi",
+  publisher: "Sunny Sahsi",
   alternates: {
     canonical: "https://sunnysahsi.com/rides",
   },
@@ -96,13 +108,18 @@ export default function RidesLandingPage() {
     name: "On Two Wheels | Solo Motorcycle Touring across India",
     description: "Solo motorcycle adventures across India by Sunny Sahsi.",
     url: `${BASE_URL}/rides`,
+    inLanguage: "en-IN",
     image: `${BASE_URL}/og/rides.png`,
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    author: { "@id": `${BASE_URL}/#person` },
     hasPart: ridesData.rides.map((r) => ({
       "@type": "TouristTrip",
       name: r.title,
       description: r.summary,
       url: `${BASE_URL}/rides/${r.slug}`,
+      image: `${BASE_URL}/og/rides.png`,
       touristType: "Solo Motorcycle Touring",
+      provider: { "@id": `${BASE_URL}/#person` },
     })),
   };
 

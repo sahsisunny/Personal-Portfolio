@@ -9,7 +9,6 @@ import {
   getFeaturedProjects,
   getRidesSection,
   getContact,
-  getSeo,
   getFeatureFlags,
 } from "@/lib/data";
 import { getAllBlogPosts } from "@/lib/mdx";
@@ -23,16 +22,34 @@ import { LatestWritingSection } from "@/components/home/latest-writing-section";
 import { RidesTeaserSection } from "@/components/home/rides-teaser-section";
 import { ContactSection } from "@/components/home/contact-section";
 
+const BASE_URL = "https://sunnysahsi.com";
+
 export const metadata: Metadata = {
   title: {
     absolute: "Sunny Sahsi | Full Stack & Systems Engineer",
   },
   description:
     "Sunny Sahsi is a Full Stack & Systems Engineer building scalable web apps with Next.js, high-performance Go backends, and enterprise AI agent orchestration platforms.",
+  keywords: [
+    "Sunny Sahsi",
+    "Full Stack Engineer",
+    "Systems Engineer",
+    "Go Developer",
+    "Golang Microservices",
+    "Next.js",
+    "TypeScript",
+    "AI Agent Orchestrator",
+    "Model Context Protocol",
+    "MCP",
+    "India",
+  ],
+  alternates: {
+    canonical: BASE_URL,
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://sunnysahsi.com",
+    url: BASE_URL,
     siteName: "Sunny Sahsi Portfolio",
     title: "Sunny Sahsi | Full Stack & Systems Engineer",
     description:
@@ -47,6 +64,15 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sunny Sahsi | Full Stack & Systems Engineer",
+    description:
+      "Sunny Sahsi is a Full Stack & Systems Engineer building scalable web apps with Next.js, high-performance Go backends, and enterprise AI agent orchestration platforms.",
+    creator: "@sahsisunny",
+    site: "@sahsisunny",
+    images: ["/og/default.png"],
+  },
 };
 
 export default function HomePage() {
@@ -60,16 +86,33 @@ export default function HomePage() {
   const blogPosts = getAllBlogPosts(false);
   const rides = getRidesSection();
   const contact = getContact();
-  const seo = getSeo();
   const features = getFeatureFlags();
+
+  const profilePageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${BASE_URL}/#profilepage`,
+    url: BASE_URL,
+    name: "Sunny Sahsi | Full Stack & Systems Engineer",
+    description:
+      "Sunny Sahsi is a Full Stack & Systems Engineer building scalable web apps with Next.js, high-performance Go backends, and enterprise AI agent orchestration platforms.",
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    mainEntity: { "@id": `${BASE_URL}/#person` },
+    hasPart: featuredProjects.map((p) => ({
+      "@type": "SoftwareApplication",
+      name: p.title,
+      url: `${BASE_URL}/projects/${p.slug}`,
+    })),
+  };
 
   return (
     <>
-      {/* Schema.org Person JSON-LD */}
+      {/* Schema.org ProfilePage JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(seo.jsonLd),
+          __html: JSON.stringify(profilePageJsonLd),
         }}
       />
 

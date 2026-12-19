@@ -24,9 +24,11 @@ export default function robots(): MetadataRoute.Robots {
           "OAI-SearchBot",
           "Diffbot",
         ],
-        allow: ["/", "/blog", "/projects", "/llms.txt", "/llms-full.txt"],
+        allow: ["/", "/blog", "/projects", "/rides", "/llms.txt", "/llms-full.txt"],
+        disallow: ["/api/"],
       },
     ],
+    host: baseUrl,
     sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

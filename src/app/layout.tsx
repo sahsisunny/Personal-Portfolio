@@ -46,6 +46,8 @@ const BASE_URL = "https://sunnysahsi.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
+  applicationName: "Sunny Sahsi Portfolio",
+  category: "technology",
   title: {
     default: "Sunny Sahsi | Full Stack & Systems Engineer",
     template: "%s | Sunny Sahsi",
@@ -125,24 +127,30 @@ export const metadata: Metadata = {
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${BASE_URL}/#website`,
   name: "Sunny Sahsi Portfolio",
   url: BASE_URL,
   description:
-    "Engineering portfolio and technical writing of Sunny Sahsi, Associate Full Stack Developer.",
+    "Engineering portfolio, technical writing, and solo motorcycle touring logbook of Sunny Sahsi, Full Stack & Systems Engineer.",
   author: {
-    "@type": "Person",
-    name: "Sunny Sahsi",
+    "@id": `${BASE_URL}/#person`,
   },
-  inLanguage: "en-US",
+  publisher: {
+    "@id": `${BASE_URL}/#person`,
+  },
+  inLanguage: "en-IN",
 };
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${BASE_URL}/#person`,
   name: "Sunny Sahsi",
   givenName: "Sunny",
   familyName: "Sahsi",
   jobTitle: "Associate Full Stack Developer",
+  description:
+    "Full Stack & Systems Engineer specializing in Next.js, Go microservices, and enterprise AI agent orchestration platforms.",
   worksFor: {
     "@type": "Organization",
     name: "Fountane Inc.",

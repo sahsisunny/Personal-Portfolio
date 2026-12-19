@@ -26,6 +26,7 @@ export async function GET() {
         const coverRaw = post.coverImage.startsWith("http")
           ? post.coverImage
           : `${siteUrl}${post.coverImage}`;
+        const mimeType = getImageMimeType(coverRaw);
         return `
     <item>
       <title>${escapeXml(post.frontmatter.title)}</title>
@@ -35,8 +36,8 @@ export async function GET() {
       <description>${escapeXml(post.frontmatter.summary)}</description>
       <category>${escapeXml(post.frontmatter.category)}</category>
       <author>${escapeXml(person.email)} (${escapeXml(person.name)})</author>
-      <media:content url="${escapeXml(coverRaw)}" medium="image" />
-      <enclosure url="${escapeXml(coverRaw)}" type="image/svg+xml" length="0" />
+      <media:content url="${escapeXml(coverRaw)}" medium="image" type="${mimeType}" />
+      <enclosure url="${escapeXml(coverRaw)}" type="${mimeType}" length="0" />
     </item>`;
       })
       .join("")}
@@ -49,6 +50,15 @@ export async function GET() {
       "Cache-Control": "s-maxage=3600, stale-while-revalidate",
     },
   });
+}
+
+function getImageMimeType(url: string): string {
+  const lower = url.toLowerCase();
+  if (lower.endsWith(".png")) return "image/png";
+  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+  if (lower.endsWith(".webp")) return "image/webp";
+  if (lower.endsWith(".svg")) return "image/svg+xml";
+  return "image/png";
 }
 
 function escapeXml(unsafe: string): string {

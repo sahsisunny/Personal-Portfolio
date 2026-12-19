@@ -1,5 +1,12 @@
 import { getAllBlogPosts } from "@/lib/mdx";
-import { getProjects, getPerson, getMeta, getSkills, isFeatureEnabled } from "@/lib/data";
+import {
+  getProjects,
+  getPerson,
+  getMeta,
+  getSkills,
+  getRidesSection,
+  isFeatureEnabled,
+} from "@/lib/data";
 
 export async function GET() {
   const meta = getMeta();
@@ -9,10 +16,12 @@ export async function GET() {
   const showProjects = isFeatureEnabled("projects");
   const showBlog = isFeatureEnabled("blog");
   const showSkills = isFeatureEnabled("skills");
+  const showRides = isFeatureEnabled("rides");
 
   const projects = showProjects ? getProjects() : [];
   const posts = showBlog ? getAllBlogPosts(false) : [];
   const skills = showSkills ? getSkills() : { groups: [] };
+  const ridesSection = showRides ? getRidesSection() : null;
 
   const sections: string[] = [
     `# ${person.name} — Engineering Knowledge Base & Portfolio\n\n> ${person.headline} based in ${person.location}. Building production AI chatbot agents, Go microservices, and modern Next.js web applications at Fountane Inc.\n\n## Identity & Professional Profile\n- **Full Name**: ${person.name}\n- **Role**: ${person.headline}\n- **Location**: ${person.location}\n- **Availability**: ${person.availability.label}\n- **Canonical Website**: ${baseUrl}\n- **GitHub**: https://github.com/sahsisunny\n- **LinkedIn**: https://www.linkedin.com/in/sahsisunny/\n- **Twitter / X**: https://twitter.com/sahsisunny`,
@@ -54,6 +63,17 @@ export async function GET() {
 - **URL**: ${baseUrl}/projects/${p.slug}${p.links.live ? `\n- **Live App**: ${p.links.live}` : ""}${p.links.repo ? `\n- **Repository**: ${p.links.repo}` : ""}`
         )
         .join("\n\n")}`
+    );
+  }
+
+  if (showRides && ridesSection && ridesSection.rides.length > 0) {
+    sections.push(
+      `## Solo Motorcycle Expeditions — On Two Wheels (${baseUrl}/rides)
+- **Stats**: ${ridesSection.stats.totalDistanceKm?.toLocaleString() ?? "11,700"} km across ${ridesSection.stats.totalRides ?? ridesSection.rides.length} solo rides, ${ridesSection.stats.statesCrossed ?? 14} states, max altitude ${ridesSection.stats.highestPointMeters?.toLocaleString() ?? "5,359"} m
+- **Sub-pages**: [Bike (${baseUrl}/rides/bike)](${baseUrl}/rides/bike), [Gear (${baseUrl}/rides/gear)](${baseUrl}/rides/gear), [Checklist (${baseUrl}/rides/checklist)](${baseUrl}/rides/checklist)
+${ridesSection.rides
+  .map((r) => `- **[${r.title}](${baseUrl}/rides/${r.slug})**: ${r.summary}`)
+  .join("\n")}`
     );
   }
 
