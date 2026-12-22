@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { X, ChevronLeft, ChevronRight, Camera, Maximize2 } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Camera, ArrowUpRight } from "lucide-react";
+import { playHudTick } from "@/components/rides/ride-audio";
+import { cn } from "@/lib/utils";
 
 interface GalleryItem {
   src: string;
@@ -16,7 +18,6 @@ interface RideGalleryProps {
 export function RideGallery({ items }: RideGalleryProps) {
   const [selectedIndex, setSelectedIndex] = React.useState<number | null>(null);
 
-  // Fallback demo photos if gallery is empty
   const displayItems =
     items.length > 0
       ? items
@@ -71,96 +72,113 @@ export function RideGallery({ items }: RideGalleryProps) {
   }, [selectedIndex, handleKeyDown]);
 
   return (
-    <div className="space-y-4">
-      {/* Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+    <div>
+      {/* Asymmetric Editorial Bento Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-border">
         {displayItems.map((item, index) => (
-          <div
+          <button
             key={index}
-            onClick={() => setSelectedIndex(index)}
-            className="group relative aspect-4/3 rounded-xl overflow-hidden border border-border bg-surface-2 cursor-pointer shadow-xs hover:border-accent transition-all duration-200"
+            type="button"
+            onClick={() => {
+              playHudTick(true);
+              setSelectedIndex(index);
+            }}
+            className={cn(
+              "group relative border-r border-b border-border bg-surface text-left cursor-pointer overflow-hidden transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent",
+              index === 0 ? "sm:col-span-2 sm:row-span-2 aspect-[4/3] sm:aspect-auto min-h-[260px]" : "aspect-[4/3]"
+            )}
           >
-            {/* Visual gradient placeholder representation */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-4 text-white">
-              <Camera className="w-5 h-5 text-accent mb-1 group-hover:scale-110 transition-transform" />
-              <p className="text-xs font-medium line-clamp-1">{item.alt}</p>
-              {item.caption && (
-                <p className="text-[10px] text-stone-300 line-clamp-1">{item.caption}</p>
-              )}
-            </div>
+            <div className="absolute inset-0 flex flex-col justify-between p-5">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
+                <span className="text-accent">
+                  IMG · {String(index + 1).padStart(2, "0")}
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-muted group-hover:text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
 
-            <div className="absolute top-2 right-2 p-1.5 rounded-full bg-black/40 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-              <Maximize2 className="w-3.5 h-3.5" />
+              <div className="space-y-1.5">
+                <Camera className="w-4 h-4 text-accent-2" />
+                <p className={cn("font-display uppercase font-bold text-text leading-tight", index === 0 ? "text-3xl" : "text-xl")}>
+                  {item.alt}
+                </p>
+                {item.caption && (
+                  <p className="text-xs text-muted line-clamp-2">{item.caption}</p>
+                )}
+              </div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Full-Bleed Darkroom Lightbox */}
       {selectedIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 sm:p-8 backdrop-blur-md"
+          onClick={() => setSelectedIndex(null)}
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#05080B]/95 p-6 sm:p-10 backdrop-blur-xl"
         >
-          {/* Close button */}
-          <button
-            type="button"
-            onClick={() => setSelectedIndex(null)}
-            className="absolute top-4 right-4 z-50 p-2 rounded-full bg-stone-800 text-stone-200 hover:text-white hover:bg-stone-700 transition-colors"
-            aria-label="Close Lightbox"
-          >
-            <X className="w-6 h-6" />
-          </button>
+          <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-white/70">
+            <span>
+              Plate {String(selectedIndex + 1).padStart(2, "0")} /{" "}
+              {String(displayItems.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={() => setSelectedIndex(null)}
+              aria-label="Close Lightbox"
+              className="border border-white/20 p-2 text-white hover:border-[#F5B700] hover:text-[#F5B700] transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
 
-          {/* Prev button */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSelectedIndex((prev) => (prev! > 0 ? prev! - 1 : displayItems.length - 1));
-            }}
-            className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-stone-800 text-stone-200 hover:text-white hover:bg-stone-700 transition-colors"
-            aria-label="Previous photo"
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="mx-auto max-w-3xl w-full border border-white/15 bg-[#0B1016] p-10 sm:p-16 text-center space-y-4"
           >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
+            <Camera className="w-10 h-10 text-[#F5B700] mx-auto" />
+            <h4 className="font-display text-3xl sm:text-5xl uppercase font-bold text-white">
+              {displayItems[selectedIndex].alt}
+            </h4>
+            {displayItems[selectedIndex].caption && (
+              <p className="text-sm sm:text-base text-white/70 max-w-xl mx-auto">
+                {displayItems[selectedIndex].caption}
+              </p>
+            )}
+          </div>
 
-          {/* Next button */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSelectedIndex((prev) => (prev! < displayItems.length - 1 ? prev! + 1 : 0));
-            }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-stone-800 text-stone-200 hover:text-white hover:bg-stone-700 transition-colors"
-            aria-label="Next photo"
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex items-center justify-center gap-4"
           >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-
-          {/* Center Content */}
-          <div className="max-w-4xl w-full text-center space-y-4">
-            <div className="relative aspect-16/10 rounded-2xl bg-stone-900 border border-stone-800 flex items-center justify-center p-8 text-stone-300">
-              <div className="text-center space-y-2">
-                <Camera className="w-12 h-12 text-accent mx-auto" />
-                <h4 className="text-xl font-bold text-white">
-                  {displayItems[selectedIndex].alt}
-                </h4>
-                {displayItems[selectedIndex].caption && (
-                  <p className="text-sm text-stone-400 max-w-lg mx-auto">
-                    {displayItems[selectedIndex].caption}
-                  </p>
-                )}
-                <span className="text-xs font-mono text-stone-500 block pt-2">
-                  Photo {selectedIndex + 1} of {displayItems.length}
-                </span>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                playHudTick(false);
+                setSelectedIndex((prev) => (prev! > 0 ? prev! - 1 : displayItems.length - 1));
+              }}
+              className="ride-btn-hud inline-flex items-center gap-2 border border-white/20 px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-white hover:border-[#F5B700] hover:text-[#F5B700] cursor-pointer"
+              aria-label="Previous photo"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              <span>Prev</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playHudTick(true);
+                setSelectedIndex((prev) => (prev! < displayItems.length - 1 ? prev! + 1 : 0));
+              }}
+              className="ride-btn-hud inline-flex items-center gap-2 border border-white/20 px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-white hover:border-[#F5B700] hover:text-[#F5B700] cursor-pointer"
+              aria-label="Next photo"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
       )}
     </div>
   );
 }
-

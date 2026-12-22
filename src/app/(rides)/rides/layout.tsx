@@ -9,6 +9,8 @@ import { RidesNavbar } from "@/components/layout/rides-navbar";
 import { RidesFooter } from "@/components/layout/rides-footer";
 import { RiderBackgroundEffects } from "@/components/rides/rider-background-effects";
 import { RiderCursor } from "@/components/rides/rider-cursor";
+import { RideScrollProgress } from "@/components/rides/ride-scroll-progress";
+import { RideEntryBoot } from "@/components/rides/ride-entry-boot";
 
 export const metadata = {
   title: {
@@ -54,6 +56,8 @@ export default function RidesLayout({
 
   return (
     <div className="rides-realm flex min-h-screen flex-col bg-bg text-text transition-colors relative overflow-x-clip">
+      <RideEntryBoot />
+      <RideScrollProgress />
       <RiderBackgroundEffects />
       <RiderCursor />
       <RidesNavbar />

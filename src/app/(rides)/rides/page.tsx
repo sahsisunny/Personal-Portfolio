@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowUpRight,
   ArrowRight,
   MapPin,
   Clock,
   Bike,
-  ShieldCheck,
-  ListChecks,
-  Check,
 } from "lucide-react";
 import {
   getRidesSection,
@@ -19,6 +17,8 @@ import {
 import { getAllRidePosts, hasFullRideJournal } from "@/lib/mdx";
 import { InstagramIcon, YoutubeIcon, TwitterIcon } from "@/components/ui/icons";
 import { IndiaRoutesMapClient } from "@/components/rides/india-routes-map-client";
+import { ScrambleText } from "@/components/ui/scramble-text";
+import { MagneticWrapper } from "@/components/ui/magnetic-wrapper";
 
 const RIDES_OG_IMAGE = {
   url: "/og/rides.png",
@@ -81,30 +81,25 @@ export default function RidesLandingPage() {
   const fullJournalCount = ridesData.rides.filter((r) =>
     journalStatusBySlug.get(r.slug)
   ).length;
-  const routeOnlyCount = ridesData.rides.length - fullJournalCount;
+  const maxRideDistance = Math.max(1, ...ridesData.rides.map((r) => r.distanceKm ?? 0));
 
-  // Filter out any stat that is null per Section 9.1 rules
+  const flagshipRide = ridesData.rides[0];
+
   const statsList = [
     ridesData.stats.totalDistanceKm
-      ? {
-          label: "Total Distance",
-          value: `${ridesData.stats.totalDistanceKm.toLocaleString()} km`,
-        }
+      ? { label: "Distance", value: `${ridesData.stats.totalDistanceKm.toLocaleString()} km` }
       : null,
     ridesData.stats.totalRides
-      ? { label: "Logged Ride Legs", value: `${ridesData.stats.totalRides}` }
+      ? { label: "Ride Legs", value: `${ridesData.stats.totalRides}` }
       : null,
     ridesData.stats.statesCrossed
-      ? { label: "States Crossed", value: `${ridesData.stats.statesCrossed}` }
+      ? { label: "States", value: `${ridesData.stats.statesCrossed}` }
       : null,
     ridesData.stats.highestPointMeters
-      ? {
-          label: "Highest Altitude",
-          value: `${ridesData.stats.highestPointMeters.toLocaleString()} m`,
-        }
+      ? { label: "Peak Alt", value: `${ridesData.stats.highestPointMeters.toLocaleString()} m` }
       : null,
     ridesData.stats.totalRideDays
-      ? { label: "Days on Road", value: `${ridesData.stats.totalRideDays}` }
+      ? { label: "Days Out", value: `${ridesData.stats.totalRideDays}` }
       : null,
   ].filter((s): s is { label: string; value: string } => s !== null);
 
@@ -134,23 +129,13 @@ export default function RidesLandingPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: BASE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Rides",
-        item: `${BASE_URL}/rides`,
-      },
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+      { "@type": "ListItem", position: 2, name: "Rides", item: `${BASE_URL}/rides` },
     ],
   };
 
   return (
-    <div className="space-y-20 pb-24">
+    <div className="pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ridesCollectionJsonLd) }}
@@ -159,243 +144,265 @@ export default function RidesLandingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
-      {/* Cinematic Hero */}
-      <section className="relative overflow-hidden py-20 sm:py-28 border-b border-border bg-gradient-to-b from-surface via-surface-2/40 to-bg">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-topo-pattern opacity-30 -z-10"
+
+      {/* ── 00. FULL-BLEED CINEMA HERO ── */}
+      <section className="relative min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-3.5rem)] flex flex-col justify-between overflow-hidden border-b border-border bg-[#05080B]">
+        <Image
+          src="/images/rides/ladakh-hero.jpg"
+          alt="Solo motorcycle expedition across the high Himalayan passes of Ladakh"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[center_42%] opacity-65"
         />
 
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
-          <h1 className="font-display text-4xl sm:text-6xl lg:text-8xl tracking-wider uppercase font-bold text-text">
-            {ridesData.page.title}
-          </h1>
+        {/* Editorial dark carbon gradient scrim */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to top, #05080B 0%, rgba(5,8,11,0.72) 42%, rgba(5,8,11,0.32) 78%, rgba(5,8,11,0.6) 100%)",
+          }}
+        />
 
-          <p className="text-xl sm:text-2xl font-serif italic text-muted max-w-2xl">
-            &ldquo;{ridesData.page.tagline}&rdquo;
+        {/* Top right coordinate strip */}
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 flex items-center justify-between font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/75">
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 bg-[#F5B700]" />
+            <span>Solo Expedition Logbook · India</span>
+          </span>
+          <span className="hidden sm:inline text-[#6CE5E8]">
+            34.1526° N · 77.5771° E
+          </span>
+        </div>
+
+        {/* Main monumental bottom-anchored title + actions */}
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-24 pb-10 sm:pb-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8 space-y-4">
+              <p className="font-serif italic text-lg sm:text-2xl text-[#6CE5E8]">
+                &ldquo;<ScrambleText text={ridesData.page.tagline} durationMs={860} />&rdquo;
+              </p>
+              <h1 className="font-display text-6xl sm:text-8xl lg:text-[7.5rem] font-bold uppercase tracking-[0.02em] leading-[0.88] text-white">
+                {ridesData.page.title}
+              </h1>
+              <p className="max-w-xl text-sm sm:text-base text-white/75 leading-relaxed pt-1">
+                {ridesData.page.intro}
+              </p>
+            </div>
+
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3">
+              <MagneticWrapper className="w-full sm:w-auto">
+                <a
+                  href="#expeditions"
+                  className="ride-btn-hud flex w-full sm:w-auto items-center justify-between gap-6 bg-[#F5B700] text-[#05080B] px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] rides-chamfer"
+                >
+                  <span>Explore Expeditions</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </MagneticWrapper>
+
+              <div className="flex flex-wrap lg:justify-end gap-2">
+                <Link
+                  href="/rides/bike"
+                  className="ride-btn-hud border border-white/25 bg-[#05080B]/60 backdrop-blur-md px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white hover:border-[#F5B700] hover:text-[#F5B700]"
+                >
+                  Machine
+                </Link>
+                <Link
+                  href="/rides/gear"
+                  className="ride-btn-hud border border-white/25 bg-[#05080B]/60 backdrop-blur-md px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white hover:border-[#6CE5E8] hover:text-[#6CE5E8]"
+                >
+                  Loadout
+                </Link>
+                <Link
+                  href="/rides/checklist"
+                  className="ride-btn-hud border border-white/25 bg-[#05080B]/60 backdrop-blur-md px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white hover:border-[#F5B700] hover:text-[#F5B700]"
+                >
+                  Checklist
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom-docked Telemetry Bar */}
+        {statsList.length > 0 && (
+          <div className="relative z-10 border-t border-white/15 bg-[#05080B]/80 backdrop-blur-md">
+            <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 divide-x divide-white/10">
+              {statsList.map((st, idx) => (
+                <div key={idx} className="py-4 px-4 first:pl-0">
+                  <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/50">
+                    {st.label}
+                  </div>
+                  <div className="font-display text-2xl sm:text-3xl font-bold text-[#F5B700] tracking-wide tabular-nums mt-0.5">
+                    {st.value}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* ── 01. ASYMMETRIC EXPEDITION DOSSIER ── */}
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <div className="section-header-depth flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 border-b border-border">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
+              01 / Dossier
+            </span>
+            <h2 className="section-header-title font-display text-4xl sm:text-6xl uppercase font-bold tracking-[0.02em] text-text mt-1 leading-none">
+              Rig, Loadout &amp; Routes
+            </h2>
+          </div>
+          <p className="section-header-sub text-sm text-muted max-w-sm">
+            Every expedition runs on a single counterbalanced 349cc machine, minimal packing, and open highway maps.
           </p>
+        </div>
 
-          <p className="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
-            {ridesData.page.intro}
-          </p>
-
-          {/* Quick Subpage Navigation Cards / Pills */}
-          <div className="pt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <a
-              href="#expeditions"
-              className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-xs font-mono uppercase font-bold text-accent-contrast shadow-md hover:opacity-95 transition-all"
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-border">
+          {/* Left Flagship Feature Plate */}
+          {flagshipRide && (
+            <Link
+              href={`/rides/${flagshipRide.slug}`}
+              className="ride-scroll-reveal group relative lg:col-span-7 min-h-[380px] sm:min-h-[480px] lg:border-r border-border overflow-hidden bg-[#05080B]"
             >
-              <span>Completed Expeditions</span>
-            </a>
+              <Image
+                src={flagshipRide.coverImage}
+                alt={flagshipRide.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-85"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#05080B] via-[#05080B]/35 to-transparent"
+              />
+              <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-10">
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em]">
+                  <span className="bg-[#F5B700] text-[#05080B] px-2.5 py-1 font-bold">
+                    Flagship Run
+                  </span>
+                  <span className="text-white/80">
+                    {flagshipRide.distanceKm?.toLocaleString()} km
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#6CE5E8]">
+                    {flagshipRide.origin} → {flagshipRide.destination}
+                  </p>
+                  <h3 className="font-display text-4xl sm:text-5xl font-bold uppercase text-white leading-[0.94]">
+                    {flagshipRide.title}
+                  </h3>
+                  <p className="text-sm text-white/75 max-w-lg line-clamp-2">
+                    {flagshipRide.summary}
+                  </p>
+                  <span className="inline-flex items-center gap-2 pt-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F5B700]">
+                    <span>Read Dispatch</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          )}
+
+          {/* Right Vertical Index Rows */}
+          <div className="lg:col-span-5 divide-y divide-border flex flex-col">
             <Link
               href="/rides/bike"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-xs font-mono uppercase font-bold text-text hover:border-accent hover:text-accent transition-all"
+              className="group flex-1 p-6 sm:p-8 flex flex-col justify-between hover:bg-surface/70 transition-colors"
             >
-              <Bike className="w-4 h-4 text-accent" />
-              <span>The Meteor 350</span>
+              <div className="flex items-start justify-between gap-4">
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent">
+                  01.A · The Machine
+                </span>
+                <ArrowUpRight className="w-5 h-5 text-muted group-hover:text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+              <div className="mt-4 space-y-1.5">
+                <h3 className="font-display text-3xl uppercase font-bold text-text group-hover:text-accent transition-colors">
+                  {bike.name}
+                </h3>
+                <p className="text-sm text-muted line-clamp-2">{bike.description}</p>
+              </div>
+              <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-accent-2">
+                {bike.displacement} · Dual-Channel ABS · Touring Mods
+              </p>
             </Link>
+
             <Link
               href="/rides/gear"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-xs font-mono uppercase font-bold text-text hover:border-accent hover:text-accent transition-all"
+              className="group flex-1 p-6 sm:p-8 flex flex-col justify-between hover:bg-surface/70 transition-colors"
             >
-              <ShieldCheck className="w-4 h-4 text-accent" />
-              <span>Gear & Loadout</span>
+              <div className="flex items-start justify-between gap-4">
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent-2">
+                  01.B · Armory
+                </span>
+                <ArrowUpRight className="w-5 h-5 text-muted group-hover:text-accent-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+              <div className="mt-4 space-y-1.5">
+                <h3 className="font-display text-3xl uppercase font-bold text-text group-hover:text-accent-2 transition-colors">
+                  Gear &amp; Loadout
+                </h3>
+                <p className="text-sm text-muted">
+                  CE Level 2 armour, ECE helmets, ViaTerra waterproof luggage, and survival tools tested across 11,700 km.
+                </p>
+              </div>
+              <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                {ridesData.gearItems.length} Field-Verified Items · 35 kg Setup
+              </p>
             </Link>
+
             <Link
               href="/rides/checklist"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-xs font-mono uppercase font-bold text-text hover:border-accent hover:text-accent transition-all"
+              className="group flex-1 p-6 sm:p-8 flex flex-col justify-between hover:bg-surface/70 transition-colors"
             >
-              <ListChecks className="w-4 h-4 text-accent" />
-              <span>Ride Checklist</span>
+              <div className="flex items-start justify-between gap-4">
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent">
+                  01.C · Mission Control
+                </span>
+                <ArrowUpRight className="w-5 h-5 text-muted group-hover:text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+              <div className="mt-4 space-y-2">
+                <h3 className="font-display text-3xl uppercase font-bold text-text group-hover:text-accent transition-colors">
+                  Route Checklist
+                </h3>
+                <div className="h-[2px] w-full bg-border overflow-hidden">
+                  <div
+                    className="h-full bg-accent"
+                    style={{
+                      width: `${checklist.length > 0 ? Math.round((checklistDoneCount / checklist.length) * 100) : 0}%`,
+                    }}
+                  />
+                </div>
+              </div>
+              <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+                <strong className="text-text">{checklistDoneCount}</strong> / {checklist.length} Circuits Checked Off
+              </p>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Stats strip */}
-      {statsList.length > 0 && (
-        <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 p-6 rounded-2xl border border-border bg-surface shadow-xs">
-            {statsList.map((st, idx) => (
-              <div key={idx} className="text-center p-3">
-                <div className="font-display text-3xl sm:text-4xl text-accent font-bold tracking-wide">
-                  {st.value}
-                </div>
-                <div className="text-xs font-mono text-muted uppercase mt-1">
-                  {st.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Explore Portals Grid: The Bike, The Gear, The Horizon */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
-        <div>
-          <span className="text-xs font-mono text-accent uppercase tracking-widest font-semibold block mb-1">
-            Expedition Dimensions
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-wide text-text font-bold">
-            The Rig, Loadout & Horizon
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Card 1: The Bike */}
-          <Link
-            href="/rides/bike"
-            className="group flex flex-col justify-between rounded-2xl border-2 border-border bg-surface overflow-hidden shadow-xs hover:border-accent hover:shadow-xl transition-all duration-300"
-          >
-            <div>
-              <div className="relative aspect-16/10 w-full bg-slate-950 flex items-center justify-center overflow-hidden border-b border-border">
-                <Image
-                  src={bike.image}
-                  alt={bike.name}
-                  title={bike.name}
-                  width={600}
-                  height={375}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute top-3 left-3 rounded-full bg-surface/90 border border-accent/40 px-2.5 py-0.5 text-[10px] font-mono font-bold text-accent">
-                  349CC SOHC J-SERIES
-                </div>
-              </div>
-              <div className="p-5 space-y-2">
-                <div className="flex items-center gap-1.5 text-xs font-mono text-accent font-bold">
-                  <Bike className="w-3.5 h-3.5" />
-                  <span>THE MACHINE</span>
-                </div>
-                <h3 className="font-display text-2xl uppercase tracking-wide text-text group-hover:text-accent transition-colors font-bold">
-                  Royal Enfield Meteor 350
-                </h3>
-                <p className="text-xs text-muted leading-relaxed line-clamp-3">
-                  {bike.description}
-                </p>
-              </div>
-            </div>
-            <div className="p-5 pt-0 flex items-center gap-2 text-xs font-mono font-bold text-accent uppercase tracking-wider group-hover:underline">
-              <span>Inspect Bike Specs & Mods</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-            </div>
-          </Link>
-
-          {/* Card 2: Gear & Loadout */}
-          <Link
-            href="/rides/gear"
-            className="group flex flex-col justify-between rounded-2xl border-2 border-border bg-surface overflow-hidden shadow-xs hover:border-accent hover:shadow-xl transition-all duration-300"
-          >
-            <div>
-              <div className="relative aspect-16/10 w-full bg-white flex items-center justify-center p-4 overflow-hidden border-b border-border">
-                <Image
-                  src="/images/gear/rynox-air-gt-4-jacket.webp"
-                  alt="Touring Gear"
-                  title="Touring Gear and Loadout"
-                  width={600}
-                  height={375}
-                  className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute top-3 left-3 rounded-full bg-slate-950/85 border border-white/20 px-2.5 py-0.5 text-[10px] font-mono font-bold text-accent shadow-sm">
-                  CE LEVEL 2 • {ridesData.gearItems.length} ARSENAL ITEMS
-                </div>
-              </div>
-              <div className="p-5 space-y-2">
-                <div className="flex items-center gap-1.5 text-xs font-mono text-accent font-bold">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>ARMOUR & LUGGAGE</span>
-                </div>
-                <h3 className="font-display text-2xl uppercase tracking-wide text-text group-hover:text-accent transition-colors font-bold">
-                  Touring Gear & Loadout
-                </h3>
-                <p className="text-xs text-muted leading-relaxed line-clamp-3">
-                  CE Level 2 armour, ECE helmets, 70L waterproof saddlebags, and survival tools tested across 11,700 km.
-                </p>
-              </div>
-            </div>
-            <div className="p-5 pt-0 flex items-center gap-2 text-xs font-mono font-bold text-accent uppercase tracking-wider group-hover:underline">
-              <span>View Gear Loadout</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-            </div>
-          </Link>
-
-          {/* Card 3: Ride Checklist */}
-          <Link
-            href="/rides/checklist"
-            className="group sm:col-span-2 lg:col-span-1 flex flex-col justify-between rounded-2xl border-2 border-border bg-surface overflow-hidden shadow-xs hover:border-accent hover:shadow-xl transition-all duration-300"
-          >
-            <div>
-              <div className="w-full bg-surface-2 p-4 flex flex-col justify-between gap-2.5 border-b border-border sm:aspect-16/10">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-muted font-semibold">
-                    Route Logbook
-                  </span>
-                  <span className="rounded-full bg-surface border border-accent/40 px-2.5 py-0.5 text-[10px] font-mono font-bold text-accent">
-                    {checklistDoneCount}/{checklist.length} RIDDEN
-                  </span>
-                </div>
-
-                <div className="space-y-1.5">
-                  {checklist.slice(0, 3).map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-border/80 bg-surface/90 px-2.5 py-1.5 text-[11px] font-mono"
-                    >
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span
-                          className={
-                            item.completed
-                              ? "flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border border-success/50 bg-success/15 text-success"
-                              : "flex h-4 w-4 flex-shrink-0 rounded border border-border bg-surface-2"
-                          }
-                        >
-                          {item.completed && <Check className="w-2.5 h-2.5 stroke-[2.5]" />}
-                        </span>
-                        <span className="truncate font-semibold text-text">
-                          {item.title}
-                        </span>
-                      </div>
-                      <span className="text-[10px] text-muted flex-shrink-0">
-                        {item.region}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="p-5 space-y-2">
-                <div className="flex items-center gap-1.5 text-xs font-mono text-accent font-bold">
-                  <ListChecks className="w-3.5 h-3.5" />
-                  <span>BUCKET LIST</span>
-                </div>
-                <h3 className="font-display text-2xl uppercase tracking-wide text-text group-hover:text-accent transition-colors font-bold">
-                  Ride Checklist
-                </h3>
-                <p className="text-xs text-muted leading-relaxed line-clamp-3">
-                  Circuits logged on the Meteor 350 and routes still on the list — Spiti, Nepal, Seven Sisters, Gujarat, Mumbai &amp; Goa.
-                </p>
-              </div>
-            </div>
-            <div className="p-5 pt-0 flex items-center gap-2 text-xs font-mono font-bold text-accent uppercase tracking-wider group-hover:underline">
-              <span>View Ride Checklist</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      {/* Interactive India Map */}
-      <section id="map" className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
+      {/* ── 02. CONTINENTAL CORRIDOR MAP ── */}
+      <section id="map" className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28 space-y-8">
+        <div className="section-header-depth flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-border">
           <div>
-            <span className="text-xs font-mono text-accent uppercase tracking-widest font-semibold block mb-1">
-              Expedition Routes
+            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent-2">
+              02 / Telemetry Map
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-wide text-text font-bold">
+            <h2 className="section-header-title font-display text-4xl sm:text-6xl uppercase font-bold tracking-[0.02em] text-text mt-1 leading-none">
               Fanning Out From Patna
             </h2>
-            <p className="text-sm text-muted max-w-xl mt-1">
-              Routes stretching North into the Ladakh mountain passes (Khardung La, 17,590 ft) and South all the way across 9 states to Rameshwaram at the Indian Ocean edge.
-            </p>
           </div>
+          <p className="section-header-sub font-mono text-xs uppercase tracking-[0.18em] text-muted">
+            {allRidePosts.length} Logged GPS Tracks · Pan &amp; Zoom
+          </p>
+        </div>
 
+        <div className="border border-border bg-surface/50 p-1.5 sm:p-2">
           <IndiaRoutesMapClient
             routes={allRidePosts
               .filter((p) => p.frontmatter.coordinates && p.frontmatter.coordinates.length > 0)
@@ -406,177 +413,166 @@ export default function RidesLandingPage() {
                 coordinates: p.frontmatter.coordinates as [number, number][],
               }))}
           />
-        </section>
+        </div>
+      </section>
 
-      {/* Ride Cards (Completed Expeditions) */}
-      <section
-        id="expeditions"
-        className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8"
-      >
-        <div>
-          <span className="text-xs font-mono text-accent uppercase tracking-widest font-semibold block mb-1">
-            Solo Journeys
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-wide text-text font-bold">
-            Completed Expeditions
-          </h2>
-          <p className="text-sm text-muted max-w-xl mt-1">
-            GPS route maps, waypoints, and field notes across {ridesData.rides.length} solo rides — {fullJournalCount} full {fullJournalCount === 1 ? "journal" : "journals"} published, {routeOnlyCount} route {routeOnlyCount === 1 ? "log" : "logs"} pending full write-up.
+      {/* ── 03. COMPLETED EXPEDITIONS LEDGER ── */}
+      <section id="expeditions" className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
+        <div className="section-header-depth flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-border">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
+              03 / Archive
+            </span>
+            <h2 className="section-header-title font-display text-4xl sm:text-6xl uppercase font-bold tracking-[0.02em] text-text mt-1 leading-none">
+              Completed Expeditions
+            </h2>
+          </div>
+          <p className="section-header-sub font-mono text-xs uppercase tracking-[0.16em] text-muted">
+            {ridesData.rides.length} Rides · {fullJournalCount} Full Journals
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {ridesData.rides.map((ride) => {
+        <div className="divide-y divide-border border-b border-border">
+          {ridesData.rides.map((ride, idx) => {
             const hasJournal = Boolean(journalStatusBySlug.get(ride.slug));
+            const pct = ride.distanceKm
+              ? Math.max(10, Math.round((ride.distanceKm / maxRideDistance) * 100))
+              : 10;
+
             return (
-            <div
-              key={ride.id}
-              className="group flex flex-col justify-between rounded-2xl border-2 border-border bg-surface overflow-hidden shadow-xs hover:border-accent hover:shadow-2xl transition-all duration-300"
-            >
-              <div>
-                {/* Visual Cover Banner with Topographic Landscape SVG Illustration */}
-                <div className="relative aspect-16/10 w-full bg-slate-950 border-b border-border overflow-hidden">
-                  <Image
-                    src={ride.coverImage}
-                    alt={ride.title}
-                    title={ride.title}
-                    width={800}
-                    height={500}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-103"
-                  />
-
-                  <div className="absolute top-3 right-3">
-                    {hasJournal ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/85 border border-emerald-400/50 px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-300 shadow-sm">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                        Full journal
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/85 border border-white/25 px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-white/80 shadow-sm">
-                        Route log · Story pending
-                      </span>
-                    )}
+              <Link
+                key={ride.id}
+                href={`/rides/${ride.slug}`}
+                className="ride-scroll-reveal group grid grid-cols-1 lg:grid-cols-12 gap-6 py-8 sm:py-10 items-center hover:bg-surface/50 px-2 sm:px-4 -mx-2 sm:-mx-4 transition-colors"
+              >
+                {/* Index & Widescreen Cover Plate */}
+                <div className="lg:col-span-4 flex items-center gap-4">
+                  <span className="hidden sm:block font-mono text-xs text-muted tabular-nums w-6">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-border bg-[#05080B]">
+                    <Image
+                      src={ride.coverImage}
+                      alt={ride.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 30vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-106"
+                    />
                   </div>
+                </div>
 
-                  {/* Route overlay at bottom */}
-                  <div className="absolute bottom-3 left-3 right-3 bg-surface/85 backdrop-blur-xs border border-border/80 px-3 py-1.5 rounded-lg flex items-center justify-between text-xs font-mono">
-                    <span className="font-bold text-text uppercase">
+                {/* Title & Editorial Details */}
+                <div className="lg:col-span-5 space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em]">
+                    <span className="text-accent-2">
                       {ride.origin} ➔ {ride.destination}
                     </span>
+                    <span className="text-border">|</span>
+                    <span className={hasJournal ? "text-success font-bold" : "text-muted"}>
+                      {hasJournal ? "Full Journal" : "Route Log"}
+                    </span>
                   </div>
-                </div>
 
-                {/* Body */}
-                <div className="p-6 space-y-3">
-                  <h3 className="font-display text-2xl uppercase tracking-wide text-text group-hover:text-accent transition-colors font-bold">
-                    <Link href={`/rides/${ride.slug}`}>{ride.title}</Link>
+                  <h3 className="font-display text-3xl sm:text-4xl uppercase font-bold tracking-[0.02em] text-text group-hover:text-accent transition-colors leading-none">
+                    {ride.title}
                   </h3>
 
-                  <p className="text-sm text-muted leading-relaxed">
+                  <p className="text-sm text-muted line-clamp-2 max-w-xl">
                     {ride.summary}
                   </p>
+                </div>
 
-                  <div className="pt-3 flex flex-wrap gap-4 text-xs font-mono text-muted">
+                {/* Right Telemetry & Proportional Distance Bar */}
+                <div className="lg:col-span-3 flex flex-col gap-3 lg:items-end">
+                  <div className="flex flex-wrap lg:justify-end gap-x-4 gap-y-1 font-mono text-xs text-muted">
                     {ride.distanceKm && (
-                      <div className="flex items-center gap-1">
+                      <span className="inline-flex items-center gap-1 text-text font-bold tabular-nums">
                         <MapPin className="w-3.5 h-3.5 text-accent" />
-                        <span>{ride.distanceKm.toLocaleString()} km</span>
-                      </div>
+                        {ride.distanceKm.toLocaleString()} km
+                      </span>
                     )}
                     {ride.durationDays && (
-                      <div className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-accent" />
-                        <span>
-                          {ride.durationDays} {ride.durationDays === 1 ? "day" : "days"}
-                        </span>
-                      </div>
+                      <span className="inline-flex items-center gap-1 tabular-nums">
+                        <Clock className="w-3.5 h-3.5 text-accent-2" />
+                        {ride.durationDays}d
+                      </span>
                     )}
                     {ride.bike && (
-                      <div className="flex items-center gap-1">
-                        <Bike className="w-3.5 h-3.5 text-accent" />
-                        <span>{ride.bike}</span>
-                      </div>
+                      <span className="inline-flex items-center gap-1">
+                        <Bike className="w-3.5 h-3.5 text-muted" />
+                        Meteor 350
+                      </span>
                     )}
                   </div>
 
-                  {/* Highlights Pill list */}
-                  {ride.highlights.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-border/60 space-y-1.5 text-xs text-muted">
-                      {ride.highlights.slice(0, 2).map((h, i) => (
-                        <div key={i} className="flex items-start gap-2">
-                          <span className="text-accent font-mono font-bold">▸</span>
-                          <span className="line-clamp-1">{h}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
+                  <div className="w-full max-w-[200px] h-[2px] bg-border overflow-hidden">
+                    <div
+                      className="h-full bg-accent transition-all duration-500"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
 
-              {/* Action */}
-              <div className="p-6 pt-0 border-t border-border/40 mt-4 flex items-center justify-between">
-                <Link
-                  href={`/rides/${ride.slug}`}
-                  className="inline-flex items-center gap-2 text-xs font-bold font-mono text-accent uppercase tracking-wider hover:underline"
-                >
-                  <span>{hasJournal ? "Read journal" : "View route map"}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+                    <span>{hasJournal ? "Read Journal" : "Open Route"}</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
+              </Link>
             );
           })}
         </div>
       </section>
 
-      {/* Follow along (Instagram & YouTube CTA) */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6 pt-8">
-        <div className="space-y-2">
-          <span className="text-xs font-mono text-accent uppercase tracking-widest font-semibold block">
-            {ridesData.cta.label}
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-wide text-text font-bold">
-            Field Footage & Dispatches
-          </h2>
-          <p className="text-sm text-muted max-w-lg mx-auto">
-            Helmet-cam footage, route reels, and raw moments from the mountain passes and coastal highways.
-          </p>
-        </div>
+      {/* ── 04. FIELD DISPATCHES BANNER ── */}
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="border border-border bg-surface/65 p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-3">
+            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
+              04 / {ridesData.cta.label}
+            </span>
+            <h2 className="font-display text-4xl sm:text-6xl uppercase font-bold tracking-[0.02em] text-text leading-[0.94]">
+              Helmet-Cam Footage &amp; Live Logs
+            </h2>
+            <p className="text-sm sm:text-base text-muted max-w-lg">
+              Raw clips, mountain pass weather checks, and highway reels dispatched straight from the road.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap justify-center gap-4 pt-2">
-          {socials.instagram && (
-            <a
-              href={socials.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-xs font-mono uppercase tracking-wider text-text hover:border-accent hover:text-accent transition-colors shadow-xs"
-            >
-              <InstagramIcon className="w-4 h-4" />
-              <span>Instagram Reels</span>
-            </a>
-          )}
-          {socials.x && (
-            <a
-              href={socials.x}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-xs font-mono uppercase tracking-wider text-text hover:border-accent hover:text-accent transition-colors shadow-xs"
-            >
-              <TwitterIcon className="w-4 h-4" />
-              <span>X (Twitter) Dispatches</span>
-            </a>
-          )}
-          {socials.youtube && (
-            <a
-              href={socials.youtube}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-xs font-mono uppercase tracking-wider text-text hover:border-accent hover:text-accent transition-colors shadow-xs"
-            >
-              <YoutubeIcon className="w-4 h-4" />
-              <span>YouTube Channel</span>
-            </a>
-          )}
+          <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
+            {socials.instagram && (
+              <a
+                href={socials.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="ride-btn-hud inline-flex items-center gap-2 border border-border bg-bg px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] text-text hover:border-accent hover:text-accent rides-chamfer-sm"
+              >
+                <InstagramIcon className="w-4 h-4" />
+                <span>Instagram</span>
+              </a>
+            )}
+            {socials.x && (
+              <a
+                href={socials.x}
+                target="_blank"
+                rel="noreferrer"
+                className="ride-btn-hud inline-flex items-center gap-2 border border-border bg-bg px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] text-text hover:border-accent-2 hover:text-accent-2 rides-chamfer-sm"
+              >
+                <TwitterIcon className="w-4 h-4" />
+                <span>X / Twitter</span>
+              </a>
+            )}
+            {socials.youtube && (
+              <a
+                href={socials.youtube}
+                target="_blank"
+                rel="noreferrer"
+                className="ride-btn-hud inline-flex items-center gap-2 bg-accent text-accent-contrast px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] rides-chamfer-sm"
+              >
+                <YoutubeIcon className="w-4 h-4" />
+                <span>YouTube</span>
+              </a>
+            )}
+          </div>
         </div>
       </section>
     </div>

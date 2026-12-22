@@ -2,20 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  Bike,
-  Gauge,
-  Shield,
-  Wrench,
-  Fuel,
-  Compass,
-  ArrowRight,
-  Zap,
-  Cog,
-  Layers,
-  Scale,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { getBikeDetails, getRides, isFeatureEnabled } from "@/lib/data";
+import { ScrambleText } from "@/components/ui/scramble-text";
 
 const BASE_URL = "https://sunnysahsi.com";
 
@@ -97,8 +86,20 @@ export default function BikePage() {
     ],
   };
 
+  const specRows = [
+    { label: "Engine", value: bike.engine, note: "Counterbalanced SOHC single cylinder tuned for zero handlebar buzz." },
+    { label: "Output", value: `${bike.power} · ${bike.torque}`, note: "90% of peak torque on tap from 2,400 RPM for loaded mountain climbs." },
+    { label: "Gearbox", value: bike.transmission || "5-Speed Constant Mesh", note: "Light-pull wet multi-plate clutch with heel-toe shifter." },
+    { label: "Fuel & Range", value: `${bike.fuelCapacity} · ${bike.rangeKm}`, note: "Closed-loop EFI averaging 32–35 km/L across remote stretches." },
+    { label: "Ergonomics", value: bike.seatHeight ? `${bike.seatHeight} Seat · ${bike.groundClearance} Clearance` : "765mm Seat · 170mm Clearance", note: "Low center of gravity for confident footing in slush and gravel." },
+    { label: "Chassis & Weight", value: `${bike.weight}`, note: bike.chassis || "Twin downtube spine frame built for crosswind stability." },
+    { label: "Suspension", value: bike.suspension || "41mm Forks · Twin Emulsion Rear", note: "6-step preload rear shocks dialed for 35 kg of touring luggage." },
+    { label: "Braking", value: bike.brakes, note: "Bosch dual-channel ABS with ByBre floating calipers." },
+    { label: "Wheels & Tires", value: bike.tires, note: "19-inch front alloy glides over potholes; tubeless tires prevent sudden deflation." },
+  ];
+
   return (
-    <div className="space-y-16 sm:space-y-24 pb-24">
+    <div className="pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(bikeJsonLd) }}
@@ -107,82 +108,61 @@ export default function BikePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
-      {/* Header Banner */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-surface via-surface-2/40 to-bg py-16 sm:py-24">
+
+      {/* Full-Bleed Machine Showcase Hero */}
+      <section className="relative min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-3.5rem)] flex flex-col justify-end overflow-hidden border-b border-border bg-[#05080B]">
+        <Image
+          src={bike.image}
+          alt={bike.name}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-70"
+        />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-topo-pattern opacity-25 -z-10"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to top, #05080B 0%, rgba(5,8,11,0.72) 48%, rgba(5,8,11,0.35) 100%)",
+          }}
         />
 
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/15 px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider text-accent">
-              <Bike className="w-3.5 h-3.5" />
-              <span>THE EXPEDITION STEED</span>
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-28 pb-10 space-y-5">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em]">
+            <span className="bg-[#F5B700] text-[#05080B] px-2.5 py-1 font-bold">
+              02 / The Machine
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-mono text-muted">
-              <span>{bike.displacement} SOHC J-SERIES</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-mono text-muted">
-              <span>DUAL-CHANNEL ABS</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-surface px-3 py-1 text-xs font-mono text-accent">
-              <span>STELLAR BLACK</span>
+            <span className="text-[#6CE5E8]">{bike.displacement} SOHC J-Series</span>
+            <span className="text-white/60">Stellar Black</span>
+            <span className="inline-flex items-center gap-1.5 text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Expedition Ready
             </span>
           </div>
 
-          <div className="space-y-4">
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-wider text-text">
-              {bike.name}
-            </h1>
-            <p className="font-serif italic text-xl sm:text-2xl text-accent max-w-3xl">
-              &ldquo;{bike.tagline}&rdquo;
-            </p>
-            <p className="text-base sm:text-lg text-muted max-w-3xl leading-relaxed">
-              {bike.description}
-            </p>
-          </div>
+          <h1 className="font-display text-5xl sm:text-7xl lg:text-[6.5rem] font-bold uppercase tracking-[0.02em] leading-[0.9] text-white">
+            {bike.name}
+          </h1>
 
-          {/* Large Visual of Royal Enfield Meteor 350 */}
-          <div className="relative rounded-2xl border-2 border-border/80 bg-surface shadow-2xl overflow-hidden group">
-            <div className="relative aspect-4/3 sm:aspect-16/9 w-full bg-slate-950 flex items-center justify-center">
-              <Image
-                src={bike.image}
-                alt={bike.name}
-                title={bike.name}
-                width={1200}
-                height={675}
-                priority
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-3 bg-surface/90 backdrop-blur-md border border-border/80 p-3 sm:p-4 rounded-xl">
-              <div className="text-xs sm:text-sm font-mono text-text">
-                <span className="text-accent font-bold">RIG CONFIGURATION: </span>
-                <span>{bike.model}</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
-                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>ACTIVE SERVICE STATUS: EXPEDITION READY</span>
-              </div>
-            </div>
-          </div>
+          <p className="font-serif italic text-lg sm:text-2xl text-white/80 max-w-2xl">
+            &ldquo;<ScrambleText text={bike.tagline} durationMs={860} />&rdquo;
+          </p>
+        </div>
 
-          {/* Telemetry Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {/* Bottom pinned telemetry row */}
+        <div className="relative z-10 border-t border-white/15 bg-[#05080B]/85 backdrop-blur-md">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
             {bike.telemetryStats.map((stat, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl border border-border bg-surface p-4 sm:p-5 space-y-1 shadow-xs"
-              >
-                <div className="text-[11px] font-mono text-muted uppercase tracking-wider">
+              <div key={idx} className="py-5 px-4 first:pl-0">
+                <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/50">
                   {stat.label}
                 </div>
-                <div className="font-display text-2xl sm:text-3xl font-bold text-accent">
+                <div className="font-display text-3xl sm:text-4xl font-bold text-[#F5B700] tabular-nums mt-0.5">
                   {stat.value}
                 </div>
                 {stat.subtext && (
-                  <div className="text-xs text-muted/80">{stat.subtext}</div>
+                  <div className="text-[11px] text-white/55 mt-0.5">{stat.subtext}</div>
                 )}
               </div>
             ))}
@@ -190,221 +170,137 @@ export default function BikePage() {
         </div>
       </section>
 
-      {/* Technical Specifications Grid */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8">
-        <div>
-          <span className="text-xs font-mono text-accent uppercase tracking-widest font-semibold block mb-1">
-            Factory Architecture
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-wide text-text font-bold">
-            Technical Specifications
-          </h2>
-          <p className="text-sm text-muted max-w-xl mt-1">
-            Pure counterbalanced single-cylinder cruiser engineering tuned for low-end thumper torque.
+      {/* Architectural Specification Ledger */}
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <div className="section-header-depth grid grid-cols-1 lg:grid-cols-12 gap-6 pb-10 border-b border-border items-end">
+          <div className="lg:col-span-7">
+            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
+              Blueprint
+            </span>
+            <h2 className="section-header-title font-display text-4xl sm:text-6xl uppercase font-bold tracking-[0.02em] text-text mt-1 leading-none">
+              Technical Specifications
+            </h2>
+          </div>
+          <p className="section-header-sub lg:col-span-5 text-sm text-muted leading-relaxed">
+            {bike.description}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div className="rounded-xl border border-border bg-surface p-5 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-accent uppercase font-bold">
-              <Wrench className="w-4 h-4" />
-              <span>Engine & Valvetrain</span>
+        <div className="divide-y divide-border border-b border-border">
+          {specRows.map((row, idx) => (
+            <div
+              key={row.label}
+              className="ride-scroll-reveal grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 py-5 sm:py-6 hover:bg-surface/60 px-2 sm:px-4 -mx-2 sm:-mx-4 transition-colors items-baseline"
+            >
+              <div className="md:col-span-3 flex items-baseline gap-4">
+                <span className="font-mono text-[11px] text-muted tabular-nums">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent font-bold">
+                  {row.label}
+                </span>
+              </div>
+              <div className="md:col-span-4 text-sm sm:text-base font-semibold text-text">
+                {row.value}
+              </div>
+              <div className="md:col-span-5 text-sm text-muted leading-relaxed">
+                {row.note}
+              </div>
             </div>
-            <div className="text-sm font-semibold text-text">{bike.engine}</div>
-            <p className="text-xs text-muted">
-              Counterbalanced SOHC single cylinder with reduced reciprocating mass for zero handlebar tingling at highway velocities.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-border bg-surface p-5 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-accent uppercase font-bold">
-              <Zap className="w-4 h-4" />
-              <span>Power & Torque Band</span>
-            </div>
-            <div className="text-sm font-semibold text-text">
-              {bike.power} • {bike.torque}
-            </div>
-            <p className="text-xs text-muted">
-              90% of maximum torque available as early as 2,400 RPM, allowing heavy uphill climbing without brutal downshifting.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-border bg-surface p-5 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-accent uppercase font-bold">
-              <Cog className="w-4 h-4" />
-              <span>Transmission & Clutch</span>
-            </div>
-            <div className="text-sm font-semibold text-text">
-              {bike.transmission || "5-Speed Constant Mesh with Heel-Toe Shifter"}
-            </div>
-            <p className="text-xs text-muted">
-              Positive 5-speed constant mesh gearbox with light-pull wet multi-plate clutch for effortless stop-and-go mountain climbs.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-border bg-surface p-5 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-accent uppercase font-bold">
-              <Fuel className="w-4 h-4" />
-              <span>Fuel & Efficiency</span>
-            </div>
-            <div className="text-sm font-semibold text-text">
-              {bike.fuelCapacity} • {bike.rangeKm}
-            </div>
-            <p className="text-xs text-muted">
-              15-liter teardrop tank with closed-loop electronic EFI delivering reliable 32–35 km/L across isolated Himalayan gaps.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-border bg-surface p-5 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-accent uppercase font-bold">
-              <Gauge className="w-4 h-4" />
-              <span>Dimensions & Ergonomics</span>
-            </div>
-            <div className="text-sm font-semibold text-text">
-              {bike.seatHeight ? `Seat: ${bike.seatHeight} • Clearance: ${bike.groundClearance}` : "Seat: 765mm • Clearance: 170mm"}
-            </div>
-            <p className="text-xs text-muted">
-              Accessible 765mm low seat height gives confident foot-flat stability when navigating slick alpine mud and icy hairpins.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-border bg-surface p-5 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-accent uppercase font-bold">
-              <Scale className="w-4 h-4" />
-              <span>Weight & Chassis</span>
-            </div>
-            <div className="text-sm font-semibold text-text">
-              {bike.weight}
-            </div>
-            <p className="text-xs text-muted">
-              {bike.chassis || "Twin Downtube Spine Frame"} engineered for low center of gravity and rock-solid crosswind composure.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-border bg-surface p-5 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-accent uppercase font-bold">
-              <Layers className="w-4 h-4" />
-              <span>Suspension Setup</span>
-            </div>
-            <div className="text-sm font-semibold text-text">
-              {bike.suspension || "41mm Telescopic Forks • Twin Emulsion Rear Shocks"}
-            </div>
-            <p className="text-xs text-muted">
-              130mm front travel with 6-step preload-adjustable rear twin shocks dialed for heavy 70L saddlebags and rocky terrain.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-border bg-surface p-5 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-accent uppercase font-bold">
-              <Shield className="w-4 h-4" />
-              <span>Braking & Safety</span>
-            </div>
-            <div className="text-sm font-semibold text-text">{bike.brakes}</div>
-            <p className="text-xs text-muted">
-              ByBre floating calipers with Bosch dual-channel anti-lock braking ensuring zero front-wheel tuck on wet blacktop.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-border bg-surface p-5 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-accent uppercase font-bold">
-              <Compass className="w-4 h-4" />
-              <span>Wheels & Rubber</span>
-            </div>
-            <div className="text-sm font-semibold text-text">{bike.tires}</div>
-            <p className="text-xs text-muted">
-              19-inch front alloy wheel glides over pothole dips with tubeless compound resisting sudden high-speed blowouts.
-            </p>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Why This Machine for Touring */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8">
-        <div>
-          <span className="text-xs font-mono text-accent uppercase tracking-widest font-semibold block mb-1">
+      {/* Why This Machine — Monumental Numbered Split */}
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
+        <div className="section-header-depth pb-10 border-b border-border">
+          <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent-2">
             Touring Philosophy
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-wide text-text font-bold">
+          <h2 className="section-header-title font-display text-4xl sm:text-6xl uppercase font-bold tracking-[0.02em] text-text mt-1 leading-none">
             Why The Meteor 350
           </h2>
-          <p className="text-sm text-muted max-w-xl mt-1">
-            Solo expeditions are 90% endurance and reliability. Here is why this cruiser has conquered Ladakh and Rameshwaram.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 border-b border-l border-border">
           {bike.whyThisBike.map((reason, idx) => (
             <div
               key={idx}
-              className="flex items-start gap-4 rounded-xl border border-border bg-surface p-5 shadow-xs"
+              className="ride-scroll-reveal border-r border-t border-border p-8 sm:p-10 space-y-4 hover:bg-surface/55 transition-colors"
             >
-              <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-lg bg-accent/15 text-accent font-mono font-bold text-sm">
-                0{idx + 1}
-              </div>
-              <p className="text-sm text-muted leading-relaxed">{reason}</p>
+              <span className="font-display text-5xl font-bold text-accent/90 tabular-nums leading-none block">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <p className="text-sm sm:text-base text-muted leading-relaxed">{reason}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Touring Custom Modifications */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8">
-        <div>
-          <span className="text-xs font-mono text-accent uppercase tracking-widest font-semibold block mb-1">
+      {/* Touring Modifications Ledger */}
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
+        <div className="section-header-depth pb-10 border-b border-border">
+          <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
             Custom Rigging
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-wide text-text font-bold">
+          <h2 className="section-header-title font-display text-4xl sm:text-6xl uppercase font-bold tracking-[0.02em] text-text mt-1 leading-none">
             Touring Modifications
           </h2>
-          <p className="text-sm text-muted max-w-xl mt-1">
-            Equipment and structural upgrades installed to endure mountain riverbeds, night fog, and 600 km endurance days.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-b border-l border-border">
           {bike.modifications.map((mod, idx) => (
             <div
               key={idx}
-              className="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 shadow-xs hover:border-accent transition-colors"
+              className="ride-scroll-reveal border-r border-t border-border p-6 sm:p-8 flex flex-col justify-between gap-4 hover:bg-surface/60 transition-colors"
             >
               <div className="space-y-3">
-                <span className="inline-block text-[10px] font-mono uppercase tracking-wider font-bold text-accent bg-accent/10 px-2.5 py-0.5 rounded-full">
-                  {mod.category}
-                </span>
-                <h3 className="text-base font-bold text-text">{mod.title}</h3>
-                <p className="text-xs text-muted leading-relaxed">
-                  {mod.description}
-                </p>
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
+                  <span className="text-accent-2 font-bold">{mod.category}</span>
+                  <span className="text-muted tabular-nums">
+                    MOD · {String(idx + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="font-display text-2xl uppercase font-bold text-text leading-tight">
+                  {mod.title}
+                </h3>
+                <p className="text-sm text-muted leading-relaxed">{mod.description}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Expeditions Powered */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="p-6 sm:p-8 rounded-2xl border-2 border-accent/30 bg-surface flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <span className="text-xs font-mono text-accent uppercase tracking-widest font-bold">
-              PROVEN ON THE ROAD
-            </span>
-            <h3 className="font-display text-2xl sm:text-3xl uppercase font-bold text-text">
-              11,700 KM Logged On This Machine
-            </h3>
-            <p className="text-sm text-muted max-w-xl">
-              Explore the field journals and GPS route maps from the expeditions where this Royal Enfield Meteor 350 led the way.
-            </p>
+      {/* Proven Expeditions Strip */}
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="border border-border bg-surface/60 p-8 sm:p-12 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
+                Proven On Asphalt &amp; Gravel
+              </span>
+              <h2 className="font-display text-3xl sm:text-5xl uppercase font-bold text-text leading-none mt-1">
+                11,700 KM Logged On This Rig
+              </h2>
+            </div>
+            <Link
+              href="/rides/gear"
+              className="ride-btn-hud inline-flex items-center gap-2 bg-accent text-accent-contrast px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] rides-chamfer-sm self-start md:self-auto"
+            >
+              <span>Inspect Loadout</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5 pt-2">
             {rides.map((r) => (
               <Link
                 key={r.id}
                 href={`/rides/${r.slug}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface-2 px-4 py-2.5 text-xs font-mono uppercase font-bold text-text hover:border-accent hover:text-accent transition-colors"
+                className="ride-btn-hud inline-flex items-center gap-2 border border-border bg-bg px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-text hover:border-accent hover:text-accent"
               >
                 <span>{r.title}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             ))}
           </div>

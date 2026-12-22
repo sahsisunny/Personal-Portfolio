@@ -1,29 +1,75 @@
-/* Rides realm tokens */
+/* Rides realm tokens — Architectural Carbon & Signal Amber Cockpit.
+ * Override BOTH raw tokens (--bg, --accent, ...) AND Tailwind v4 theme aliases
+ * (--color-bg, --color-accent, ...) so every utility resolves cleanly inside .rides-realm.
+ */
 .rides-realm,
 [data-theme-realm="rides"] {
-  --bg: #F4F5F2;
+  --bg: #F5F2EB;            /* warm topographic map paper */
   --surface: #FFFFFF;
-  --surface-2: #ECEEE9;
-  --text: #14212B;
-  --muted: #4A5963;
-  --border: #D8DDD9;
-  --dust: #C2AE8F;
-  --marker: #E1AD1C;
+  --surface-2: #EAE5D9;
+  --text: #10151B;
+  --muted: #4C5660;
+  --border: #D6D0C2;
+  --accent: #B37400;        /* high-contrast brass amber */
+  --accent-contrast: #FFFFFF;
+  --accent-2: #0D7377;      /* alpine glacier teal */
+  --success: #15803D;
+  --dust: #8C7758;
+  --marker: #F5B700;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-2: var(--accent-2);
+  --color-success: var(--success);
+  --color-dust: var(--dust);
+  --color-marker: var(--marker);
 }
 
 html.dark .rides-realm,
 html.dark [data-theme-realm="rides"],
 .dark.rides-realm {
-  --bg: #101B24;
-  --surface: #0F1920;
-  --surface-2: #172231;
-  --text: #F4F5F2;
-  --muted: #A9B6BE;
-  --border: #1E2D38;
-  --dust: #C2AE8F;
-  --marker: #E1AD1C;
+  --bg: #05080B;            /* obsidian highway asphalt */
+  --surface: #0B1016;       /* matte carbon instrument panel */
+  --surface-2: #121A23;     /* elevated bezel */
+  --text: #F4F1EA;          /* warm instrument white */
+  --muted: #8E9AA6;
+  --border: #1C2632;
+  --accent: #F5B700;        /* signal amber */
+  --accent-contrast: #05080B;
+  --accent-2: #6CE5E8;      /* glacier ice telemetry */
+  --success: #34D399;
+  --dust: #C9B596;
+  --marker: #F5B700;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-2: var(--accent-2);
+  --color-success: var(--success);
+  --color-dust: var(--dust);
+  --color-marker: var(--marker);
 }
 
 /* Per-ride accent tokens */
-.ride-ladakh  { --ride-accent: #2E7C86; --ride-warm: #C2AE8F; }
-.ride-rameshwaram { --ride-accent: #7FC8C2; --ride-warm: #E1AD1C; }
+.ride-ladakh { --ride-accent: #6CE5E8; --ride-warm: #F5B700; }
+.ride-rameshwaram { --ride-accent: #F5B700; --ride-warm: #6CE5E8; }
+
+/* Precision chamfered automotive cuts */
+.rides-chamfer {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.rides-chamfer-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}

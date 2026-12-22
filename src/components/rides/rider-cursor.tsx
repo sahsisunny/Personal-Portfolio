@@ -2,15 +2,15 @@
 
 import * as React from "react";
 
-type CursorMode = "default" | "interactive" | "map";
+type CursorMode = "default" | "interactive" | "card" | "checkbox" | "map";
 
+const CHECKBOX_SELECTOR = "[role='checkbox']";
 const INTERACTIVE_SELECTOR = [
   "a",
   "button",
   "[role='button']",
   "summary",
   "label[for]",
-  ".cursor-pointer",
   "[data-cursor='interactive']",
 ].join(",");
 
@@ -22,10 +22,10 @@ const NATIVE_CURSOR_SELECTOR = [
   "[contenteditable='true']",
 ].join(",");
 
-const MIN_ANGLE = -130; // Idle (0 RPM)
-const MAX_ANGLE = 130; // Redline max
+const MIN_ANGLE = -130;
+const MAX_ANGLE = 130;
 const ARC_RADIUS = 15.5;
-const ARC_SPAN_DEG = MAX_ANGLE - MIN_ANGLE; // 260deg
+const ARC_SPAN_DEG = MAX_ANGLE - MIN_ANGLE;
 const ARC_CIRCUMFERENCE = 2 * Math.PI * ARC_RADIUS * (ARC_SPAN_DEG / 360);
 
 function polarToCartesian(cx: number, cy: number, r: number, angleFromTopDeg: number) {
@@ -63,13 +63,12 @@ const TICKS = Array.from({ length: 11 }, (_, i) => {
 });
 
 /**
- * Animated motorcycle RPM tachometer / speedometer cursor for the Rides realm.
- *
- * - Activates only on fine-pointer desktop devices (`hover: hover` and `pointer: fine`).
- * - Center pivot hotspot tracks pointer coordinates with zero lag for click accuracy.
- * - Needle revs up dynamically with cursor speed, hits the redline band on interactive hover,
- *   and blips on click — with compositor-only transforms via requestAnimationFrame.
- * - Respects `prefers-reduced-motion: reduce` and yields native cursor over inputs/iframes.
+ * Original motorcycle RPM tachometer / gear-gauge cursor with fixed zero-lag behavior:
+ * - Dial housing and center pin snap 1:1 to e.clientX / e.clientY inside pointermove
+ *   (no lerp drag, no SVG drop-shadow filter contention).
+ * - Calm, consistent scale over large clickable cards; revs to redline only on
+ *   compact controls (buttons, nav links, checkboxes).
+ * - Click emits a crisp throttle blip + expanding ring.
  */
 export function RiderCursor() {
   const [enabled, setEnabled] = React.useState(false);
@@ -78,26 +77,20 @@ export function RiderCursor() {
   const [pressed, setPressed] = React.useState(false);
   const [reducedMotion, setReducedMotion] = React.useState(false);
 
-  const pivotRef = React.useRef<HTMLDivElement>(null);
-  const dialWrapRef = React.useRef<HTMLDivElement>(null);
+  const rootRef = React.useRef<HTMLDivElement>(null);
   const needleRef = React.useRef<SVGGElement>(null);
   const progressArcRef = React.useRef<SVGPathElement>(null);
-  const pulseWrapRef = React.useRef<HTMLDivElement>(null);
-  const pulseRingRef = React.useRef<HTMLDivElement>(null);
+  const pulseRef = React.useRef<HTMLDivElement>(null);
 
   const stateRef = React.useRef({
     targetX: -100,
     targetY: -100,
-    currentX: -100,
-    currentY: -100,
-    prevTargetX: -100,
-    prevTargetY: -100,
-    rpmLevel: 0, // 0..1 normalized
-    needleAngle: MIN_ANGLE,
+    prevX: -100,
+    prevY: -100,
+    rpmLevel: 0.08,
     blipBoost: 0,
     visible: false,
     mode: "default" as CursorMode,
-    pressed: false,
     reducedMotion: false,
     lastTime: 0,
   });
@@ -108,19 +101,18 @@ export function RiderCursor() {
     const pointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const syncCapabilities = () => {
+    const sync = () => {
       setEnabled(pointerQuery.matches);
       setReducedMotion(motionQuery.matches);
       stateRef.current.reducedMotion = motionQuery.matches;
     };
 
-    syncCapabilities();
-    pointerQuery.addEventListener("change", syncCapabilities);
-    motionQuery.addEventListener("change", syncCapabilities);
-
+    sync();
+    pointerQuery.addEventListener("change", sync);
+    motionQuery.addEventListener("change", sync);
     return () => {
-      pointerQuery.removeEventListener("change", syncCapabilities);
-      motionQuery.removeEventListener("change", syncCapabilities);
+      pointerQuery.removeEventListener("change", sync);
+      motionQuery.removeEventListener("change", sync);
     };
   }, []);
 
@@ -130,7 +122,6 @@ export function RiderCursor() {
       root.classList.remove("rides-cursor-active");
       return;
     }
-
     root.classList.add("rides-cursor-active");
     return () => {
       root.classList.remove("rides-cursor-active");
@@ -143,87 +134,47 @@ export function RiderCursor() {
     let rafId = 0;
     const state = stateRef.current;
 
-    const applyVisuals = (
-      x: number,
-      y: number,
-      dialScale: number,
-      needleAngle: number,
-      normalizedRpm: number
-    ) => {
-      if (pivotRef.current) {
-        pivotRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-      }
-      if (dialWrapRef.current) {
-        dialWrapRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${dialScale})`;
-      }
+    const applyGauge = (needleAngle: number, normalizedRpm: number) => {
       if (needleRef.current) {
-        needleRef.current.style.transform = `rotate(${needleAngle.toFixed(2)}deg)`;
+        needleRef.current.style.transform = `rotate(${needleAngle.toFixed(1)}deg)`;
       }
       if (progressArcRef.current) {
         const clamped = Math.max(0.02, Math.min(1, normalizedRpm));
-        progressArcRef.current.style.strokeDashoffset = `${(ARC_CIRCUMFERENCE * (1 - clamped)).toFixed(2)}`;
+        progressArcRef.current.style.strokeDashoffset = `${(ARC_CIRCUMFERENCE * (1 - clamped)).toFixed(1)}`;
       }
     };
 
     const tick = (now: number) => {
       if (!state.lastTime) state.lastTime = now;
-      const dt = Math.min((now - state.lastTime) / 1000, 0.05);
+      const dt = Math.max(0, Math.min((now - state.lastTime) / 1000, 0.05));
       state.lastTime = now;
 
-      if (state.visible) {
-        if (state.reducedMotion) {
-          state.currentX = state.targetX;
-          state.currentY = state.targetY;
-          const staticRpm = state.mode === "interactive" ? 0.85 : state.mode === "map" ? 0.45 : 0.08;
-          const staticAngle = MIN_ANGLE + staticRpm * ARC_SPAN_DEG;
-          applyVisuals(state.currentX, state.currentY, 1, staticAngle, staticRpm);
-        } else {
-          // Smooth gauge housing follow
-          const ease = 1 - Math.pow(0.0005, dt);
-          const lerpFactor = Math.min(0.45, Math.max(0.22, ease * 0.48));
-          state.currentX += (state.targetX - state.currentX) * lerpFactor;
-          state.currentY += (state.targetY - state.currentY) * lerpFactor;
+      if (state.visible && !state.reducedMotion) {
+        const dx = state.targetX - state.prevX;
+        const dy = state.targetY - state.prevY;
+        const dist = Math.hypot(dx, dy);
+        state.prevX = state.targetX;
+        state.prevY = state.targetY;
 
-          // Compute instantaneous pointer speed (px/sec)
-          const dx = state.targetX - state.prevTargetX;
-          const dy = state.targetY - state.prevTargetY;
-          const dist = Math.hypot(dx, dy);
-          state.prevTargetX = state.targetX;
-          state.prevTargetY = state.targetY;
+        const speedPxPerSec = dt > 0 ? dist / dt : 0;
+        const speedRpm = Math.min(1, speedPxPerSec / 1400);
 
-          const speedPxPerSec = dt > 0 ? dist / dt : 0;
-          const speedRpm = Math.min(1, speedPxPerSec / 1450);
+        const idleFlutter = Math.sin(now * 0.02) * 0.01;
+        const baseRpm =
+          state.mode === "interactive" || state.mode === "checkbox"
+            ? 0.84
+            : state.mode === "map"
+              ? 0.45
+              : state.mode === "card"
+                ? 0.22
+                : 0.08 + idleFlutter;
 
-          // Base idle / hover / map RPM + subtle single-cylinder idle thump
-          const idleFlutter = Math.sin(now * 0.022) * 0.012 + Math.sin(now * 0.047) * 0.006;
-          const modeBaseRpm =
-            state.mode === "interactive"
-              ? 0.82
-              : state.mode === "map"
-                ? 0.42
-                : 0.06 + idleFlutter;
+        state.blipBoost = Math.max(0, state.blipBoost - dt * 2.8);
+        const targetRpm = Math.min(1, Math.max(baseRpm, speedRpm) + state.blipBoost);
+        const rate = targetRpm > state.rpmLevel ? 18 : 8;
+        state.rpmLevel += (targetRpm - state.rpmLevel) * Math.min(1, dt * rate);
 
-          // Decay click throttle blip
-          state.blipBoost = Math.max(0, state.blipBoost - dt * 2.4);
-
-          const targetRpm = Math.min(1, Math.max(modeBaseRpm, speedRpm) + state.blipBoost);
-
-          // Fast rev-up, slightly smoother engine-braking drop-off
-          const rpmRate = targetRpm > state.rpmLevel ? 14 : 6.5;
-          state.rpmLevel += (targetRpm - state.rpmLevel) * Math.min(1, dt * rpmRate);
-
-          state.needleAngle = MIN_ANGLE + state.rpmLevel * ARC_SPAN_DEG;
-
-          const targetScale = state.pressed
-            ? 0.9
-            : state.mode === "interactive"
-              ? 1.18
-              : state.mode === "map"
-                ? 1.08
-                : 1;
-
-          applyVisuals(state.currentX, state.currentY, targetScale, state.needleAngle, state.rpmLevel);
-        }
+        applyGauge(MIN_ANGLE + state.rpmLevel * ARC_SPAN_DEG, state.rpmLevel);
       }
 
       if (!state.reducedMotion) {
@@ -231,19 +182,22 @@ export function RiderCursor() {
       }
     };
 
-    const resolveTargetMode = (target: EventTarget | null): { hide: boolean; nextMode: CursorMode } => {
-      if (!(target instanceof Element)) {
-        return { hide: false, nextMode: "default" };
-      }
-      if (target.closest(NATIVE_CURSOR_SELECTOR)) {
-        return { hide: true, nextMode: "default" };
-      }
-      if (target.closest(INTERACTIVE_SELECTOR)) {
+    const resolveTarget = (target: EventTarget | null): { hide: boolean; nextMode: CursorMode } => {
+      if (!(target instanceof Element)) return { hide: false, nextMode: "default" };
+      if (target.closest(NATIVE_CURSOR_SELECTOR)) return { hide: true, nextMode: "default" };
+      if (target.closest(CHECKBOX_SELECTOR)) return { hide: false, nextMode: "checkbox" };
+
+      const interactiveEl = target.closest(INTERACTIVE_SELECTOR);
+      if (interactiveEl) {
+        const rect = interactiveEl.getBoundingClientRect();
+        // Large clickable cards keep the gauge calm instead of jumping to redline across the whole card
+        if (rect.width > 300 || rect.height > 96) {
+          return { hide: false, nextMode: "card" };
+        }
         return { hide: false, nextMode: "interactive" };
       }
-      if (target.closest(".maplibregl-canvas")) {
-        return { hide: false, nextMode: "map" };
-      }
+
+      if (target.closest(".maplibregl-canvas")) return { hide: false, nextMode: "map" };
       return { hide: false, nextMode: "default" };
     };
 
@@ -256,7 +210,7 @@ export function RiderCursor() {
         return;
       }
 
-      const { hide, nextMode } = resolveTargetMode(e.target);
+      const { hide, nextMode } = resolveTarget(e.target);
 
       if (hide) {
         if (state.visible) {
@@ -266,17 +220,19 @@ export function RiderCursor() {
         return;
       }
 
+      // Snap the ENTIRE gauge + center pin 1:1 immediately to pointer coordinates
+      state.targetX = e.clientX;
+      state.targetY = e.clientY;
+      if (rootRef.current) {
+        rootRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      }
+
       if (!state.visible) {
-        state.currentX = e.clientX;
-        state.currentY = e.clientY;
-        state.prevTargetX = e.clientX;
-        state.prevTargetY = e.clientY;
+        state.prevX = e.clientX;
+        state.prevY = e.clientY;
         state.visible = true;
         setVisible(true);
       }
-
-      state.targetX = e.clientX;
-      state.targetY = e.clientY;
 
       if (state.mode !== nextMode) {
         state.mode = nextMode;
@@ -284,35 +240,34 @@ export function RiderCursor() {
       }
 
       if (state.reducedMotion) {
-        state.currentX = e.clientX;
-        state.currentY = e.clientY;
-        const staticRpm = nextMode === "interactive" ? 0.85 : nextMode === "map" ? 0.45 : 0.08;
-        applyVisuals(e.clientX, e.clientY, 1, MIN_ANGLE + staticRpm * ARC_SPAN_DEG, staticRpm);
+        const staticRpm =
+          nextMode === "interactive" || nextMode === "checkbox"
+            ? 0.85
+            : nextMode === "map"
+              ? 0.45
+              : nextMode === "card"
+                ? 0.22
+                : 0.08;
+        applyGauge(MIN_ANGLE + staticRpm * ARC_SPAN_DEG, staticRpm);
       }
     };
 
     const handlePointerDown = (e: PointerEvent) => {
       if (e.pointerType && e.pointerType !== "mouse") return;
-      state.pressed = true;
-      state.blipBoost = 0.35;
       setPressed(true);
+      state.blipBoost = 0.35;
 
-      if (!state.reducedMotion && pulseWrapRef.current && pulseRingRef.current && state.visible) {
-        pulseWrapRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
-        pulseRingRef.current.classList.remove("rider-cursor-pulse-active");
-        void pulseRingRef.current.offsetWidth;
-        pulseRingRef.current.classList.add("rider-cursor-pulse-active");
+      if (!state.reducedMotion && pulseRef.current && state.visible) {
+        pulseRef.current.classList.remove("rider-cursor-pulse-active");
+        void pulseRef.current.offsetWidth;
+        pulseRef.current.classList.add("rider-cursor-pulse-active");
       }
     };
 
-    const handlePointerUp = () => {
-      state.pressed = false;
-      setPressed(false);
-    };
+    const handlePointerUp = () => setPressed(false);
 
-    const handlePointerLeave = () => {
+    const handleLeave = () => {
       state.visible = false;
-      state.pressed = false;
       setVisible(false);
       setPressed(false);
     };
@@ -320,8 +275,8 @@ export function RiderCursor() {
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerdown", handlePointerDown, { passive: true });
     window.addEventListener("pointerup", handlePointerUp, { passive: true });
-    document.addEventListener("mouseleave", handlePointerLeave);
-    window.addEventListener("blur", handlePointerLeave);
+    document.addEventListener("mouseleave", handleLeave);
+    window.addEventListener("blur", handleLeave);
 
     if (!state.reducedMotion) {
       rafId = window.requestAnimationFrame(tick);
@@ -332,151 +287,145 @@ export function RiderCursor() {
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("pointerup", handlePointerUp);
-      document.removeEventListener("mouseleave", handlePointerLeave);
-      window.removeEventListener("blur", handlePointerLeave);
+      document.removeEventListener("mouseleave", handleLeave);
+      window.removeEventListener("blur", handleLeave);
     };
-  }, [enabled, reducedMotion]);
+  }, [enabled]);
 
   if (!enabled) return null;
 
-  const isInteractive = mode === "interactive";
+  const isRevving = mode === "interactive" || mode === "checkbox";
   const isMap = mode === "map";
+  const isCard = mode === "card";
+  const dialScale = pressed ? 0.9 : isRevving ? 1.12 : isMap ? 1.06 : isCard ? 1.02 : 1;
+
+  const strokeColor =
+    mode === "checkbox"
+      ? "var(--success)"
+      : isMap
+        ? "var(--accent-2)"
+        : "var(--accent)";
+
+  const needleColor = isRevving ? "#ef4444" : strokeColor;
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden select-none"
     >
-      {/* Click throttle-blip ring */}
-      {!reducedMotion && (
-        <div
-          ref={pulseWrapRef}
-          className="fixed top-0 left-0 h-10 w-10 will-change-transform"
-        >
-          <div
-            ref={pulseRingRef}
-            className="rider-cursor-pulse h-full w-full rounded-full border-2 border-marker opacity-0"
-          />
-        </div>
-      )}
-
-      {/* Motorcycle Tachometer / Speedometer Dial */}
+      {/* Single zero-lag GPU root pinned directly at exact (clientX, clientY) */}
       <div
-        ref={dialWrapRef}
-        className={`fixed top-0 left-0 h-11 w-11 transition-[opacity,color] duration-150 will-change-transform ${
+        ref={rootRef}
+        className={`fixed top-0 left-0 will-change-transform transition-opacity duration-100 ${
           visible ? "opacity-100" : "opacity-0"
-        } ${
-          isInteractive
-            ? "text-marker drop-shadow-[0_0_10px_rgba(225,173,28,0.45)]"
-            : isMap
-              ? "text-accent-2 drop-shadow-[0_0_8px_rgba(46,124,134,0.45)]"
-              : "text-accent drop-shadow-[0_2px_6px_rgba(0,0,0,0.32)]"
         }`}
+        style={{ transform: "translate3d(-100px, -100px, 0)" }}
       >
-        <svg viewBox="0 0 44 44" fill="none" className="h-full w-full overflow-visible">
-          {/* Contrast dial casing */}
-          <circle
-            cx="22"
-            cy="22"
-            r="19.5"
-            fill="var(--surface)"
-            fillOpacity="0.72"
-            stroke="var(--bg)"
-            strokeWidth="2"
+        {/* Click throttle-blip ring */}
+        {!reducedMotion && (
+          <div
+            ref={pulseRef}
+            className="absolute -top-5 -left-5 h-10 w-10 rounded-full border-2 border-accent opacity-0"
           />
+        )}
 
-          {/* Outer chrome / anodized bezel ring */}
-          <circle
-            cx="22"
-            cy="22"
-            r="18.6"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeOpacity="0.9"
-          />
-
-          {/* Background gauge sweep track */}
-          <path
-            d={FULL_ARC_PATH}
-            stroke="var(--border)"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeOpacity="0.75"
-          />
-
-          {/* Live RPM sweep arc */}
-          <path
-            ref={progressArcRef}
-            d={FULL_ARC_PATH}
-            stroke={isInteractive ? "#ef4444" : "currentColor"}
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeDasharray={ARC_CIRCUMFERENCE.toFixed(2)}
-            strokeDashoffset={ARC_CIRCUMFERENCE.toFixed(2)}
-          />
-
-          {/* Redline warning zone */}
-          <path
-            d={REDLINE_ARC_PATH}
-            stroke="#ef4444"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeOpacity={isInteractive ? "0.95" : "0.65"}
-          />
-
-          {/* Dial graduation ticks */}
-          {TICKS.map((t, idx) => (
-            <line
-              key={idx}
-              x1={t.x1}
-              y1={t.y1}
-              x2={t.x2}
-              y2={t.y2}
-              stroke={t.isRedline ? "#ef4444" : "currentColor"}
-              strokeWidth={t.isMajor ? "1.35" : "0.9"}
+        {/* Tachometer / Gear Gauge Dial */}
+        <div
+          className="absolute -top-[21px] -left-[21px] h-[42px] w-[42px] transition-transform duration-120 ease-out will-change-transform"
+          style={{ transform: `scale(${dialScale})` }}
+        >
+          <svg viewBox="0 0 44 44" fill="none" className="h-full w-full">
+            {/* Contrast dial casing */}
+            <circle
+              cx="22"
+              cy="22"
+              r="19.5"
+              fill="var(--surface)"
+              fillOpacity="0.68"
+              stroke="var(--bg)"
+              strokeWidth="1.5"
+            />
+            {/* Outer bezel */}
+            <circle
+              cx="22"
+              cy="22"
+              r="18.6"
+              stroke={strokeColor}
+              strokeWidth="1.35"
+              strokeOpacity="0.9"
+            />
+            {/* Sweep track */}
+            <path
+              d={FULL_ARC_PATH}
+              stroke="var(--border)"
+              strokeWidth="2.2"
               strokeLinecap="round"
-              strokeOpacity={t.isMajor ? "0.95" : "0.65"}
+              strokeOpacity="0.85"
             />
-          ))}
-
-          {/* Rotating tachometer needle */}
-          <g
-            ref={needleRef}
-            style={{ transformOrigin: "22px 22px" }}
-            className="will-change-transform"
-          >
-            {/* Counterweight tail */}
-            <line
-              x1="22"
-              y1="25.5"
-              x2="22"
-              y2="22"
-              stroke={isInteractive ? "#ef4444" : "var(--marker)"}
-              strokeWidth="2.1"
+            {/* Live RPM sweep arc */}
+            <path
+              ref={progressArcRef}
+              d={FULL_ARC_PATH}
+              stroke={needleColor}
+              strokeWidth="2.4"
               strokeLinecap="round"
+              strokeDasharray={ARC_CIRCUMFERENCE.toFixed(2)}
+              strokeDashoffset={ARC_CIRCUMFERENCE.toFixed(2)}
             />
-            {/* Tapered needle pointer */}
-            <polygon
-              points="21.1,22 22,6.2 22.9,22"
-              fill={isInteractive ? "#ef4444" : "var(--marker)"}
+            {/* Redline band */}
+            <path
+              d={REDLINE_ARC_PATH}
+              stroke="#ef4444"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeOpacity={isRevving ? "0.95" : "0.62"}
             />
-          </g>
-        </svg>
+            {/* Graduation ticks */}
+            {TICKS.map((t, idx) => (
+              <line
+                key={idx}
+                x1={t.x1}
+                y1={t.y1}
+                x2={t.x2}
+                y2={t.y2}
+                stroke={t.isRedline ? "#ef4444" : strokeColor}
+                strokeWidth={t.isMajor ? "1.3" : "0.9"}
+                strokeLinecap="round"
+                strokeOpacity={t.isMajor ? "0.95" : "0.62"}
+              />
+            ))}
+            {/* Rotating needle */}
+            <g
+              ref={needleRef}
+              style={{ transformOrigin: "22px 22px" }}
+              className="will-change-transform"
+            >
+              <line
+                x1="22"
+                y1="25.5"
+                x2="22"
+                y2="22"
+                stroke={needleColor}
+                strokeWidth="2.1"
+                strokeLinecap="round"
+              />
+              <polygon
+                points="21.1,22 22,6.2 22.9,22"
+                fill={needleColor}
+              />
+            </g>
+          </svg>
+        </div>
+
+        {/* Zero-lag center pin cap */}
+        <div
+          className={`absolute rounded-full border border-bg transition-[width,height,margin,background-color] duration-100 ${
+            pressed || isRevving
+              ? "-top-[5px] -left-[5px] h-[10px] w-[10px] bg-red-500"
+              : "-top-[4px] -left-[4px] h-[8px] w-[8px] bg-accent"
+          }`}
+        />
       </div>
-
-      {/* Zero-lag center needle cap at exact click hotspot */}
-      <div
-        ref={pivotRef}
-        className={`fixed top-0 left-0 rounded-full border border-bg transition-[opacity,width,height,background-color] duration-150 will-change-transform ${
-          visible ? "opacity-100" : "opacity-0"
-        } ${
-          pressed
-            ? "h-2.5 w-2.5 bg-red-500"
-            : isInteractive
-              ? "h-2.5 w-2.5 bg-red-500"
-              : "h-2 w-2 bg-marker"
-        }`}
-      />
     </div>
   );
 }

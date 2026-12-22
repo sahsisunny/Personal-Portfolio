@@ -554,3 +554,434 @@ article p,
     }
   }
 }
+
+/* Cinematic futuristic motorcycle launch transition into /rides */
+@keyframes ride-portal-open {
+  from {
+    clip-path: circle(0px at var(--ride-origin-x, 50%) var(--ride-origin-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--ride-origin-r, 150vmax) at var(--ride-origin-x, 50%) var(--ride-origin-y, 50%));
+  }
+}
+
+@keyframes ride-portal-lift {
+  from {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.94;
+  }
+}
+
+@keyframes ride-ring-burst {
+  from {
+    transform: scale(0.35);
+    opacity: 0.95;
+  }
+  to {
+    transform: scale(4.8);
+    opacity: 0;
+  }
+}
+
+@keyframes ride-speed-streak {
+  from {
+    transform: translate3d(110%, 0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: var(--streak-opacity, 0.18);
+  }
+  to {
+    transform: translate3d(-145vw, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ride-highway-scroll {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 0 64px;
+  }
+}
+
+@keyframes ride-dashes-scroll {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes ride-wire-draw-in {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ride-bike-launch {
+  0% {
+    transform: translateX(-28px) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    transform: translateX(-6px) rotate(-1.6deg);
+    opacity: 1;
+  }
+  36% {
+    transform: translateX(0px) rotate(-3.2deg);
+  }
+  44% {
+    transform: translateX(-3px) rotate(0.6deg);
+  }
+  72% {
+    transform: translateX(4px) rotate(-2.8deg);
+  }
+  79% {
+    transform: translateX(1px) rotate(0.2deg);
+  }
+  100% {
+    transform: translateX(16px) rotate(-2.2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes ride-wheel-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ride-jet-pulse {
+  0%,
+  100% {
+    transform: scaleX(0.88);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleX(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes ride-headlight-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ride-hud-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes ride-hud-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ride-transition-enter {
+    animation: ride-portal-open 540ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+
+  .ride-transition-exit {
+    animation: ride-portal-lift 540ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+
+  .ride-transition-ring {
+    animation: ride-ring-burst 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .ride-transition-streak {
+    opacity: 0;
+    animation-name: ride-speed-streak;
+    animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+    animation-iteration-count: 4;
+    animation-fill-mode: both;
+  }
+
+  .ride-highway-grid {
+    animation: ride-highway-scroll 260ms linear infinite;
+  }
+
+  .ride-highway-dashes {
+    animation: ride-dashes-scroll 260ms linear infinite;
+  }
+
+  .ride-wire-draw {
+    animation: ride-wire-draw-in 680ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  }
+
+  .ride-bike-chassis {
+    animation: ride-bike-launch 1950ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+    transform-origin: 64px 82px;
+  }
+
+  .ride-wheel-spin {
+    animation: ride-wheel-rotate 240ms linear infinite;
+  }
+
+  .ride-exhaust-jet {
+    transform-origin: 48px 84px;
+    animation: ride-jet-pulse 180ms ease-in-out infinite;
+  }
+
+  .ride-headlight-flare {
+    animation: ride-headlight-pulse 420ms ease-in-out infinite;
+  }
+
+  .ride-hud-orbit-slow {
+    animation: ride-hud-orbit 12s linear infinite;
+  }
+
+  .ride-hud-fade {
+    animation: ride-hud-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+  }
+
+  /* Ambient /rides realm futuristic motion */
+  .ride-bg-highway-scroll {
+    animation: ride-bg-grid-drift 1.8s linear infinite;
+  }
+
+  .ride-hero-bike-idle {
+    animation: ride-hero-float 4.2s ease-in-out infinite;
+  }
+
+  .ride-hud-card:hover .ride-card-scan {
+    animation: ride-scan-sweep 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes ride-bg-grid-drift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 0 68px;
+  }
+}
+
+@keyframes ride-hero-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ride-scan-sweep {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(420px);
+    opacity: 0;
+  }
+}
+
+/* Scroll-linked HUD card rise for /rides (progressive enhancement) */
+@keyframes ride-reveal-rise {
+  from {
+    opacity: 0.65;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .ride-scroll-reveal {
+      animation: ride-reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .ride-scroll-progress-bar {
+      transform: scaleX(0);
+      animation: ride-progress-grow linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+@keyframes ride-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Futuristic interactive button sheen & press feedback in /rides */
+.ride-btn-hud {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.ride-btn-hud::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(225, 173, 28, 0.22) 50%,
+    rgba(127, 200, 194, 0.16) 65%,
+    transparent 85%
+  );
+  transform: translateX(-125%);
+  pointer-events: none;
+}
+
+.ride-btn-hud:hover::before {
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(125%);
+}
+
+.ride-btn-hud:active {
+  transform: scale(0.97);
+}
+
+/* Animated SVG checkmark draw-in & pulse burst for /rides checklist */
+@keyframes ride-check-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ride-check-pop {
+  0% {
+    transform: scale(0.84);
+  }
+  55% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ride-check-burst {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes ride-radar-ping {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ride-check-stroke {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: ride-check-draw 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .ride-check-box-pop {
+    animation: ride-check-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .ride-check-burst-ring {
+    animation: ride-check-burst 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .ride-play-pulse {
+    animation: ride-radar-ping 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+/* Subtle energy progress bar shimmer */
+@keyframes ride-bar-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ride-bar-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+    animation: ride-bar-shimmer 2.8s ease-in-out infinite;
+  }
+}

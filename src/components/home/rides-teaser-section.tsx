@@ -1,6 +1,6 @@
-import Link from "next/link";
 import Image from "next/image";
 import { Compass, ArrowRight } from "lucide-react";
+import { RideTransitionLink } from "@/components/rides/ride-transition-provider";
 import type { RidesSection } from "@/lib/schema";
 
 interface RidesTeaserSectionProps {
@@ -55,13 +55,13 @@ export function RidesTeaserSection({ ridesData }: RidesTeaserSectionProps) {
               </p>
             </div>
 
-            <Link
+            <RideTransitionLink
               href="/rides"
               className="group flex-shrink-0 inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-black/50 hover:bg-black/70 active:scale-[0.98] backdrop-blur-md px-5 py-2.5 text-sm font-semibold text-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-lg w-full sm:w-auto"
             >
               <span>Read the rides</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
+            </RideTransitionLink>
           </div>
         </div>
       </div>

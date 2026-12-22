@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { isFeatureEnabled } from "@/lib/data";
 import { ConsentProvider } from "@/components/consent/consent-provider";
 import { CookieConsentBanner } from "@/components/consent/cookie-consent-banner";
+import { RideTransitionProvider } from "@/components/rides/ride-transition-provider";
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -233,7 +234,7 @@ export default function RootLayout({
           disableTransitionOnChange={false}
         >
           <ConsentProvider enabled={cookieConsentEnabled}>
-            {children}
+            <RideTransitionProvider>{children}</RideTransitionProvider>
             <CookieConsentBanner />
           </ConsentProvider>
         </ThemeProvider>
