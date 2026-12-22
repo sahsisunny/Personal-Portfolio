@@ -104,8 +104,8 @@ export default function RideChecklistPage() {
         <h1 className="font-display text-5xl sm:text-7xl lg:text-[6.5rem] font-bold uppercase tracking-[0.02em] leading-[0.9] text-text">
           Ride Checklist
         </h1>
-        <p className="font-serif italic text-lg sm:text-2xl text-accent-2 max-w-2xl">
-          &ldquo;<ScrambleText text="Some highways are behind the mirrors; the rest are pinned on the map." durationMs={920} />&rdquo;
+        <p className="font-serif italic text-lg sm:text-2xl text-accent-2 max-w-3xl">
+          <ScrambleText text={"\u201CSome highways are behind the mirrors; the rest are pinned on the map.\u201D"} durationMs={920} />
         </p>
         <p className="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
           Every major circuit on my two-wheel list across India and neighboring borders — tracking rides already logged on the Meteor 350 and the highways still ahead.

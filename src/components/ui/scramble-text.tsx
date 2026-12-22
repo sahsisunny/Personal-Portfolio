@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+// Earlier telemetry glyph set, rendered in an out-of-flow overlay to prevent layout shift
 const SCRAMBLE_GLYPHS = "01/_<>[]#+-=";
 
 interface ScrambleTextProps {
@@ -13,10 +14,11 @@ interface ScrambleTextProps {
 }
 
 /**
- * Subtle left-to-right telemetry decode reveal for display/role text.
- * SSR-safe (renders exact text initially with zero hydration mismatch),
- * keeps an sr-only clean copy so screen readers never hear scramble glyphs,
- * and disables itself completely under prefers-reduced-motion.
+ * Zero-CLS left-to-right telemetry decode reveal for display/role text.
+ * - Keeps the real text in normal flow (invisible while decoding) so sibling
+ *   elements and surrounding headlines never shift by even 1px.
+ * - Renders scrambled glyphs strictly inside an out-of-flow absolute overlay.
+ * - Preserves an sr-only clean copy and disables completely under prefers-reduced-motion.
  */
 export function ScrambleText({
   text,
@@ -25,6 +27,7 @@ export function ScrambleText({
   replayOnHover = true,
 }: ScrambleTextProps) {
   const [displayText, setDisplayText] = React.useState(text);
+  const [isScrambling, setIsScrambling] = React.useState(false);
   const rafRef = React.useRef<number | null>(null);
   const isPlayingRef = React.useRef(false);
 
@@ -32,11 +35,13 @@ export function ScrambleText({
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setDisplayText(text);
+      setIsScrambling(false);
       return;
     }
     if (isPlayingRef.current) return;
 
     isPlayingRef.current = true;
+    setIsScrambling(true);
     const start = performance.now();
     let lastTick = 0;
 
@@ -46,19 +51,26 @@ export function ScrambleText({
 
       if (progress >= 1) {
         setDisplayText(text);
+        setIsScrambling(false);
         isPlayingRef.current = false;
         rafRef.current = null;
         return;
       }
 
-      // Throttle glyph churn (~38ms) to keep decode calm and legible
       if (now - lastTick >= 38) {
         lastTick = now;
         const resolvedCount = Math.floor(progress * text.length);
         let next = "";
         for (let i = 0; i < text.length; i++) {
           const ch = text[i];
-          if (ch === " " || i < resolvedCount) {
+          if (
+            ch === " " ||
+            ch === "\u201C" ||
+            ch === "\u201D" ||
+            ch === "\u2018" ||
+            ch === "\u2019" ||
+            i < resolvedCount
+          ) {
             next += ch;
           } else {
             next += SCRAMBLE_GLYPHS[Math.floor(Math.random() * SCRAMBLE_GLYPHS.length)];
@@ -86,6 +98,7 @@ export function ScrambleText({
           rafRef.current = null;
         }
         isPlayingRef.current = false;
+        setIsScrambling(false);
         setDisplayText(text);
       }
     };
@@ -105,11 +118,21 @@ export function ScrambleText({
 
   return (
     <span
-      className={cn("inline-block", className)}
+      className={cn("relative inline-block align-baseline", className)}
       onPointerEnter={replayOnHover ? runDecode : undefined}
     >
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true">{displayText}</span>
+      <span aria-hidden="true" className={isScrambling ? "invisible" : undefined}>
+        {text}
+      </span>
+      {isScrambling && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 select-none"
+        >
+          {displayText}
+        </span>
+      )}
     </span>
   );
 }

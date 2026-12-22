@@ -114,7 +114,7 @@ export default function GearPage() {
               Touring Gear &amp; Field Loadout
             </h1>
             <p className="font-serif italic text-lg sm:text-2xl text-accent-2">
-              &ldquo;<ScrambleText text="There is no bad weather, only bad gear." durationMs={820} />&rdquo;
+              <ScrambleText text={"\u201CThere is no bad weather, only bad gear.\u201D"} durationMs={820} />
             </p>
           </div>
           <p className="lg:col-span-4 text-sm sm:text-base text-muted leading-relaxed">

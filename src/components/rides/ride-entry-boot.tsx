@@ -106,14 +106,14 @@ export function RideEntryBoot() {
     >
       {/* Top Split Shutter */}
       <div
-        className={`absolute inset-x-0 top-0 h-1/2 bg-[#05080B] border-b border-white/10 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+        className={`absolute inset-x-0 top-0 h-1/2 bg-bg border-b border-border transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
           isExiting ? "-translate-y-full" : "translate-y-0"
         }`}
       />
 
       {/* Bottom Split Shutter */}
       <div
-        className={`absolute inset-x-0 bottom-0 h-1/2 bg-[#05080B] border-t border-white/10 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+        className={`absolute inset-x-0 bottom-0 h-1/2 bg-bg border-t border-border transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
           isExiting ? "translate-y-full" : "translate-y-0"
         }`}
       />
@@ -127,31 +127,31 @@ export function RideEntryBoot() {
         <div className="w-full max-w-sm space-y-5">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#6CE5E8]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-accent-2">
                 {routeTag}
               </p>
               <p
-                className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-[0.04em] text-[#F4F1EA] leading-none mt-1"
+                className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-[0.04em] text-text leading-none mt-1"
                 style={{ fontFamily: "var(--font-barlow-condensed)" }}
               >
                 On Two Wheels
               </p>
             </div>
-            <span className="font-mono text-2xl sm:text-3xl font-bold tabular-nums text-[#F5B700] leading-none">
+            <span className="font-mono text-2xl sm:text-3xl font-bold tabular-nums text-accent leading-none">
               {String(progress).padStart(3, "0")}
-              <span className="text-xs font-normal text-white/40 ml-0.5">%</span>
+              <span className="text-xs font-normal text-muted ml-0.5">%</span>
             </span>
           </div>
 
           {/* Razor horizon sweep line */}
-          <div className="relative h-[2px] w-full bg-white/10 overflow-hidden">
+          <div className="relative h-[2px] w-full bg-border overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-[#6CE5E8] to-[#F5B700] transition-[width] duration-75 linear"
+              className="h-full bg-gradient-to-r from-accent-2 to-accent transition-[width] duration-75 linear"
               style={{ width: `${progress}%` }}
             />
           </div>
 
-          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
             <span>Meteor 350 · Solo Logbook</span>
             <span>Tap / Esc</span>
           </div>

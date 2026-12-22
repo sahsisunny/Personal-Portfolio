@@ -1,39 +1,14 @@
-/* Rides realm tokens — Architectural Carbon & Signal Amber Cockpit.
- * Override BOTH raw tokens (--bg, --accent, ...) AND Tailwind v4 theme aliases
- * (--color-bg, --color-accent, ...) so every utility resolves cleanly inside .rides-realm.
+/* Rides realm tokens — permanently dark Architectural Obsidian Carbon & Signal Amber Cockpit.
+ * Scoped directly to .rides-realm / [data-theme-realm="rides"] with color-scheme: dark
+ * so /rides/* always renders in dark mode even if the main portfolio uses light mode.
  */
 .rides-realm,
-[data-theme-realm="rides"] {
-  --bg: #F5F2EB;            /* warm topographic map paper */
-  --surface: #FFFFFF;
-  --surface-2: #EAE5D9;
-  --text: #10151B;
-  --muted: #4C5660;
-  --border: #D6D0C2;
-  --accent: #B37400;        /* high-contrast brass amber */
-  --accent-contrast: #FFFFFF;
-  --accent-2: #0D7377;      /* alpine glacier teal */
-  --success: #15803D;
-  --dust: #8C7758;
-  --marker: #F5B700;
-
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-text: var(--text);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-accent-contrast: var(--accent-contrast);
-  --color-accent-2: var(--accent-2);
-  --color-success: var(--success);
-  --color-dust: var(--dust);
-  --color-marker: var(--marker);
-}
-
+[data-theme-realm="rides"],
 html.dark .rides-realm,
 html.dark [data-theme-realm="rides"],
 .dark.rides-realm {
+  color-scheme: dark;
+
   --bg: #05080B;            /* obsidian highway asphalt */
   --surface: #0B1016;       /* matte carbon instrument panel */
   --surface-2: #121A23;     /* elevated bezel */
@@ -64,6 +39,17 @@ html.dark [data-theme-realm="rides"],
 /* Per-ride accent tokens */
 .ride-ladakh { --ride-accent: #6CE5E8; --ride-warm: #F5B700; }
 .ride-rameshwaram { --ride-accent: #F5B700; --ride-warm: #6CE5E8; }
+
+/* Dark carbon hero photo scrim */
+.rides-hero-scrim {
+  background: linear-gradient(
+    to top,
+    #05080B 0%,
+    rgba(5, 8, 11, 0.74) 42%,
+    rgba(5, 8, 11, 0.32) 78%,
+    rgba(5, 8, 11, 0.62) 100%
+  );
+}
 
 /* Precision chamfered automotive cuts */
 .rides-chamfer {

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatedBikeIcon } from "@/components/ui/animated-bike-icon";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -75,7 +74,7 @@ export function RidesNavbar() {
           })}
         </nav>
 
-        {/* Right: Dev realm switch + theme toggle */}
+        {/* Right: Dev realm switch (Rides realm is dark-mode only) */}
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
             href="/"
@@ -85,8 +84,6 @@ export function RidesNavbar() {
             <span>Dev</span>
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
-
-          <ThemeToggle className="flex-shrink-0" />
         </div>
       </div>
 

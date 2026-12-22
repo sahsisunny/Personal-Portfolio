@@ -151,73 +151,69 @@ export default async function RideDetailPage({ params }: PageProps) {
       />
 
       {/* Full-Bleed Chapter Hero */}
-      <header className="relative min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-3.5rem)] flex flex-col justify-between overflow-hidden border-b border-border bg-[#05080B]">
+      <header className="relative min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-3.5rem)] flex flex-col justify-between overflow-hidden border-b border-border bg-bg">
         <Image
           src={coverImage}
           alt={`${ride.origin} to ${ride.destination} ride cover`}
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-60"
+          className="object-cover object-center opacity-45 dark:opacity-60"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, #05080B 0%, rgba(5,8,11,0.7) 45%, rgba(5,8,11,0.5) 100%)",
-          }}
+          className="rides-hero-scrim absolute inset-0"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 flex items-center justify-between">
           <Link
             href="/rides"
-            className="ride-btn-hud inline-flex items-center gap-2 border border-white/25 bg-[#05080B]/60 backdrop-blur-md px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white hover:border-[#F5B700] hover:text-[#F5B700]"
+            className="ride-btn-hud inline-flex items-center gap-2 border border-border bg-surface/80 backdrop-blur-md px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-text hover:border-accent hover:text-accent"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Index</span>
           </Link>
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/65">
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-text/75">
             Expedition {String(currentIndex + 1).padStart(2, "0")} / {String(allRides.length).padStart(2, "0")}
           </span>
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-20 pb-10 space-y-4">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#6CE5E8]">
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-accent-2 font-semibold">
             {ride.origin} ➔ {ride.destination}
           </p>
-          <h1 className="font-display text-5xl sm:text-7xl lg:text-[6.5rem] font-bold uppercase tracking-[0.02em] leading-[0.9] text-white">
+          <h1 className="font-display text-5xl sm:text-7xl lg:text-[6.5rem] font-bold uppercase tracking-[0.02em] leading-[0.9] text-text">
             {ride.title}
           </h1>
-          <p className="text-base sm:text-xl text-white/80 font-serif italic max-w-2xl">
+          <p className="text-base sm:text-xl text-text/80 font-serif italic max-w-2xl">
             {ride.summary}
           </p>
         </div>
 
         {/* Bottom-pinned chapter telemetry strip */}
-        <div className="relative z-10 border-t border-white/15 bg-[#05080B]/85 backdrop-blur-md">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10 font-mono">
+        <div className="relative z-10 border-t border-border bg-surface/85 dark:bg-[#05080B]/85 backdrop-blur-md">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 divide-x divide-border font-mono">
             <div className="py-4 px-4 first:pl-0">
-              <div className="text-[9px] uppercase tracking-[0.22em] text-white/50">Distance</div>
-              <div className="text-lg sm:text-xl font-bold text-[#F5B700] tabular-nums mt-0.5">
+              <div className="text-[9px] uppercase tracking-[0.22em] text-muted">Distance</div>
+              <div className="text-lg sm:text-xl font-bold text-accent tabular-nums mt-0.5">
                 {ride.distanceKm ? `${ride.distanceKm.toLocaleString()} km` : "—"}
               </div>
             </div>
             <div className="py-4 px-4">
-              <div className="text-[9px] uppercase tracking-[0.22em] text-white/50">Duration</div>
-              <div className="text-lg sm:text-xl font-bold text-white tabular-nums mt-0.5">
+              <div className="text-[9px] uppercase tracking-[0.22em] text-muted">Duration</div>
+              <div className="text-lg sm:text-xl font-bold text-text tabular-nums mt-0.5">
                 {ride.durationDays ? `${ride.durationDays} ${ride.durationDays === 1 ? "Day" : "Days"}` : "—"}
               </div>
             </div>
             <div className="py-4 px-4">
-              <div className="text-[9px] uppercase tracking-[0.22em] text-white/50">Machine</div>
-              <div className="text-sm sm:text-base font-bold text-[#6CE5E8] mt-1 truncate">
+              <div className="text-[9px] uppercase tracking-[0.22em] text-muted">Machine</div>
+              <div className="text-sm sm:text-base font-bold text-accent-2 mt-1 truncate">
                 {ride.bike || "Royal Enfield Meteor 350"}
               </div>
             </div>
             <div className="py-4 px-4">
-              <div className="text-[9px] uppercase tracking-[0.22em] text-white/50">GPS Points</div>
-              <div className="text-lg sm:text-xl font-bold text-white tabular-nums mt-0.5">
+              <div className="text-[9px] uppercase tracking-[0.22em] text-muted">GPS Points</div>
+              <div className="text-lg sm:text-xl font-bold text-text tabular-nums mt-0.5">
                 {coordinates.length}
               </div>
             </div>

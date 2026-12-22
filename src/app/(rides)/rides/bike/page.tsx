@@ -110,59 +110,55 @@ export default function BikePage() {
       />
 
       {/* Full-Bleed Machine Showcase Hero */}
-      <section className="relative min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-3.5rem)] flex flex-col justify-end overflow-hidden border-b border-border bg-[#05080B]">
+      <section className="relative min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-3.5rem)] flex flex-col justify-end overflow-hidden border-b border-border bg-bg">
         <Image
           src={bike.image}
           alt={bike.name}
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-70"
+          className="object-cover object-center opacity-50 dark:opacity-70"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, #05080B 0%, rgba(5,8,11,0.72) 48%, rgba(5,8,11,0.35) 100%)",
-          }}
+          className="rides-hero-scrim absolute inset-0"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-28 pb-10 space-y-5">
           <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em]">
-            <span className="bg-[#F5B700] text-[#05080B] px-2.5 py-1 font-bold">
+            <span className="bg-accent text-accent-contrast px-2.5 py-1 font-bold">
               02 / The Machine
             </span>
-            <span className="text-[#6CE5E8]">{bike.displacement} SOHC J-Series</span>
-            <span className="text-white/60">Stellar Black</span>
-            <span className="inline-flex items-center gap-1.5 text-emerald-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="text-accent-2 font-semibold">{bike.displacement} SOHC J-Series</span>
+            <span className="text-muted">Stellar Black</span>
+            <span className="inline-flex items-center gap-1.5 text-success font-semibold">
+              <span className="h-1.5 w-1.5 rounded-full bg-success" />
               Expedition Ready
             </span>
           </div>
 
-          <h1 className="font-display text-5xl sm:text-7xl lg:text-[6.5rem] font-bold uppercase tracking-[0.02em] leading-[0.9] text-white">
+          <h1 className="font-display text-5xl sm:text-7xl lg:text-[6.5rem] font-bold uppercase tracking-[0.02em] leading-[0.9] text-text">
             {bike.name}
           </h1>
 
-          <p className="font-serif italic text-lg sm:text-2xl text-white/80 max-w-2xl">
-            &ldquo;<ScrambleText text={bike.tagline} durationMs={860} />&rdquo;
+          <p className="font-serif italic text-lg sm:text-2xl text-text/80 max-w-3xl">
+            <ScrambleText text={`\u201C${bike.tagline}\u201D`} durationMs={860} />
           </p>
         </div>
 
         {/* Bottom pinned telemetry row */}
-        <div className="relative z-10 border-t border-white/15 bg-[#05080B]/85 backdrop-blur-md">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+        <div className="relative z-10 border-t border-border bg-surface/85 dark:bg-[#05080B]/85 backdrop-blur-md">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 divide-x divide-border">
             {bike.telemetryStats.map((stat, idx) => (
               <div key={idx} className="py-5 px-4 first:pl-0">
-                <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/50">
+                <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
                   {stat.label}
                 </div>
-                <div className="font-display text-3xl sm:text-4xl font-bold text-[#F5B700] tabular-nums mt-0.5">
+                <div className="font-display text-3xl sm:text-4xl font-bold text-accent tabular-nums mt-0.5">
                   {stat.value}
                 </div>
                 {stat.subtext && (
-                  <div className="text-[11px] text-white/55 mt-0.5">{stat.subtext}</div>
+                  <div className="text-[11px] text-muted mt-0.5">{stat.subtext}</div>
                 )}
               </div>
             ))}

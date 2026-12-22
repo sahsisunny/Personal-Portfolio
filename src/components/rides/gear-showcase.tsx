@@ -176,20 +176,20 @@ export function GearShowcase({ initialItems }: GearShowcaseProps) {
               }}
               className="ride-scroll-reveal group flex flex-col justify-between text-left border-r border-b border-border bg-surface/60 hover:bg-surface-2/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
             >
-              {/* Top studio cutout frame */}
-              <div className="relative aspect-[16/10] w-full bg-white overflow-hidden border-b border-border flex items-center justify-center p-6">
+              {/* Top studio cutout frame — seamless studio blend in light mode */}
+              <div className="relative aspect-[16/10] w-full bg-[#F1F3F6] dark:bg-white overflow-hidden border-b border-border flex items-center justify-center p-6">
                 <Image
                   src={gear.image}
                   alt={gear.name}
                   title={`${gear.brand} ${gear.name}`}
                   width={600}
                   height={400}
-                  className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-106"
+                  className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal transition-transform duration-500 ease-out group-hover:scale-106"
                 />
-                <span className="absolute top-3 left-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] bg-[#05080B] text-[#F5B700] px-2.5 py-1">
+                <span className="absolute top-3 left-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] bg-surface/95 dark:bg-[#05080B] text-accent border border-border dark:border-transparent px-2.5 py-1 shadow-xs">
                   {String(idx + 1).padStart(2, "0")} · {gear.brand}
                 </span>
-                <span className="absolute top-3 right-3 font-mono text-[9px] uppercase tracking-[0.18em] bg-[#05080B]/85 text-white px-2.5 py-1">
+                <span className="absolute top-3 right-3 font-mono text-[9px] uppercase tracking-[0.18em] bg-surface/90 dark:bg-[#05080B]/85 text-text dark:text-white border border-border dark:border-transparent px-2.5 py-1">
                   {gear.categoryLabel}
                 </span>
               </div>
@@ -233,7 +233,7 @@ export function GearShowcase({ initialItems }: GearShowcaseProps) {
           aria-modal="true"
           aria-label={inspected.name}
           onClick={() => setInspected(null)}
-          className="fixed inset-0 z-50 flex items-center justify-end bg-[#05080B]/85 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-end bg-black/50 dark:bg-[#05080B]/85 backdrop-blur-md"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -254,13 +254,13 @@ export function GearShowcase({ initialItems }: GearShowcaseProps) {
                 </button>
               </div>
 
-              <div className="aspect-[16/10] w-full bg-white p-8 flex items-center justify-center border-b border-border">
+              <div className="aspect-[16/10] w-full bg-[#F1F3F6] dark:bg-white p-8 flex items-center justify-center border-b border-border">
                 <Image
                   src={inspected.image}
                   alt={inspected.name}
                   width={700}
                   height={440}
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal"
                 />
               </div>
 

@@ -55,7 +55,10 @@ export default function RidesLayout({
   const bike = getBikeDetails();
 
   return (
-    <div className="rides-realm flex min-h-screen flex-col bg-bg text-text transition-colors relative overflow-x-clip">
+    <div
+      data-theme-realm="rides"
+      className="dark rides-realm flex min-h-screen flex-col bg-bg text-text transition-colors relative overflow-x-clip"
+    >
       <RideEntryBoot />
       <RideScrollProgress />
       <RiderBackgroundEffects />

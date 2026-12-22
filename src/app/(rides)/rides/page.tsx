@@ -146,33 +146,29 @@ export default function RidesLandingPage() {
       />
 
       {/* ── 00. FULL-BLEED CINEMA HERO ── */}
-      <section className="relative min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-3.5rem)] flex flex-col justify-between overflow-hidden border-b border-border bg-[#05080B]">
+      <section className="relative min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-3.5rem)] flex flex-col justify-between overflow-hidden border-b border-border bg-bg">
         <Image
           src="/images/rides/ladakh-hero.jpg"
           alt="Solo motorcycle expedition across the high Himalayan passes of Ladakh"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_42%] opacity-65"
+          className="object-cover object-[center_42%] opacity-50 dark:opacity-65"
         />
 
-        {/* Editorial dark carbon gradient scrim */}
+        {/* Theme-aware atmospheric gradient scrim */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, #05080B 0%, rgba(5,8,11,0.72) 42%, rgba(5,8,11,0.32) 78%, rgba(5,8,11,0.6) 100%)",
-          }}
+          className="rides-hero-scrim pointer-events-none absolute inset-0"
         />
 
-        {/* Top right coordinate strip */}
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 flex items-center justify-between font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/75">
+        {/* Top coordinate strip */}
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 flex items-center justify-between font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-text/80">
           <span className="inline-flex items-center gap-2">
-            <span className="h-1.5 w-1.5 bg-[#F5B700]" />
+            <span className="h-1.5 w-1.5 bg-accent" />
             <span>Solo Expedition Logbook · India</span>
           </span>
-          <span className="hidden sm:inline text-[#6CE5E8]">
+          <span className="hidden sm:inline text-accent-2 font-semibold">
             34.1526° N · 77.5771° E
           </span>
         </div>
@@ -181,13 +177,13 @@ export default function RidesLandingPage() {
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-24 pb-10 sm:pb-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-4">
-              <p className="font-serif italic text-lg sm:text-2xl text-[#6CE5E8]">
-                &ldquo;<ScrambleText text={ridesData.page.tagline} durationMs={860} />&rdquo;
+              <p className="font-serif italic text-lg sm:text-2xl text-accent-2">
+                <ScrambleText text={`\u201C${ridesData.page.tagline}\u201D`} durationMs={860} />
               </p>
-              <h1 className="font-display text-6xl sm:text-8xl lg:text-[7.5rem] font-bold uppercase tracking-[0.02em] leading-[0.88] text-white">
+              <h1 className="font-display text-6xl sm:text-8xl lg:text-[7.5rem] font-bold uppercase tracking-[0.02em] leading-[0.88] text-text">
                 {ridesData.page.title}
               </h1>
-              <p className="max-w-xl text-sm sm:text-base text-white/75 leading-relaxed pt-1">
+              <p className="max-w-xl text-sm sm:text-base text-muted font-medium dark:font-normal leading-relaxed pt-1">
                 {ridesData.page.intro}
               </p>
             </div>
@@ -196,7 +192,7 @@ export default function RidesLandingPage() {
               <MagneticWrapper className="w-full sm:w-auto">
                 <a
                   href="#expeditions"
-                  className="ride-btn-hud flex w-full sm:w-auto items-center justify-between gap-6 bg-[#F5B700] text-[#05080B] px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] rides-chamfer"
+                  className="ride-btn-hud flex w-full sm:w-auto items-center justify-between gap-6 bg-accent text-accent-contrast px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] rides-chamfer shadow-sm"
                 >
                   <span>Explore Expeditions</span>
                   <ArrowRight className="w-4 h-4" />
@@ -206,19 +202,19 @@ export default function RidesLandingPage() {
               <div className="flex flex-wrap lg:justify-end gap-2">
                 <Link
                   href="/rides/bike"
-                  className="ride-btn-hud border border-white/25 bg-[#05080B]/60 backdrop-blur-md px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white hover:border-[#F5B700] hover:text-[#F5B700]"
+                  className="ride-btn-hud border border-border bg-surface/80 backdrop-blur-md px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-text hover:border-accent hover:text-accent"
                 >
                   Machine
                 </Link>
                 <Link
                   href="/rides/gear"
-                  className="ride-btn-hud border border-white/25 bg-[#05080B]/60 backdrop-blur-md px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white hover:border-[#6CE5E8] hover:text-[#6CE5E8]"
+                  className="ride-btn-hud border border-border bg-surface/80 backdrop-blur-md px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-text hover:border-accent-2 hover:text-accent-2"
                 >
                   Loadout
                 </Link>
                 <Link
                   href="/rides/checklist"
-                  className="ride-btn-hud border border-white/25 bg-[#05080B]/60 backdrop-blur-md px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white hover:border-[#F5B700] hover:text-[#F5B700]"
+                  className="ride-btn-hud border border-border bg-surface/80 backdrop-blur-md px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-text hover:border-accent hover:text-accent"
                 >
                   Checklist
                 </Link>
@@ -229,14 +225,14 @@ export default function RidesLandingPage() {
 
         {/* Bottom-docked Telemetry Bar */}
         {statsList.length > 0 && (
-          <div className="relative z-10 border-t border-white/15 bg-[#05080B]/80 backdrop-blur-md">
-            <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 divide-x divide-white/10">
+          <div className="relative z-10 border-t border-border bg-surface/85 dark:bg-[#05080B]/80 backdrop-blur-md">
+            <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 divide-x divide-border">
               {statsList.map((st, idx) => (
                 <div key={idx} className="py-4 px-4 first:pl-0">
-                  <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/50">
+                  <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
                     {st.label}
                   </div>
-                  <div className="font-display text-2xl sm:text-3xl font-bold text-[#F5B700] tracking-wide tabular-nums mt-0.5">
+                  <div className="font-display text-2xl sm:text-3xl font-bold text-accent tracking-wide tabular-nums mt-0.5">
                     {st.value}
                   </div>
                 </div>
@@ -267,25 +263,25 @@ export default function RidesLandingPage() {
           {flagshipRide && (
             <Link
               href={`/rides/${flagshipRide.slug}`}
-              className="ride-scroll-reveal group relative lg:col-span-7 min-h-[380px] sm:min-h-[480px] lg:border-r border-border overflow-hidden bg-[#05080B]"
+              className="ride-scroll-reveal group relative lg:col-span-7 min-h-[380px] sm:min-h-[480px] lg:border-r border-border overflow-hidden bg-surface-2 dark:bg-[#05080B]"
             >
               <Image
                 src={flagshipRide.coverImage}
                 alt={flagshipRide.title}
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-85"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-95 dark:opacity-85"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#05080B] via-[#05080B]/35 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/30 to-transparent"
               />
               <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-10">
                 <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em]">
-                  <span className="bg-[#F5B700] text-[#05080B] px-2.5 py-1 font-bold">
+                  <span className="bg-accent text-accent-contrast px-2.5 py-1 font-bold">
                     Flagship Run
                   </span>
-                  <span className="text-white/80">
+                  <span className="bg-black/55 backdrop-blur-sm px-2.5 py-1 text-white">
                     {flagshipRide.distanceKm?.toLocaleString()} km
                   </span>
                 </div>
@@ -450,7 +446,7 @@ export default function RidesLandingPage() {
                   <span className="hidden sm:block font-mono text-xs text-muted tabular-nums w-6">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-border bg-[#05080B]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-border bg-surface-2 dark:bg-[#05080B]">
                     <Image
                       src={ride.coverImage}
                       alt={ride.title}
