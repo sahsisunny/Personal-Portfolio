@@ -11,7 +11,7 @@ export function RidesTeaserSection({ ridesData }: RidesTeaserSectionProps) {
   if (!ridesData.enabled) return null;
 
   return (
-    <section className="border-t border-b border-border">
+    <section>
       {/* Full-bleed photo slot with real cinematic road photography */}
       <div className="relative w-full overflow-hidden h-[380px] sm:h-[440px] md:h-auto md:aspect-[21/9]">
         <Image

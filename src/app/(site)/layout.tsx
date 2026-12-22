@@ -1,6 +1,7 @@
 import { getPerson, getSocials, getFeatureFlags } from "@/lib/data";
 import { SiteNavbar } from "@/components/layout/site-navbar";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { InteractiveGrid } from "@/components/ui/interactive-grid";
 
 export default function SiteLayout({
   children,
@@ -13,6 +14,8 @@ export default function SiteLayout({
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-text transition-colors bg-tech-grid relative overflow-x-clip print:min-h-0 print:bg-white print:bg-none print:text-black">
+      {/* Interactive cursor-fill grid locked to .bg-tech-grid squares */}
+      <InteractiveGrid />
       {/* Subtle radial ambient glow at the top */}
       <div
         aria-hidden="true"

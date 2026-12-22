@@ -9,7 +9,7 @@ interface NowSectionProps {
 
 export function NowSection({ now }: NowSectionProps) {
   return (
-    <section className="border-b border-border bg-surface-2/30 py-8">
+    <section className="bg-surface-2/30 py-8">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-xl border border-border bg-surface p-5 sm:p-6 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border pb-4 mb-4">

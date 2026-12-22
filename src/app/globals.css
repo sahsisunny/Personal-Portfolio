@@ -520,3 +520,37 @@ article p,
     animation: rider-cursor-pulse-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 }
+
+/* Scroll-linked parallax depth for section headers (progressive enhancement) */
+@keyframes section-depth-rise {
+  from {
+    opacity: 0.72;
+    transform: translateY(var(--header-offset, 18px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .section-header-depth {
+      view-timeline-name: --section-header;
+    }
+
+    .section-header-title {
+      --header-offset: 16px;
+      animation: section-depth-rise linear both;
+      animation-timeline: --section-header;
+      animation-range: entry 0% cover 32%;
+    }
+
+    .section-header-sub {
+      --header-offset: 28px;
+      animation: section-depth-rise linear both;
+      animation-timeline: --section-header;
+      animation-range: entry 0% cover 38%;
+    }
+  }
+}

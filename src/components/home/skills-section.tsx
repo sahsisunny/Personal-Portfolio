@@ -7,15 +7,15 @@ interface SkillsSectionProps {
 
 export function SkillsSection({ skills }: SkillsSectionProps) {
   return (
-    <section id="skills" className="py-16 md:py-24 border-b border-border bg-surface-2/20">
+    <section id="skills" className="py-16 md:py-24 bg-surface-2/20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="space-y-3 mb-12">
-          <h2 className="text-3xl font-bold tracking-tight text-text sm:text-4xl">
+        <div className="section-header-depth space-y-3 mb-12">
+          <h2 className="section-header-title text-3xl font-bold tracking-tight text-text sm:text-4xl">
             Skills &amp; Technologies
           </h2>
 
-          <p className="max-w-2xl text-muted text-base leading-relaxed">
+          <p className="section-header-sub max-w-2xl text-muted text-base leading-relaxed">
             Production stack at work, shipped project technologies, and daily tooling.
           </p>
         </div>

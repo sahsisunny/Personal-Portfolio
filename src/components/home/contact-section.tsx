@@ -73,13 +73,15 @@ export function ContactSection({ email, heading, subheading, socials }: ContactS
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Info */}
           <div className="lg:col-span-5 space-y-6">
-            <h2 className="text-3xl font-bold tracking-tight text-text sm:text-4xl">
-              {heading}
-            </h2>
+            <div className="section-header-depth space-y-6">
+              <h2 className="section-header-title text-3xl font-bold tracking-tight text-text sm:text-4xl">
+                {heading}
+              </h2>
 
-            <p className="text-base sm:text-lg text-muted leading-relaxed">
-              {subheading}
-            </p>
+              <p className="section-header-sub text-base sm:text-lg text-muted leading-relaxed">
+                {subheading}
+              </p>
+            </div>
 
             {/* Direct Email with Copy Button */}
             <div className="rounded-xl border border-border bg-surface p-5 shadow-xs space-y-3">

@@ -18,14 +18,14 @@ export function FeaturedProjectsSection({
       : 0;
 
   return (
-    <section id="projects" className="py-16 md:py-24 border-b border-border">
+    <section id="projects" className="py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight text-text sm:text-4xl">
+          <div className="section-header-depth">
+            <h2 className="section-header-title text-3xl font-bold tracking-tight text-text sm:text-4xl">
               Selected Work
             </h2>
-            <p className="mt-2 text-muted text-base max-w-xl">
+            <p className="section-header-sub mt-2 text-muted text-base max-w-xl">
               {projects.length} featured builds across AI systems, mobile, and native macOS
               {archivedCount > 0 ? ` — plus ${archivedCount} more in the archive.` : "."}
             </p>

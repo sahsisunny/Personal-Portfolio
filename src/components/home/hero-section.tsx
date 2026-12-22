@@ -3,6 +3,8 @@
 import * as React from "react";
 import { FileText, Mail, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/ui/icons";
+import { MagneticWrapper } from "@/components/ui/magnetic-wrapper";
+import { ScrambleText } from "@/components/ui/scramble-text";
 import type { Person, Socials, FeatureFlags } from "@/lib/schema";
 
 interface HeroSectionProps {
@@ -13,7 +15,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ person, socials, features }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden pt-14 pb-16 md:pt-24 md:pb-28 border-b border-border">
+    <section className="relative overflow-hidden pt-14 pb-16 md:pt-24 md:pb-28">
       {/* Subtle background */}
       <div
         className="pointer-events-none absolute inset-0 -z-10"
@@ -45,7 +47,7 @@ export function HeroSection({ person, socials, features }: HeroSectionProps) {
             {person.name}
           </h1>
           <p className="text-xl sm:text-2xl text-muted font-medium max-w-xl">
-            {person.headline}
+            <ScrambleText text={person.headline} />
           </p>
         </div>
 
@@ -64,24 +66,26 @@ export function HeroSection({ person, socials, features }: HeroSectionProps) {
 
         {/* Single Primary Action */}
         <div className="mb-8">
-          {(features?.resume ?? true) ? (
-            <a
-              href="/resume.pdf"
-              download="Sunny_Sahsi_Resume.pdf"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast shadow-sm hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <FileText className="w-4 h-4" />
-              Download Resume
-            </a>
-          ) : (
-            <a
-              href={`mailto:${person.email}`}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast shadow-sm hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <Mail className="w-4 h-4" />
-              Email Sunny
-            </a>
-          )}
+          <MagneticWrapper>
+            {(features?.resume ?? true) ? (
+              <a
+                href="/resume.pdf"
+                download="Sunny_Sahsi_Resume.pdf"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast shadow-sm hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <FileText className="w-4 h-4" />
+                Download Resume
+              </a>
+            ) : (
+              <a
+                href={`mailto:${person.email}`}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast shadow-sm hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <Mail className="w-4 h-4" />
+                Email Sunny
+              </a>
+            )}
+          </MagneticWrapper>
         </div>
 
         {/* Direct Links (Email, GitHub, LinkedIn, X) */}

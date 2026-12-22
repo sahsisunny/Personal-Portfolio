@@ -114,14 +114,16 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
   });
 
   return (
-    <section id="experience" className="py-16 md:py-24 border-b border-border">
+    <section id="experience" className="py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold tracking-tight text-text sm:text-4xl mb-3">
-          Experience
-        </h2>
-        <p className="max-w-2xl text-muted text-base mb-12">
-          From open source to full-stack &amp; AI systems at Fountane.
-        </p>
+        <div className="section-header-depth mb-12">
+          <h2 className="section-header-title text-3xl font-bold tracking-tight text-text sm:text-4xl mb-3">
+            Experience
+          </h2>
+          <p className="section-header-sub max-w-2xl text-muted text-base">
+            From open source to full-stack &amp; AI systems at Fountane.
+          </p>
+        </div>
 
         {/* Timeline Container */}
         <div
