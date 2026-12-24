@@ -662,6 +662,49 @@
       "resultLine": "Published on Google Play · Offline-first SQLite, 24 UI locales"
     },
     {
+      "id": "foldermint",
+      "slug": "foldermint",
+      "enabled": true,
+      "title": "FolderMint",
+      "status": "completed",
+      "featured": false,
+      "visibility": "public",
+      "summary": "Free, open-source native macOS folder icon customizer with 320 lossless icons, Custom Icon Studio, and on-device AI.",
+      "description": "FolderMint lets you customize Finder folders natively in Swift 6, SwiftUI, AppKit, and SwiftData without touching the files inside them. It pairs 28 curated packs (320 lossless 1024×1024 WebP icons) with a Custom Icon Studio, macOS 26+ on-device Apple Image Playground generation, bulk apply with security-scoped bookmark tracking, and automatic backup & one-click restore—backed by a Next.js pack explorer and update feed at foldermint.sunnysahsi.com.",
+      "role": "Solo developer",
+      "tech": [
+        "Swift 6",
+        "SwiftUI",
+        "AppKit",
+        "SwiftData",
+        "Apple Image Playground",
+        "Next.js",
+        "macOS"
+      ],
+      "highlights": [
+        "28 curated packs containing 320 unique 1024×1024 lossless WebP icons (~46% smaller bundle than PNG) checked for Light and Dark desktops.",
+        "Custom Icon Studio supporting Symbol, Emoji, up to 5-character Monogram, Color/Texture (Smooth, Leather, Denim, Carbon), and framed PNG/JPEG/HEIC images with 32px/64px previews.",
+        "Weak-linked Apple Image Playground workflow on macOS 26+ while keeping full macOS 14+ compatibility and Liquid Glass styling on macOS 26+.",
+        "Safe NSWorkspace icon application, bulk apply progress, security-scoped bookmark tracking for moved/renamed folders, and automatic backup with Restore All."
+      ],
+      "links": {
+        "repo": "https://github.com/sahsisunny/foldermint",
+        "live": "https://foldermint.sunnysahsi.com",
+        "caseStudy": "/projects/foldermint"
+      },
+      "images": [
+        "/images/projects/foldermint-cover.png"
+      ],
+      "icon": "/images/projects/icons/foldermint.png",
+      "period": {
+        "start": "2026-12",
+        "end": "2026-12"
+      },
+      "outcome": "Shipped v1.0.0 (MIT) as dual universal macOS DMGs—an 11 MB Slim Edition with SHA-256-verified on-demand pack downloads and a 128 MB Full Offline Edition with all 28 packs bundled—plus an HTTPS update manifest and web catalog at foldermint.sunnysahsi.com.",
+      "releaseLabel": "Shipped · v1.0.0",
+      "resultLine": "Universal macOS 14+ DMGs · 28 packs (320 lossless icons) · MIT"
+    },
+    {
       "id": "sourcebound",
       "slug": "sourcebound",
       "enabled": true,

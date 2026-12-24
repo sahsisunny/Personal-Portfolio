@@ -84,7 +84,23 @@ export default function HomePage() {
   const experience = getExperiences();
   const skills = getSkills();
   const featuredProjects = getFeaturedProjects();
-  const totalProjectsCount = getProjects().length;
+  const allProjects = getProjects();
+  const totalProjectsCount = allProjects.length;
+  const showcasePriority = ["foldermint", "care-ring", "real-dev-squad", "dewey"];
+  const featuredIds = new Set(featuredProjects.map((p) => p.id));
+  const prioritizedExtras = showcasePriority
+    .map((slug) =>
+      allProjects.find((p) => p.slug === slug && !featuredIds.has(p.id))
+    )
+    .filter((p): p is (typeof allProjects)[number] => Boolean(p));
+  const remainingExtras = allProjects.filter(
+    (p) => !featuredIds.has(p.id) && !showcasePriority.includes(p.slug)
+  );
+  const showcaseProjects = [
+    ...featuredProjects,
+    ...prioritizedExtras,
+    ...remainingExtras,
+  ].slice(0, 8);
   const blogPosts = getAllBlogPosts(false);
   const rides = getRidesSection();
   const contact = getContact();
@@ -121,7 +137,7 @@ export default function HomePage() {
       <HeroSection person={person} socials={socials} features={features} />
       {features.projects && (
         <FeaturedProjectsSection
-          projects={featuredProjects}
+          projects={showcaseProjects}
           totalCount={totalProjectsCount}
         />
       )}

@@ -1,0 +1,33 @@
+## Overview
+
+**FolderMint** (`v1.0.0`) is a free, MIT-licensed native macOS app (`Swift 6`, `SwiftUI`, `AppKit`, `SwiftData`) for customizing Finder folders without touching or moving the files inside them, paired with a Next.js landing, pack explorer, and update feed at [foldermint.sunnysahsi.com](https://foldermint.sunnysahsi.com).
+
+---
+
+## Architecture & Asset Pipeline
+
+| Component | Responsibility |
+| --- | --- |
+| `FolderMint/Core` | `IconManager`, `FolderManager`, `ImageProcessor`, `CustomIconRenderer`, `CustomImageComposer`, `PackDownloadManager`, and HTTPS-validated `UpdateManager` |
+| `FolderMint/Models` & `Persistence` | SwiftData models (`FolderIcon`, `FolderItem`, `IconPack`) with idempotent `FolderRepository` seeding and backup tracking |
+| `FolderMint/Features` | Browse, Icon Packs, Custom Icon Studio, My Folders, Favorites, Recently Used, Preview & Apply, Settings, About, and Onboarding |
+| `Resources/IconPacks` | 28 curated packs containing 320 unique `1024×1024` lossless WebP icons and 28 covers (~46% smaller bundle than PNG) |
+| `scripts/` & `.github/workflows` | Deterministic CoreGraphics artwork generator, reproducible Release DMG bundler (`ci.yml` / `release.yml`), and SHA-256 + `update-manifest.json` generation |
+| `web/` | Next.js App Router site serving pack browsing, dual-edition downloads, changelog, docs, and the in-app `update-manifest.json` feed |
+
+---
+
+## Key Capabilities
+
+### 1. Lossless Icon Library & Dual DMG Editions
+- Ships **28 curated packs (320 icons)** stored as transparent `1024×1024` lossless WebP assets checked for both Light and Dark Finder desktops.
+- Distributed as two universal (`arm64` + `x86_64`) DMGs: an **11 MB Slim Edition** (Minimal pack bundled plus SHA-256-verified on-demand pack downloads) and a **128 MB Full Offline Edition** (all 28 packs pre-bundled).
+
+### 2. Custom Icon Studio & On-Device AI (`macOS 26+`)
+- Create custom folder icons from **SF Symbols**, **Emoji**, **Monograms** (up to 5 characters), **Color / Texture** (*Smooth*, *Leather*, *Denim*, *Carbon*), or framed **Images** (`PNG`, `JPEG`, `HEIC`) with drag-to-pan framing and `32px`/`64px` Finder previews.
+- Weak-links `ImagePlayground.framework` so Macs running **macOS 26+** get a guided 3-step, on-device **Apple Image Playground** workflow while remaining compatible down to **macOS 14.0 (Sonoma)**.
+
+### 3. Safe Apply, Bookmark Tracking & Backup / Restore
+- Applies icons exclusively via `NSWorkspace.shared.setIcon(_:forFile:options:)` so files inside target folders are never read, modified, moved, or deleted.
+- Runs bulk applies in the background with per-folder results, automatically backs up any prior custom icon before replacing it, and tracks moved or renamed folders with macOS security-scoped bookmarks for one-click restore or **Restore All**.
+- Declares zero tracking and zero collected data in `PrivacyInfo.xcprivacy`. App Sandbox is intentionally disabled so `NSWorkspace` can update user-selected folders across disk.

@@ -7,9 +7,10 @@ import { MermaidBlock } from "./mermaid-block";
 interface ModernBlogRendererProps {
   content: string;
   slug?: string;
+  leftAlign?: boolean;
 }
 
-export function ModernBlogRenderer({ content }: ModernBlogRendererProps) {
+export function ModernBlogRenderer({ content, leftAlign = false }: ModernBlogRendererProps) {
   // Parse markdown content by splitting code blocks and prose
   const blocks = React.useMemo(() => {
     // Regex matches ```lang\ncode```
@@ -252,7 +253,7 @@ export function ModernBlogRenderer({ content }: ModernBlogRendererProps) {
                 <h2
                   key={key}
                   id={id}
-                  className="text-2xl sm:text-3xl font-extrabold text-text mt-10 mb-4 scroll-mt-24 border-b border-border/80 pb-3"
+                  className="mt-8 mb-3 scroll-mt-24 border-b border-border/80 pb-2.5 text-2xl font-extrabold text-text first:mt-0 sm:text-3xl"
                   dangerouslySetInnerHTML={{ __html: formatInline(b.text) }}
                 />
               );
@@ -261,7 +262,7 @@ export function ModernBlogRenderer({ content }: ModernBlogRendererProps) {
                 <h2
                   key={key}
                   id={id}
-                  className="text-xl sm:text-2xl font-bold text-text mt-12 mb-4 scroll-mt-24 border-b border-border/60 pb-2"
+                  className="mt-8 mb-3 scroll-mt-24 border-b border-border/60 pb-2 text-xl font-bold text-text first:mt-0 sm:text-2xl"
                   dangerouslySetInnerHTML={{ __html: formatInline(b.text) }}
                 />
               );
@@ -270,7 +271,7 @@ export function ModernBlogRenderer({ content }: ModernBlogRendererProps) {
                 <h3
                   key={key}
                   id={id}
-                  className="text-lg sm:text-xl font-bold text-text mt-8 mb-3 scroll-mt-24"
+                  className="mt-6 mb-2.5 scroll-mt-24 text-lg font-bold text-text first:mt-0 sm:text-xl"
                   dangerouslySetInnerHTML={{ __html: formatInline(b.text) }}
                 />
               );
@@ -279,7 +280,7 @@ export function ModernBlogRenderer({ content }: ModernBlogRendererProps) {
                 <h4
                   key={key}
                   id={id}
-                  className="text-base sm:text-lg font-semibold text-text mt-6 mb-2 scroll-mt-24"
+                  className="mt-5 mb-2 scroll-mt-24 text-base font-semibold text-text first:mt-0 sm:text-lg"
                   dangerouslySetInnerHTML={{ __html: formatInline(b.text) }}
                 />
               );
@@ -288,7 +289,7 @@ export function ModernBlogRenderer({ content }: ModernBlogRendererProps) {
           }
 
           if (b.type === "hr") {
-            elements.push(<hr key={key} className="my-10 border-border/70" />);
+            elements.push(<hr key={key} className="my-6 border-border/70" />);
             return;
           }
 
@@ -501,7 +502,11 @@ export function ModernBlogRenderer({ content }: ModernBlogRendererProps) {
             elements.push(
               <p
                 key={key}
-                className="text-base sm:text-[17px] text-muted leading-relaxed font-sans text-justify hyphens-auto"
+                className={
+                  leftAlign
+                    ? "text-left! font-sans text-[15px] leading-relaxed text-muted hyphens-none! sm:text-base"
+                    : "text-base sm:text-[17px] text-muted leading-relaxed font-sans text-justify hyphens-auto"
+                }
                 dangerouslySetInnerHTML={{
                   __html: formatInline(b.text),
                 }}
@@ -514,11 +519,17 @@ export function ModernBlogRenderer({ content }: ModernBlogRendererProps) {
     });
 
     return elements;
-  }, [content]);
+  }, [content, leftAlign]);
 
   return (
-    <div className="space-y-6 blog-content prose-editorial">
-      <div className="prose dark:prose-invert max-w-none text-muted leading-relaxed space-y-5">
+    <div className={leftAlign ? "blog-content prose-editorial" : "space-y-6 blog-content prose-editorial"}>
+      <div
+        className={
+          leftAlign
+            ? "prose dark:prose-invert max-w-none space-y-4 leading-relaxed text-muted"
+            : "prose dark:prose-invert max-w-none text-muted leading-relaxed space-y-5"
+        }
+      >
         {blocks}
       </div>
     </div>

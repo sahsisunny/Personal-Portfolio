@@ -57,6 +57,9 @@ export default function ProjectsPage() {
   }
 
   const projects = getProjects();
+  const featuredCount = projects.filter((p) => p.featured).length;
+  const liveCount = projects.filter((p) => Boolean(p.links.live)).length;
+  const openSourceCount = projects.filter((p) => Boolean(p.links.repo)).length;
 
   const collectionJsonLd = {
     "@context": "https://schema.org",
@@ -119,17 +122,55 @@ export default function ProjectsPage() {
       <div className="py-12 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <div className="mb-12">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
-              <FolderGit2 className="w-4 h-4" />
-              <span>Portfolio of Work</span>
+          <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <div className="mb-2 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+                <FolderGit2 className="h-4 w-4" />
+                <span>Portfolio of Work</span>
+              </div>
+              <h1 className="text-4xl font-extrabold tracking-tight text-text sm:text-5xl">
+                Projects &amp; Case Studies
+              </h1>
+              <p className="mt-3 max-w-2xl text-base text-muted sm:text-lg">
+                A curated collection of shipped desktop apps, mobile products, Go services, and AI agent architectures.
+              </p>
             </div>
-            <h1 className="text-4xl font-extrabold tracking-tight text-text sm:text-5xl">
-              Projects &amp; Case Studies
-            </h1>
-            <p className="mt-3 max-w-2xl text-base sm:text-lg text-muted">
-              A curated collection of web apps, microservice integrations, and AI agent architectures built with Next.js, Go, and TypeScript.
-            </p>
+
+            {/* Dynamic summary metrics */}
+            <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:shrink-0">
+              <div className="rounded-xl border border-border bg-surface px-4 py-2.5 shadow-xs">
+                <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                  Total
+                </dt>
+                <dd className="mt-0.5 text-xl font-bold tabular-nums text-text">
+                  {projects.length}
+                </dd>
+              </div>
+              <div className="rounded-xl border border-border bg-surface px-4 py-2.5 shadow-xs">
+                <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                  Featured
+                </dt>
+                <dd className="mt-0.5 text-xl font-bold tabular-nums text-accent">
+                  {featuredCount}
+                </dd>
+              </div>
+              <div className="rounded-xl border border-border bg-surface px-4 py-2.5 shadow-xs">
+                <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                  Live Sites
+                </dt>
+                <dd className="mt-0.5 text-xl font-bold tabular-nums text-text">
+                  {liveCount}
+                </dd>
+              </div>
+              <div className="rounded-xl border border-border bg-surface px-4 py-2.5 shadow-xs">
+                <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                  Open Source
+                </dt>
+                <dd className="mt-0.5 text-xl font-bold tabular-nums text-text">
+                  {openSourceCount}
+                </dd>
+              </div>
+            </dl>
           </div>
 
           {/* Interactive Filter & List */}

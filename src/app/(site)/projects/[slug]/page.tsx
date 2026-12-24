@@ -5,14 +5,9 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
-  ExternalLink,
-  Layers,
-  Sparkles,
   ShieldAlert,
-  CheckCircle2,
-  Workflow,
+  Sparkles,
 } from "lucide-react";
-import { GithubIcon } from "@/components/ui/icons";
 import {
   getProjects,
   getProjectBySlug,
@@ -21,12 +16,106 @@ import {
 import { getProjectCaseStudyMdx } from "@/lib/mdx";
 import { formatDate } from "@/lib/utils";
 import { ModernBlogRenderer } from "@/components/blog/modern-blog-renderer";
+import {
+  ProjectActionButtons,
+  getProjectStatusStyle,
+} from "@/components/projects/project-actions";
+import { ProjectScrollProgress } from "@/components/projects/project-scroll-progress";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
 const BASE_URL = "https://sunnysahsi.com";
+
+const SHORT_HIGHLIGHTS: Record<string, string[]> = {
+  "ai-chatbot-agent": [
+    "Go multi-service orchestrator",
+    "Caller-scoped JWT & tenant isolation",
+    "Date-anchor & timezone invariants",
+    "Async routines with approvals",
+  ],
+  devdock: [
+    "Profiles & .code-workspace launcher",
+    "5-tab project command center",
+    "Multi-account GitHub & Git identity",
+    "macOS, Windows & Linux releases",
+  ],
+  reclaim: [
+    "Parallel APFS scanner",
+    "Sunburst, Treemap & List views",
+    "SafetyGuard & Trash-First Undo",
+    "SHA-256 & dHash deduplication",
+  ],
+  paisio: [
+    "Unified 8-type personal ledger",
+    "Natural-language quick-add",
+    "Loan & EMI payoff engine",
+    "Encrypted backups & 24 locales",
+  ],
+  foldermint: [
+    "320 lossless WebP folder icons",
+    "Custom Icon Studio & textures",
+    "On-device Image Playground (26+)",
+    "Bulk apply & one-click restore",
+  ],
+  sourcebound: [
+    "Table-safe PDF parser",
+    "Hybrid pgvector + FTS (RRF)",
+    "Grounded answers & citations",
+    "Per-user tenant isolation",
+  ],
+  dewey: [
+    "Spatial sorting canvas & list",
+    "On-device OCR & AI naming",
+    "Dry-run & one-click Undo",
+    "Auto-Sort & Private Vault",
+  ],
+  "vivah-manager": [
+    "Offline SQLite & .wmbackup",
+    "Drag-and-drop Day Grid",
+    "Vyavhar & budget charts",
+    "Local SIM bulk SMS & PDF",
+  ],
+  "care-ring": [
+    "WebSocket live telemetry",
+    "Sub-1%/hr battery gating",
+    "PostGIS safe-zone alerts",
+    "One-touch SOS siren",
+  ],
+  "home-assets": [
+    "Turborepo + shared Zod schemas",
+    "Gemini 2.5 Flash invoice OCR",
+    "BullMQ warranty expiry alerts",
+    "Next.js web & Expo mobile",
+  ],
+  gittrackr: [
+    "Unified PR & issue cockpit",
+    "Velocity & lead-time charts",
+    "Zero-DB GitHub proxy",
+    "Multi-org switcher & Resend",
+  ],
+  linktree: [
+    "SSR dynamic /[uri] pages",
+    "Authenticated Server Actions",
+    "Live mobile preview frame",
+    "Zero ad pixels or trackers",
+  ],
+  "real-dev-squad": [
+    "Daily 5 AM async standups",
+    "Vanilla JS elevator challenge",
+    "Core org member (5 votes)",
+    "JS, Ember, Next.js & Go PRs",
+  ],
+};
+
+function getCompactHighlights(slug: string, fallback: string[]): string[] {
+  if (SHORT_HIGHLIGHTS[slug]) return SHORT_HIGHLIGHTS[slug];
+  return fallback.slice(0, 4).map((item) => {
+    const clean = item.replace(/\s*\([^)]*\)/g, "").split(/[—–.;:]/)[0].trim();
+    return clean.length > 48 ? `${clean.slice(0, 45).trimEnd()}…` : clean;
+  });
+}
 
 export async function generateStaticParams() {
   const projects = getProjects();
@@ -133,6 +222,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const mdxContent = getProjectCaseStudyMdx(slug);
   const isConfidential = project.visibility === "public-after-review";
   const isRDS = project.slug === "real-dev-squad";
+  const status = getProjectStatusStyle(project);
+
+  const mdxHasOverview = Boolean(
+    mdxContent && /^##?\s+(overview|1\.\s*executive|case study)/im.test(mdxContent)
+  );
+  const showContextBlock = !mdxHasOverview && Boolean(project.description);
 
   const projectUrl = `${BASE_URL}/projects/${project.slug}`;
   const candidateImg = project.images && project.images[0]
@@ -204,250 +299,325 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
 
-      <article className="py-12 md:py-20 project-content prose-editorial">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <ProjectScrollProgress />
+
+      <article className="project-content prose-editorial py-10 md:py-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {/* Navigation Breadcrumb */}
-          <div className="mb-8 flex items-center justify-between">
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-accent transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs font-medium text-text shadow-xs transition-colors hover:border-accent hover:text-accent"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Projects</span>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>All Projects</span>
             </Link>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {project.featured && (
-                <span className="rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20 px-2.5 py-0.5 text-xs font-mono font-medium flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" />
-                  Featured Project
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-amber-800 dark:text-amber-200">
+                  <Sparkles className="h-3 w-3" />
+                  Featured
                 </span>
               )}
-              <span className="rounded-full bg-accent/10 text-accent border border-accent/20 px-2.5 py-0.5 text-xs font-mono font-medium">
-                {project.releaseLabel || project.status.replace("-", " ")}
-              </span>
+              {status && (
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-xs font-medium ${status.pill}`}
+                >
+                  {status.dot && (
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 w-1.5 rounded-full ${status.dot}`}
+                    />
+                  )}
+                  <span>{status.label}</span>
+                </span>
+              )}
             </div>
           </div>
 
-          {/* Hero Section */}
-          <header className="border-b border-border pb-10 mb-12">
-            <h1 className="text-3xl font-extrabold tracking-tight text-text sm:text-4xl lg:text-5xl">
-              {project.title}
-            </h1>
-
-            <p className="mt-4 text-lg sm:text-xl text-muted leading-relaxed text-justify hyphens-auto">
-              {project.summary}
-            </p>
-
-            {/* Project Status Notice */}
-            {project.status === "in-progress" && (
-              <div className="mt-6 rounded-xl border border-sky-500/30 bg-sky-500/10 p-4 text-xs font-mono text-sky-800 dark:text-sky-200 flex items-start gap-3">
-                <span className="text-xl select-none">⚡</span>
-                <div>
-                  <span className="font-bold block mb-0.5 text-text">
-                    Status: Currently in Progress
-                  </span>
-                  <span className="leading-relaxed text-muted">
-                    This project is currently in progress, undergoing active engineering and validation in staging environments. Architecture blueprints, security models, and technical specifications are detailed below.
-                  </span>
-                </div>
-              </div>
-            )}
-
-            {/* Confidentiality notice */}
-            {isConfidential && (
-              <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs font-mono text-amber-800 dark:text-amber-200 flex items-start gap-3">
-                <ShieldAlert className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold block mb-0.5">Proprietary / Work Project Policy</span>
-                  <span>
-                    Client names, confidential production endpoints, and private database credentials are sanitized. Architecture and engineering solutions are discussed generically.
-                  </span>
-                </div>
-              </div>
-            )}
-
-            {/* Meta Grid */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 rounded-xl border border-border bg-surface p-5 text-xs font-mono shadow-xs">
-              <div>
-                <span className="text-muted block mb-1">Status</span>
-                <span className="text-text font-semibold">
-                  {project.releaseLabel || project.status.replace("-", " ")}
-                </span>
-              </div>
-              <div>
-                <span className="text-muted block mb-1">Timeline</span>
-                <span className="text-text font-semibold">
-                  {project.period.start ? formatDate(project.period.start) : "Ongoing"}
-                  {project.period.end ? ` — ${formatDate(project.period.end)}` : ""}
-                </span>
-              </div>
-              <div>
-                <span className="text-muted block mb-1">Visibility</span>
-                <span className="text-text font-semibold capitalize">
-                  {project.visibility.replace(/-/g, " ")}
-                </span>
-              </div>
-              <div>
-                <span className="text-muted block mb-1">Artifacts</span>
-                <div className="flex items-center gap-2">
-                  {project.links.repo ? (
-                    <a
-                      href={project.links.repo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-accent hover:underline flex items-center gap-1"
-                    >
-                      <GithubIcon className="w-3.5 h-3.5" />
-                      <span>Repo</span>
-                    </a>
-                  ) : (
-                    <span className="text-muted">Private</span>
+          {/* Structured 2-Column Editorial Hero */}
+          <header className="mb-10 border-b border-border pb-8">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+              {/* Left: Identity, Aligned Actions & Clean Spec Table */}
+              <div className="flex flex-col lg:col-span-5">
+                <div className="flex items-center gap-3.5">
+                  {project.icon && (
+                    <Image
+                      src={project.icon}
+                      alt=""
+                      width={48}
+                      height={48}
+                      unoptimized={project.icon.endsWith(".svg")}
+                      className="h-12 w-12 shrink-0 rounded-xl border border-border bg-surface object-cover shadow-xs"
+                    />
                   )}
-                  {project.links.live && (
-                    <a
-                      href={project.links.live}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-accent hover:underline flex items-center gap-1 ml-2"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>Live</span>
-                    </a>
-                  )}
+                  <h1 className="text-3xl font-extrabold tracking-tight text-text sm:text-4xl">
+                    {project.title}
+                  </h1>
                 </div>
+
+                <p className="mt-3.5 text-left! text-[15px] leading-relaxed text-muted hyphens-none! sm:text-base">
+                  {project.summary}
+                </p>
+
+                {/* Primary CTAs — equal-width, flush with edges */}
+                <div className="mt-5">
+                  <ProjectActionButtons project={project} size="lg" fullWidth />
+                </div>
+
+                {/* Minimal Hairline Specification Rows (no redundant status/visibility) */}
+                <dl className="mt-6 divide-y divide-border/60 border-y border-border/70 text-xs">
+                  <div className="flex items-baseline justify-between gap-4 py-2.5">
+                    <dt className="shrink-0 font-mono uppercase tracking-wider text-muted">
+                      Role
+                    </dt>
+                    <dd className="text-right font-medium text-text">
+                      {project.role}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4 py-2.5">
+                    <dt className="shrink-0 font-mono uppercase tracking-wider text-muted">
+                      Timeline
+                    </dt>
+                    <dd className="text-right font-mono font-medium text-text">
+                      {project.period.start ? formatDate(project.period.start) : "Ongoing"}
+                      {project.period.end && project.period.end !== project.period.start
+                        ? ` — ${formatDate(project.period.end)}`
+                        : ""}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 py-2.5">
+                    <dt className="pt-0.5 font-mono uppercase tracking-wider text-muted">
+                      Stack
+                    </dt>
+                    <dd className="flex flex-wrap justify-end gap-1.5">
+                      {project.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-md bg-surface-2/80 px-2 py-0.5 font-mono text-[11px] text-text/90"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                </dl>
               </div>
+
+              {/* Right: Above-the-fold 16:9 Showcase Preview */}
+              {project.images && project.images[0] && (
+                <div className="lg:col-span-7">
+                  <div className="group overflow-hidden rounded-2xl border border-border bg-surface shadow-lg">
+                    <div className="relative aspect-video w-full overflow-hidden bg-surface-2">
+                      <Image
+                        src={
+                          typeof project.images[0] === "string"
+                            ? project.images[0]
+                            : project.images[0].src
+                        }
+                        alt={`${project.title} - ${project.summary}`}
+                        title={`${project.title} - ${project.summary}`}
+                        fill
+                        sizes="(max-width: 1023px) 100vw, 660px"
+                        priority
+                        fetchPriority="high"
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
-            {project.resultLine && (
-              <div className="mt-3 rounded-xl border border-border/70 bg-surface-2/60 px-4 py-2.5 text-xs font-mono text-text">
-                <span className="text-accent font-bold mr-2">Proof / Scope:</span>
-                <span>{project.resultLine}</span>
+            {/* Contextual Status / Confidentiality Notices */}
+            {(project.status === "in-progress" || isConfidential) && (
+              <div className="mt-7 grid grid-cols-1 gap-3 md:grid-cols-2">
+                {project.status === "in-progress" && (
+                  <div className="flex items-start gap-3 rounded-xl border border-sky-500/30 bg-sky-500/10 p-4 font-mono text-xs text-sky-900 dark:text-sky-200">
+                    <span
+                      className="select-none text-base leading-none"
+                      aria-hidden="true"
+                    >
+                      ⚡
+                    </span>
+                    <div className="space-y-0.5">
+                      <span className="block font-bold text-text">
+                        Currently in Progress
+                      </span>
+                      <span className="leading-relaxed text-muted">
+                        Undergoing active engineering and validation in staging environments.
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {isConfidential && (
+                  <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 font-mono text-xs text-amber-900 dark:text-amber-200">
+                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                    <div className="space-y-0.5">
+                      <span className="block font-bold">
+                        Proprietary / Work Project Policy
+                      </span>
+                      <span className="leading-relaxed">
+                        Client names, production endpoints, and credentials are sanitized.
+                      </span>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
-
-            {/* Tech Stack Chips */}
-            <div className="mt-6 flex flex-wrap gap-2">
-              {project.tech.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-lg bg-surface-2 px-3 py-1 text-xs font-mono text-text border border-border"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
           </header>
 
-          {/* Project Preview Image (LCP: priority + fetchpriority="high") */}
-          {project.images && project.images[0] && (
-            <div className="relative aspect-video w-full mb-12 overflow-hidden rounded-2xl border border-border bg-surface-2 shadow-md">
-              <Image
-                src={typeof project.images[0] === "string" ? project.images[0] : project.images[0].src}
-                alt={`${project.title} - ${project.summary}`}
-                title={`${project.title} - ${project.summary}`}
-                fill
-                sizes="(max-width: 1200px) 100vw, 1200px"
-                priority
-                fetchPriority="high"
-                className="object-cover object-top"
-              />
+          {/* Main Story & Editorial Case Study */}
+          <div className="space-y-8">
+            {/* Compact One-Line Highlights Strip */}
+            {project.highlights.length > 0 && (
+              <section aria-labelledby="highlights-heading">
+                <h2
+                  id="highlights-heading"
+                  className="mb-3 font-mono text-[11px] font-bold uppercase tracking-wider text-accent"
+                >
+                  {isRDS ? "Key Milestones" : "Key Highlights"}
+                </h2>
+                <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {getCompactHighlights(project.slug, project.highlights).map(
+                    (hl, idx) => (
+                      <li
+                        key={idx}
+                        className="flex flex-col gap-1 border-l-2 border-accent/40 pl-3"
+                      >
+                        <span className="font-mono text-[10px] text-muted">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="text-left! text-sm font-medium leading-snug text-text hyphens-none!">
+                          {hl}
+                        </span>
+                      </li>
+                    )
+                  )}
+                </ul>
+              </section>
+            )}
+
+            {/* Open Editorial Case Study */}
+            <div className="min-w-0 space-y-8 border-t border-border/70 pt-8">
+              {showContextBlock && (
+                <section id="context" className="scroll-mt-24 space-y-2">
+                  <h2 className="border-b border-border/60 pb-2 text-xl font-bold text-text sm:text-2xl">
+                    {isRDS
+                      ? "Joining Real Dev Squad & 5:00 AM Standup Culture"
+                      : "Overview"}
+                  </h2>
+                  <p className="text-left! text-[15px] leading-relaxed text-muted hyphens-none! sm:text-base">
+                    {project.description}
+                  </p>
+                </section>
+              )}
+
+              {mdxContent && (
+                <section className="min-w-0">
+                  <ModernBlogRenderer
+                    content={mdxContent}
+                    slug={project.slug}
+                    leftAlign
+                  />
+                </section>
+              )}
+
+              {project.outcome && (
+                <section
+                  id="takeaways"
+                  className="scroll-mt-24 space-y-2 rounded-xl border border-border border-l-4 border-l-accent bg-surface-2/40 p-5 sm:p-6"
+                >
+                  <h2 className="text-lg font-bold text-text sm:text-xl">
+                    {isRDS
+                      ? "What I Learned & Engineering Takeaways"
+                      : "Engineering Outcome & Takeaways"}
+                  </h2>
+                  <p className="text-left! text-sm leading-relaxed text-muted hyphens-none! sm:text-[15px]">
+                    {project.outcome}
+                  </p>
+                </section>
+              )}
             </div>
-          )}
+          </div>
 
-          {/* Main Story & Technical Implementation Blocks */}
-          <div className="space-y-12">
-            {/* Problem / Context */}
-            <section className="space-y-4">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent font-semibold">
-                <Workflow className="w-4 h-4" />
-                <span>{isRDS ? "1. When I Joined & The 5 AM Standup Routine" : "1. The Problem & Context"}</span>
-              </div>
-              <h2 className="text-2xl font-bold text-text">
-                {isRDS ? "Joining Real Dev Squad & 5:00 AM Standup Culture" : "Why this project was initiated"}
-              </h2>
-              <p className="text-base sm:text-lg text-muted leading-relaxed text-justify hyphens-auto">
-                {project.description}
-              </p>
-            </section>
-
-            {/* Architecture / Highlights */}
-            <section className="space-y-4">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent font-semibold">
-                <Layers className="w-4 h-4" />
-                <span>{isRDS ? "2. The Gatekeeper Challenge & Milestones" : "2. Technical Implementation & Highlights"}</span>
-              </div>
-              <h2 className="text-2xl font-bold text-text">
-                {isRDS ? "Unlocking Real Tasks via Lift Simulation" : "Engineering Deliverables"}
-              </h2>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                {project.highlights.map((hl, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-border bg-surface p-5 shadow-xs flex items-start gap-3"
-                  >
-                    <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
-                    <span className="text-sm text-text leading-relaxed">{hl}</span>
+          {/* Upgraded Prev / Next Project Navigation Cards */}
+          <nav
+            aria-label="Project navigation"
+            className="mt-16 border-t border-border pt-8"
+          >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {prevProject ? (
+                <Link
+                  href={`/projects/${prevProject.slug}`}
+                  className="group flex items-center gap-3.5 rounded-xl border border-border bg-surface p-4 text-left shadow-xs transition-colors hover:border-accent/60 hover:bg-surface-2/50"
+                >
+                  {prevProject.icon && (
+                    <Image
+                      src={prevProject.icon}
+                      alt=""
+                      width={40}
+                      height={40}
+                      unoptimized={prevProject.icon.endsWith(".svg")}
+                      className="h-10 w-10 shrink-0 rounded-lg border border-border object-cover"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <span className="flex items-center gap-1 font-mono text-[11px] text-muted transition-colors group-hover:text-accent">
+                      <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+                      <span>Previous Project</span>
+                    </span>
+                    <span className="mt-0.5 block truncate text-sm font-bold text-text group-hover:text-accent">
+                      {prevProject.title}
+                    </span>
                   </div>
-                ))}
-              </div>
-            </section>
+                </Link>
+              ) : (
+                <div className="hidden sm:block" />
+              )}
 
-            {/* Deep Dive Content with Syntax Highlighted Code Blocks */}
-            {mdxContent && (
-              <section className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-xs">
-                <ModernBlogRenderer content={mdxContent} slug={project.slug} />
-              </section>
-            )}
+              {nextProject ? (
+                <Link
+                  href={`/projects/${nextProject.slug}`}
+                  className="group flex items-center justify-end gap-3.5 rounded-xl border border-border bg-surface p-4 text-right shadow-xs transition-colors hover:border-accent/60 hover:bg-surface-2/50"
+                >
+                  <div className="min-w-0 flex-1">
+                    <span className="flex items-center justify-end gap-1 font-mono text-[11px] text-muted transition-colors group-hover:text-accent">
+                      <span>Next Project</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                    <span className="mt-0.5 block truncate text-sm font-bold text-text group-hover:text-accent">
+                      {nextProject.title}
+                    </span>
+                  </div>
+                  {nextProject.icon && (
+                    <Image
+                      src={nextProject.icon}
+                      alt=""
+                      width={40}
+                      height={40}
+                      unoptimized={nextProject.icon.endsWith(".svg")}
+                      className="h-10 w-10 shrink-0 rounded-lg border border-border object-cover"
+                    />
+                  )}
+                </Link>
+              ) : (
+                <div className="hidden sm:block" />
+              )}
+            </div>
 
-            {/* Outcome & What I Learned */}
-            {project.outcome && (
-              <section className="rounded-xl border border-border bg-surface-2/40 p-6 sm:p-8 space-y-4">
-                <h3 className="text-xl font-bold text-text">
-                  {isRDS ? "What I Learned & Engineering Takeaways" : "Engineering Outcome & Takeaways"}
-                </h3>
-                <p className="text-sm sm:text-base text-muted leading-relaxed text-justify hyphens-auto">
-                  {project.outcome}
-                </p>
-              </section>
-            )}
-          </div>
-
-          {/* Prev / Next Project Navigation */}
-          <div className="mt-16 pt-8 border-t border-border flex items-center justify-between gap-4">
-            {prevProject ? (
+            <div className="mt-6 text-center">
               <Link
-                href={`/projects/${prevProject.slug}`}
-                className="group flex flex-col text-left max-w-[45%]"
+                href="/projects"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-4 py-2 text-xs font-semibold text-text shadow-xs transition-colors hover:border-accent hover:text-accent"
               >
-                <span className="text-xs font-mono text-muted flex items-center gap-1 group-hover:text-accent">
-                  <ArrowLeft className="w-3.5 h-3.5" /> Previous Project
-                </span>
-                <span className="font-bold text-sm text-text group-hover:text-accent truncate">
-                  {prevProject.title}
-                </span>
+                <span>Explore all {allProjects.length} projects</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
-            ) : (
-              <div />
-            )}
-
-            {nextProject ? (
-              <Link
-                href={`/projects/${nextProject.slug}`}
-                className="group flex flex-col text-right max-w-[45%]"
-              >
-                <span className="text-xs font-mono text-muted flex items-center justify-end gap-1 group-hover:text-accent">
-                  Next Project <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-                <span className="font-bold text-sm text-text group-hover:text-accent truncate">
-                  {nextProject.title}
-                </span>
-              </Link>
-            ) : (
-              <div />
-            )}
-          </div>
+            </div>
+          </nav>
         </div>
       </article>
     </>
